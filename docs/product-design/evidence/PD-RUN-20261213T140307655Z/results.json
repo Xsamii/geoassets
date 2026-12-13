@@ -1,0 +1,39 @@
+{
+  "runId": "PD-RUN-20261213T140307655Z",
+  "scope": "Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.",
+  "selection": [
+    "DVC-26"
+  ],
+  "started": "2026-12-13T14:03:07.656Z",
+  "finished": "2026-12-13T14:03:07.676Z",
+  "node": "v16.20.2",
+  "playwright": "1.66.0",
+  "browser": "msedge",
+  "browserVersion": null,
+  "prototypeFiles": {
+    "index.html": "3bf20a2063d7013f0b5a2b36e36e6b478a6955e623543e1a78b57e3daf484d1f",
+    "prototype.css": "d25236f6823350effae8a082a34eb110147e71eb23fbc802f0e375ace41b24b4",
+    "prototype.js": "084709d2a103f878e1a6919158c51dad4aa2e17ace6ed58b479eca5bc1ac802c"
+  },
+  "results": [
+    {
+      "id": "DVC-26",
+      "title": "Date entry visibly uses DD/MM/YYYY instead of the browser-owned date mask",
+      "result": "NOT RUN",
+      "reason": "Review harness did not complete this selected check."
+    }
+  ],
+  "errors": [
+    "Playwright 1.66.0 needs Node >=20; use a suitable interpreter without changing global settings."
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 0,
+    "notRun": 1,
+    "required": 1,
+    "automationComplete": false
+  },
+  "manualDesignReview": "Separate review required; not inferred from automated results.",
+  "productDesignApproval": "PENDING",
+  "applicationAcceptance": "NOT RUN"
+}

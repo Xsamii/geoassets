@@ -1,0 +1,46 @@
+{
+  "runId": "PD-RUN-20261213T135336420Z",
+  "scope": "Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.",
+  "selection": [
+    "DVC-26",
+    "DVC-27"
+  ],
+  "started": "2026-12-13T13:53:36.426Z",
+  "finished": "2026-12-13T13:53:38.455Z",
+  "node": "v24.24.0",
+  "playwright": "1.66.0",
+  "browser": "msedge",
+  "browserVersion": "159.0.4402.55",
+  "prototypeFiles": {
+    "index.html": "3bf20a2063d7013f0b5a2b36e36e6b478a6955e623543e1a78b57e3daf484d1f",
+    "prototype.css": "d25236f6823350effae8a082a34eb110147e71eb23fbc802f0e375ace41b24b4",
+    "prototype.js": "f71bf3961c18f6df1082d11cb69ae4276e6d0ef4130cc18cbc25e4d5209e1f5b"
+  },
+  "results": [
+    {
+      "id": "DVC-26",
+      "title": "Date entry visibly uses DD/MM/YYYY instead of the browser-owned date mask",
+      "result": "FAIL",
+      "elapsedMs": 612,
+      "error": "Expected values to be strictly equal:\n\n'date' !== 'text'\n"
+    },
+    {
+      "id": "DVC-27",
+      "title": "Arabic photo selection has an app-owned localized button, not English native chrome",
+      "result": "FAIL",
+      "elapsedMs": 362,
+      "error": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 0,
+    "failed": 2,
+    "notRun": 0,
+    "required": 2,
+    "automationComplete": false
+  },
+  "manualDesignReview": "Separate review required; not inferred from automated results.",
+  "productDesignApproval": "PENDING",
+  "applicationAcceptance": "NOT RUN"
+}

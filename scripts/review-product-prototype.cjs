@@ -55,8 +55,8 @@ test('DVC-06','Arabic ة/ه search and category AND filter remain synchronized b
  assert.equal(await p.locator('.map-pin').count(),0);await contains(p.locator('#workspace'),'لا توجد أصول');
 });
 test('DVC-07','Inclusive date presentation and clear reversed-date error',async p=>{
- await login(p);await nav(p,'assets');await p.locator('#filter-from').fill('2026-12-13');await p.locator('#filter-to').fill('2026-12-12');await p.locator('#filter-form button[type=submit]').click();await contains(p.locator('#form-errors'),'تاريخ البداية');
- await p.locator('#filter-from').fill('2026-12-12');await p.locator('#filter-form button[type=submit]').click();await count(p,2);
+ await login(p);await nav(p,'assets');await p.locator('#filter-from').fill('13/12/2026');await p.locator('#filter-to').fill('12/12/2026');await p.locator('#filter-form button[type=submit]').click();await contains(p.locator('#form-errors'),'تاريخ البداية');
+ await p.locator('#filter-from').fill('12/12/2026');await p.locator('#filter-form button[type=submit]').click();await count(p,2);
  await p.locator('#filter-to').fill('');await p.locator('#filter-form button[type=submit]').click();await count(p,3);
 });
 test('DVC-08','Nearby warning has explicit bypass without a reason field',async p=>{
@@ -149,13 +149,40 @@ test('DVC-25','Basic keyboard focus, field labels and modal semantics are observ
  assert.equal(await p.locator('label[for="asset-name"]').count(),1);assert.equal(await p.locator('#asset-name').getAttribute('required'),'');
  await scenario(p,'nearby');await save(p);assert.equal(await p.locator('#product-dialog').getAttribute('aria-labelledby'),'dialog-title');await p.keyboard.press('Escape');assert.equal(await p.locator('#product-dialog').evaluate(e=>e.open),false);
 });
+test('DVC-26','Date entry visibly uses DD/MM/YYYY instead of the browser-owned date mask',async p=>{
+ await login(p);await nav(p,'assets');
+ assert.equal(await p.locator('#filter-from').getAttribute('type'),'text');
+ assert.equal(await p.locator('#filter-from').getAttribute('placeholder'),'DD/MM/YYYY');
+ assert.equal(await p.locator('#filter-to').getAttribute('placeholder'),'DD/MM/YYYY');
+});
+test('DVC-27','Arabic photo selection has an app-owned localized button, not English native chrome',async p=>{
+ await login(p);await newAsset(p);
+ assert.equal(await p.locator('[data-action="choose-photo"]').count(),1);
+ await contains(p.locator('[data-action="choose-photo"]'),'اختيار صورة');
+ assert.equal(await p.locator('#asset-photo').isVisible(),false);
+});
+test('DVC-28','Failed new photo requires an explicit choice and can save without that photo',async p=>{
+ await login(p);await newAsset(p,'أصل دون الصورة المتعذرة');
+ const [chooser]=await Promise.all([p.waitForEvent('filechooser'),click(p,'choose-photo')]);
+ await chooser.setFiles({name:'new-photo.png',mimeType:'image/png',buffer:png});
+ await scenario(p,'photo-failed');await save(p);await contains(p.locator('#product-dialog'),'اختر الحفظ دونها');
+ await click(p,'without-photo');await count(p,7);await click(p,'detail','[data-id="8"]');await contains(p.locator('#workspace'),'لا توجد صورة');
+});
+test('DVC-29','Last-admin simulation rejects the operation without claiming a concurrency proof',async p=>{
+ await login(p);await nav(p,'users');await scenario(p,'last-admin');await click(p,'edit-user','[data-id="3"]');
+ await p.locator('#user-active').selectOption('false');await p.locator('#user-form button[type=submit]').click();await contains(p.locator('#form-errors'),'مدير نشط واحد');
+});
+test('DVC-30','Missing-category simulation refuses save rather than leaving an invalid reference',async p=>{
+ await login(p);await newAsset(p);await scenario(p,'category-missing');await save(p);await contains(p.locator('#form-errors'),'التصنيف لم يعد متاحًا');
+});
 
 (async()=>{
  const started=new Date().toISOString();let browserVersion=null;
+ const only=arg('--only','').split(',').filter(Boolean),selected=only.length?tests.filter(t=>only.includes(t.id)):tests;
  try{
   if(Number(process.versions.node.split('.')[0])<20)throw Error('Playwright 1.66.0 needs Node >=20; use a suitable interpreter without changing global settings.');
   const {chromium}=require(modulePath);browser=await chromium.launch({channel:browserChannel,headless:true});browserVersion=browser.version();
-  for(const check of tests){
+  for(const check of selected){
    const context=await browser.newContext({viewport:{width:1280,height:900},locale:'en-GB'});const p=await context.newPage();p.setDefaultTimeout(7000);p.on('pageerror',e=>errors.push(`${check.id}: ${e.message}`));const start=Date.now();
    try{await p.goto(url);await check.fn(p);results.push({id:check.id,title:check.title,result:'PASS',elapsedMs:Date.now()-start});console.log(`PASS ${check.id}`);}
    catch(e){results.push({id:check.id,title:check.title,result:'FAIL',elapsedMs:Date.now()-start,error:e.message});await p.screenshot({path:path.join(out,check.id+'-failure.png'),fullPage:true}).catch(()=>{});console.log(`FAIL ${check.id}: ${e.message}`);}
@@ -164,10 +191,11 @@ test('DVC-25','Basic keyboard focus, field labels and modal semantics are observ
  }catch(e){errors.push(e.message);}
  finally{
   if(browser)await browser.close();
-  for(const check of tests)if(!results.some(r=>r.id===check.id))results.push({id:check.id,title:check.title,result:'NOT RUN',reason:'Review harness did not execute this check.'});
+  for(const check of selected)if(!results.some(r=>r.id===check.id))results.push({id:check.id,title:check.title,result:'NOT RUN',reason:'Review harness did not complete this selected check.'});
   const failed=results.filter(r=>r.result==='FAIL').length,notRun=results.filter(r=>r.result==='NOT RUN').length;
-  const report={runId,scope:'Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.',started,finished:new Date().toISOString(),node:process.version,playwright:'1.66.0',browser:browserChannel,browserVersion,results,errors,summary:{passed:results.filter(r=>r.result==='PASS').length,failed,notRun,required:tests.length,readyForDesignReview:failed===0&&notRun===0&&errors.length===0},applicationAcceptance:'NOT RUN'};
+  const crypto=require('node:crypto'),prototypeFiles=Object.fromEntries(['index.html','prototype.css','prototype.js'].map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'docs/product-design/prototype',n))).digest('hex')]));
+  const report={runId,scope:'Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.',selection:only.length?only:'All declared design checks',started,finished:new Date().toISOString(),node:process.version,playwright:'1.66.0',browser:browserChannel,browserVersion,prototypeFiles,results,errors,summary:{passed:results.filter(r=>r.result==='PASS').length,failed,notRun,required:selected.length,automationComplete:failed===0&&notRun===0&&errors.length===0},manualDesignReview:'Separate review required; not inferred from automated results.',productDesignApproval:'PENDING',applicationAcceptance:'NOT RUN'};
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n');fs.writeFileSync(path.join(root,'dist/latest-design-run.txt'),out);
-  console.log(JSON.stringify(report.summary));if(!report.summary.readyForDesignReview)process.exitCode=1;
+  console.log(JSON.stringify(report.summary));if(!report.summary.automationComplete)process.exitCode=1;
  }
 })();

@@ -1,0 +1,191 @@
+{
+  "runId": "PD-RUN-20261213T135417713Z",
+  "scope": "Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.",
+  "selection": "All declared design checks",
+  "started": "2026-12-13T13:54:17.714Z",
+  "finished": "2026-12-13T13:54:33.171Z",
+  "node": "v24.24.0",
+  "playwright": "1.66.0",
+  "browser": "msedge",
+  "browserVersion": "159.0.4402.55",
+  "prototypeFiles": {
+    "index.html": "3bf20a2063d7013f0b5a2b36e36e6b478a6955e623543e1a78b57e3daf484d1f",
+    "prototype.css": "d25236f6823350effae8a082a34eb110147e71eb23fbc802f0e375ace41b24b4",
+    "prototype.js": "084709d2a103f878e1a6919158c51dad4aa2e17ace6ed58b479eca5bc1ac802c"
+  },
+  "results": [
+    {
+      "id": "DVC-01",
+      "title": "Default Arabic login and no unapproved signup/recovery journey",
+      "result": "PASS",
+      "elapsedMs": 377
+    },
+    {
+      "id": "DVC-02",
+      "title": "Dashboard totals and explicit zero-category representation",
+      "result": "PASS",
+      "elapsedMs": 230
+    },
+    {
+      "id": "DVC-03",
+      "title": "Viewer presentation omits all administrative actions",
+      "result": "PASS",
+      "elapsedMs": 296
+    },
+    {
+      "id": "DVC-04",
+      "title": "New asset requires deliberate status/category/location choices and retains inputs",
+      "result": "PASS",
+      "elapsedMs": 449
+    },
+    {
+      "id": "DVC-05",
+      "title": "Successful synthetic registration shows generated values and optional photo",
+      "result": "PASS",
+      "elapsedMs": 380
+    },
+    {
+      "id": "DVC-06",
+      "title": "Arabic ة/ه search and category AND filter remain synchronized between views",
+      "result": "PASS",
+      "elapsedMs": 313
+    },
+    {
+      "id": "DVC-07",
+      "title": "Inclusive date presentation and clear reversed-date error",
+      "result": "PASS",
+      "elapsedMs": 345
+    },
+    {
+      "id": "DVC-08",
+      "title": "Nearby warning has explicit bypass without a reason field",
+      "result": "PASS",
+      "elapsedMs": 498
+    },
+    {
+      "id": "DVC-09",
+      "title": "Unavailable check blocks simulated save and offers retained-input retry",
+      "result": "PASS",
+      "elapsedMs": 534
+    },
+    {
+      "id": "DVC-10",
+      "title": "Photo-failure choice preserves the previous image on replacement",
+      "result": "PASS",
+      "elapsedMs": 598
+    },
+    {
+      "id": "DVC-11",
+      "title": "Stale-edit message exposes latest data and earlier edits without auto-merge",
+      "result": "PASS",
+      "elapsedMs": 534
+    },
+    {
+      "id": "DVC-12",
+      "title": "Unknown result is not shown as success and has a single-operation resolution",
+      "result": "PASS",
+      "elapsedMs": 518
+    },
+    {
+      "id": "DVC-13",
+      "title": "Map outage keeps list/detail routes and cannot create a locationless record",
+      "result": "PASS",
+      "elapsedMs": 433
+    },
+    {
+      "id": "DVC-14",
+      "title": "Outside-point scenario shows the approved rejection (not a geography test)",
+      "result": "PASS",
+      "elapsedMs": 422
+    },
+    {
+      "id": "DVC-15",
+      "title": "A historical category reference produces the correct deletion explanation",
+      "result": "PASS",
+      "elapsedMs": 240
+    },
+    {
+      "id": "DVC-16",
+      "title": "Category names have 50-character limits; search equivalence is not category uniqueness",
+      "result": "PASS",
+      "elapsedMs": 320
+    },
+    {
+      "id": "DVC-17",
+      "title": "Account form requires Full Name and rejects a stopped-account username variant",
+      "result": "PASS",
+      "elapsedMs": 280
+    },
+    {
+      "id": "DVC-18",
+      "title": "Own role/state are noneditable and password reset is for other accounts",
+      "result": "PASS",
+      "elapsedMs": 336
+    },
+    {
+      "id": "DVC-19",
+      "title": "Permission withdrawal returns a read-only presentation without success",
+      "result": "PASS",
+      "elapsedMs": 411
+    },
+    {
+      "id": "DVC-20",
+      "title": "Stopped account and deleted-record states do not announce a completed save",
+      "result": "PASS",
+      "elapsedMs": 567
+    },
+    {
+      "id": "DVC-21",
+      "title": "Asset deletion has a cancel/confirm boundary and updates synthetic totals",
+      "result": "PASS",
+      "elapsedMs": 400
+    },
+    {
+      "id": "DVC-22",
+      "title": "Image selection at 5,000,000-byte boundary and above has explicit outcomes",
+      "result": "PASS",
+      "elapsedMs": 1095
+    },
+    {
+      "id": "DVC-23",
+      "title": "English layout, raw asset names and device-local language preference",
+      "result": "PASS",
+      "elapsedMs": 379
+    },
+    {
+      "id": "DVC-24",
+      "title": "Mobile Arabic/English layouts fit 320 and 390 px without page-level overflow",
+      "result": "PASS",
+      "elapsedMs": 879
+    },
+    {
+      "id": "DVC-25",
+      "title": "Basic keyboard focus, field labels and modal semantics are observable",
+      "result": "PASS",
+      "elapsedMs": 401
+    },
+    {
+      "id": "DVC-26",
+      "title": "Date entry visibly uses DD/MM/YYYY instead of the browser-owned date mask",
+      "result": "PASS",
+      "elapsedMs": 231
+    },
+    {
+      "id": "DVC-27",
+      "title": "Arabic photo selection has an app-owned localized button, not English native chrome",
+      "result": "PASS",
+      "elapsedMs": 286
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 27,
+    "failed": 0,
+    "notRun": 0,
+    "required": 27,
+    "automationComplete": true
+  },
+  "manualDesignReview": "Separate review required; not inferred from automated results.",
+  "productDesignApproval": "PENDING",
+  "applicationAcceptance": "NOT RUN"
+}
