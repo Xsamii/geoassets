@@ -2205,9 +2205,9 @@
       "fr": "FR-21 FR-24; AC-28; responsive design",
       "ac": "Prototype UI evidence only; application NOT RUN",
       "dr": "PD v0.2 remains unapproved",
-      "desiredStatus": "In Progress",
+      "desiredStatus": "Done",
       "redRun": "PD-RUN-20261213T142945118Z",
-      "greenRun": "PD-RUN-20261213T143210889Z",
+      "greenRun": "PD-RUN-20261213T143640851Z",
       "check": "DVC-31;DVC-34;DVC-35",
       "correction": "Isolate marker transform and separate map control toolbar; real narrow-screen marker clicks.",
       "affectedTask": "T-PD-02-02",
@@ -2217,7 +2217,8 @@
         "title": "[Bug PD-DEF-03] Map marker press motion and phone controls obstruct selection",
         "url": "https://github.com/Xsamii/geoassets/issues/103"
       },
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREX-Y"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREX-Y",
+      "fixCommit": "51afdf35994be28b3425d95fdfd2ec280da54cb6"
     }
   ]
 }

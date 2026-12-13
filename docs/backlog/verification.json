@@ -1,26 +1,26 @@
 {
-  "checkedAt": "2026-12-13T14:14:54.987Z",
+  "checkedAt": "2026-12-13T14:38:15.464Z",
   "project": "https://github.com/users/Xsamii/projects/1",
-  "baseline": "BA v0.3 approved in SRC-04; Product Design v0.1 In Review; Engineering/Implementation gated",
-  "issues": 102,
-  "projectItems": 102,
+  "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 In Review; Engineering/Implementation gated",
+  "issues": 103,
+  "projectItems": 103,
   "types": {
     "Epic": 12,
     "User Story": 29,
     "Task": 59,
-    "Bug": 2
+    "Bug": 3
   },
   "states": {
-    "Done": 18,
+    "Done": 19,
     "Blocked": 73,
     "In Review": 11
   },
-  "parentChildLinks": 90,
+  "parentChildLinks": 91,
   "gates": {
     "ba": "https://github.com/Xsamii/geoassets/issues/19",
     "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
     "engineering": "https://github.com/Xsamii/geoassets/issues/100"
   },
   "errors": [],
-  "scope": "16 approved BA items and 2 retested design defects are Done. 11 Product Design items await review. 73 engineering/delivery items are Blocked. No application Feature or application AC is marked verified by these states."
+  "scope": "16 approved BA items and 3 retested design defects are Done. 11 Product Design items await review. 73 engineering/delivery items are Blocked. No application Feature or application AC is marked verified by these states."
 }

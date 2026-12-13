@@ -2,12 +2,12 @@
 
 [GitHub Project](https://github.com/users/Xsamii/projects/1) · [Machine-readable index](backlog/issue-index.json) · [Verified snapshot](backlog/verification.json)
 
-**102 issues/items:** 12 Epics, 29 Stories, 59 Tasks, 2 genuine design Bugs. Nine business Features remain unchanged; stage-governance epics are not extra application Features. Native hierarchy has 90 parent-child links.
+**103 issues/items:** 12 Epics, 29 Stories, 59 Tasks, 3 genuine design Bugs. Nine business Features remain unchanged; stage-governance epics are not extra application Features. Native hierarchy has 91 parent-child links.
 
 | Status | Items | Meaning |
 |---|---:|---|
-| Done | 18 | 16 client-approved BA work items plus 2 actually retested prototype presentation defects; no application Feature completed |
-| In Review | 11 | Product Design v0.1 outputs and its approval request; not approved by passing checks |
+| Done | 19 | 16 client-approved BA work items plus 3 actually retested prototype presentation/interaction defects; no application Feature completed |
+| In Review | 11 | Product Design v0.2 outputs and its approval request; not approved by passing checks |
 | Blocked | 73 | Engineering placeholders and application delivery work awaiting the next stage gates |
 
 ## Live gate chain
@@ -19,7 +19,7 @@
 
 ## Evidence and limits
 
-[Design package](product-design/README.md), [actual review and Skills evaluation](product-design/Design-Review.md), [portable lifecycle core](process/LIFECYCLE-CORE.md) and [GeoAssets bindings](process/DELIVERY-LIFECYCLE.md). Design defects #101/#102 link the affected story/task, expected date/language criteria, actual before images, failing checks, fix commit and passing retest.
+[Design package](product-design/README.md), [actual review and Skills evaluation](product-design/Design-Review.md), [portable lifecycle core](process/LIFECYCLE-CORE.md) and [GeoAssets bindings](process/DELIVERY-LIFECYCLE.md). Design defects #101/#102/#103 link the affected story/task, expected date/language criteria, actual before images, failing checks, fix commit and passing retest.
 
 The two design defects were logged retrospectively after the local investigation; creation timestamps are not presented as discovery times. Application acceptance remains NOT RUN in [its separate coverage register](quality/Acceptance-Coverage.csv). This is still a Business Backlog; detailed engineering task decomposition, technology choices and estimates follow authorization of that stage. No assignees, estimates or dates were invented.
 
@@ -125,7 +125,7 @@ The two design defects were logged retrospectively after the local investigation
 | Story | State | Tasks / linked design defects |
 |---|---|---|
 | [US-PD-01: Review journeys, screens and product decisions](https://github.com/Xsamii/geoassets/issues/88) | In Review | [T-PD-01-01: Prepare journeys and the screen/state specification](https://github.com/Xsamii/geoassets/issues/89) — In Review<br>[T-PD-01-02: Review PD-D01 to PD-D08 and acceptance coverage](https://github.com/Xsamii/geoassets/issues/90) — In Review |
-| [US-PD-02: Review a bilingual desktop and mobile prototype](https://github.com/Xsamii/geoassets/issues/91) | In Review | [T-PD-02-01: Prepare the synthetic interactive prototype](https://github.com/Xsamii/geoassets/issues/92) — In Review<br>[T-PD-02-02: Review responsive language, date and file-control presentation](https://github.com/Xsamii/geoassets/issues/93) — In Review<br>[PD-DEF-01: Browser date mask shows MM/DD instead of approved DD/MM/YYYY](https://github.com/Xsamii/geoassets/issues/101) — Done<br>[PD-DEF-02: Arabic asset form exposes English native file-control text](https://github.com/Xsamii/geoassets/issues/102) — Done |
+| [US-PD-02: Review a bilingual desktop and mobile prototype](https://github.com/Xsamii/geoassets/issues/91) | In Review | [T-PD-02-01: Prepare the synthetic interactive prototype](https://github.com/Xsamii/geoassets/issues/92) — In Review<br>[T-PD-02-02: Review responsive language, date and file-control presentation](https://github.com/Xsamii/geoassets/issues/93) — In Review<br>[PD-DEF-01: Browser date mask shows MM/DD instead of approved DD/MM/YYYY](https://github.com/Xsamii/geoassets/issues/101) — Done<br>[PD-DEF-02: Arabic asset form exposes English native file-control text](https://github.com/Xsamii/geoassets/issues/102) — Done<br>[PD-DEF-03: Map marker press motion and phone controls obstruct selection](https://github.com/Xsamii/geoassets/issues/103) — Done |
 | [US-PD-03: Verify design evidence and approve the Product Design stage](https://github.com/Xsamii/geoassets/issues/94) | In Review | [T-PD-03-01: Execute design checks and retain failures/corrections/retests](https://github.com/Xsamii/geoassets/issues/95) — In Review<br>[T-PD-03-02: Review practical Skills evaluation, reusable core and measured time](https://github.com/Xsamii/geoassets/issues/96) — In Review<br>[T-PD-03-03: Approve a specific Product Design version before engineering](https://github.com/Xsamii/geoassets/issues/97) — In Review |
 
 ## E-11 — Engineering Planning and Solution Design â€” gated
