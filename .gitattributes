@@ -1,8 +1,10 @@
 # Markdown uses intentional two-space line breaks.
 *.md text eol=lf whitespace=-blank-at-eol
+*.csv text eol=lf
 
 # Preserve the client attachment byte-for-byte, including CRLF.
 docs/sources/Client-Answers-Q01-Q22.txt -text whitespace=cr-at-eol
+docs/sources/Client-Review-v0.2-Decisions.txt -text whitespace=cr-at-eol
 
 # Skill provenance hashes cover exact bytes; preserve upstream line endings.
 .agents/skills/** -text whitespace=-blank-at-eol,cr-at-eol

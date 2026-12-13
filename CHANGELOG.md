@@ -1,5 +1,15 @@
 # Change log
 
+## BA v0.3 — 13 December 2026 — Phase approval pending
+
+- Incorporated client-approved DR-01–DR-10, preserving the exact review as SRC-03 and the earlier immutable baseline.
+- Corrected Arabic search to include ة/ه for search only; Username 3–30, required Full Name <=100, category names <=50, photo <=5,000,000 bytes; removed the proposed forced first-login password change.
+- Updated 36 functional requirements, expanded to 30 business rules, 11 nonfunctional requirements and 57 acceptance criteria, with stable existing identifiers.
+- Added 250-account/50,000-asset growth without core redesign; initial performance targets remain mandatory at 50 accounts/10,000 assets and larger-size results are documented separately.
+- Added lifecycle/Done/defect/retest/release methodology, behavioural Skill evaluation protocol, empty application test-run registers and an honest measured/unrecorded time ledger.
+- Reconciled the Business Backlog with decisions: 10 epics, 25 stories and 50 tasks; closed decision-review work only, kept BA sign-off and application work blocked. The backlog remains distinct from future detailed engineering planning.
+- Updated only the two project-authored Skills and their hashes; upstream versions/licenses unchanged. No new stage-specific Skill, application design or implementation added.
+
 ## Implementation/testing skill pack — 13 December 2026
 
 - Researched upstream skills on the web and added seven repo-local skills: five selected upstream/adapted skills and two GeoAssets-specific implementation/acceptance skills.

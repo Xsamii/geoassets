@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible GeoAssets defect with requirement and test traceability.
+title: "[Bug] "
+labels: ["bug", "type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use for an observed defect. Distinguish product defects from test/environment failures. Do not include passwords, session files or private asset data."
+  - type: dropdown
+    id: features
+    attributes:
+      label: Affected Features
+      multiple: true
+      options: [F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, F-09]
+    validations:
+      required: true
+  - type: input
+    id: work-items
+    attributes:
+      label: Story and Task links
+      description: Link the affected repository issues; add related Feature/Epic where useful.
+    validations:
+      required: true
+  - type: input
+    id: traceability
+    attributes:
+      label: FR / BR / AC and Test / Run IDs
+      description: Include requirement references and test/run IDs; explicitly say not available for an exploratory finding.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Build / commit and environment
+      description: Include browser/device, role and relevant data conditions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction, expected and actual results
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Observed impact
+      options: ["Critical: access violation or data loss", "High: core workflow blocked", "Medium: incorrect behaviour with workaround", "Low: limited usability or presentation impact"]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and related failures
+      description: Sanitized logs, trace or screenshot links; list affected tests. Fix PR and retest Run are added during resolution.
+    validations:
+      required: true

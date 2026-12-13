@@ -121,10 +121,10 @@
       "commit": null,
       "sourceUrl": null,
       "license": "NOASSERTION",
-      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval.",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed.",
       "directory": ".agents/skills/geoassets-implementation",
       "files": {
-        ".agents/skills/geoassets-implementation/SKILL.md": "0e3395619b63de85899cc1e0e9cb5bd14c02cc15a02e7bec1b30017ada7ecf28"
+        ".agents/skills/geoassets-implementation/SKILL.md": "27ad25fcda2c9ac5fd0ba19511a3dd3300e48eafa597c9dca5f3dc4e658368c5"
       }
     },
     {
@@ -134,10 +134,10 @@
       "commit": null,
       "sourceUrl": null,
       "license": "NOASSERTION",
-      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval.",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed.",
       "directory": ".agents/skills/geoassets-acceptance-testing",
       "files": {
-        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "6a07716b02d9b26104f86ee066a51a54b6288002b37d8cc338466bd202335adb"
+        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "7cc5e466c97304feb60b74bafd6f2bee91cdbe93c3c094b88894edbdb608928d"
       }
     }
   ]

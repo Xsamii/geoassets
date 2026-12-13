@@ -1,5 +1,7 @@
 # GeoAssets — Business Analysis v0.2
 
+> إصدار تاريخي؛ المرجع الحالي [BA v0.3](GeoAssets-Business-Analysis-v0.3.md). المستندات المرتبطة في المسارات العامة تحدثت إلى v0.3؛ لمراجعة حزمة v0.2 كاملة استخدم [snapshot db68343](https://github.com/Xsamii/geoassets/tree/db6834380c7cd166414ac9cf43a790ae0e3fea59).
+
 **التاريخ:** 13 ديسمبر 2026  
 **الحالة:** مسودة محدثة للمراجعة بواسطة Business Owner، وليست اعتمادًا للتصميم أو التنفيذ.  
 **المصدر:** [الـ Brief الأصلي](docs/sources/Original-Business-Brief.md) و[إجابات العميل Q-01 إلى Q-22](docs/sources/Client-Answers-Q01-Q22.txt).  

@@ -1,18 +1,28 @@
 {
-  "checkedAt": "2026-12-13T10:26:17.377Z",
+  "checkedAt": "2026-12-13T11:30:00.212Z",
+  "baseline": "BA v0.3 draft; DR-01 to DR-10 approved; phase approval pending",
   "project": "https://github.com/users/Xsamii/projects/1",
   "private": true,
-  "repositoryIssues": 76,
-  "projectItems": 76,
+  "repositoryIssues": 85,
+  "projectItems": 85,
   "epics": 10,
-  "userStories": 22,
-  "tasks": 44,
-  "parentChildLinks": 66,
+  "userStories": 25,
+  "tasks": 50,
+  "parentChildLinks": 75,
   "approvalBlockedEpics": 9,
   "statusCounts": {
-    "Todo": 10,
-    "Blocked": 66
+    "In Review": 9,
+    "Blocked": 70,
+    "Done": 6
   },
+  "statusOptions": [
+    "Backlog",
+    "In Progress",
+    "Done",
+    "Blocked",
+    "Ready",
+    "In Review"
+  ],
   "views": [
     {
       "name": "All work",
@@ -46,5 +56,5 @@
     }
   ],
   "errors": [],
-  "scope": "Project/backlog verification only; no application implementation, BA approval or acceptance-test execution."
+  "scope": "Business Backlog reconciliation only. Done items represent client-approved decision reviews, not application features. BA sign-off and application work remain blocked."
 }

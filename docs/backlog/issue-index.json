@@ -1,7 +1,7 @@
 {
   "project": "https://github.com/users/Xsamii/projects/1",
   "repository": "https://github.com/Xsamii/geoassets",
-  "baseline": "BA v0.2 draft; not approved",
+  "baseline": "BA v0.3 draft; DR-01 to DR-10 approved; phase approval pending",
   "items": [
     {
       "id": "E-00",
@@ -10,17 +10,20 @@
       "feature": "BA",
       "phase": "Business Analysis",
       "parent": null,
-      "goal": "Business Analysis review and approval",
+      "goal": "Review the updated BA v0.3 package while keeping phase approval pending.",
       "fr": "",
       "ac": "",
       "dr": "",
-      "details": "Complete client review, resolve pending business decisions and obtain explicit Business Owner approval of a versioned baseline.",
+      "details": "Integrate client-approved DR-01 through DR-10 and the scalability requirement, review BA v0.3 plus lifecycle/AI evaluation/time methods, and obtain explicit approval of the updated BA baseline.",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_r3fA",
         "number": 1,
         "title": "[Epic E-00] Business Analysis review and approval",
         "url": "https://github.com/Xsamii/geoassets/issues/1"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzrU"
     },
     {
       "id": "E-01",
@@ -39,7 +42,10 @@
         "number": 2,
         "title": "[Epic E-01] Identity and user administration",
         "url": "https://github.com/Xsamii/geoassets/issues/2"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzrc"
     },
     {
       "id": "E-02",
@@ -58,7 +64,10 @@
         "number": 3,
         "title": "[Epic E-02] Asset register and lifecycle",
         "url": "https://github.com/Xsamii/geoassets/issues/3"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzrk"
     },
     {
       "id": "E-03",
@@ -77,7 +86,10 @@
         "number": 4,
         "title": "[Epic E-03] Bilingual asset categories",
         "url": "https://github.com/Xsamii/geoassets/issues/4"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzr0"
     },
     {
       "id": "E-04",
@@ -96,7 +108,10 @@
         "number": 5,
         "title": "[Epic E-04] Asset search and filtering",
         "url": "https://github.com/Xsamii/geoassets/issues/5"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzr8"
     },
     {
       "id": "E-05",
@@ -115,7 +130,10 @@
         "number": 6,
         "title": "[Epic E-05] Saudi geographic coverage and interactive map",
         "url": "https://github.com/Xsamii/geoassets/issues/6"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsA"
     },
     {
       "id": "E-06",
@@ -134,7 +152,10 @@
         "number": 7,
         "title": "[Epic E-06] Nearby-asset duplicate warnings",
         "url": "https://github.com/Xsamii/geoassets/issues/7"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsE"
     },
     {
       "id": "E-07",
@@ -153,7 +174,10 @@
         "number": 8,
         "title": "[Epic E-07] Asset dashboard",
         "url": "https://github.com/Xsamii/geoassets/issues/8"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsM"
     },
     {
       "id": "E-08",
@@ -172,7 +196,10 @@
         "number": 9,
         "title": "[Epic E-08] Arabic and English experience",
         "url": "https://github.com/Xsamii/geoassets/issues/9"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzss"
     },
     {
       "id": "E-09",
@@ -191,7 +218,10 @@
         "number": 10,
         "title": "[Epic E-09] Data integrity and operational quality",
         "url": "https://github.com/Xsamii/geoassets/issues/10"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztQ"
     },
     {
       "id": "US-00-01",
@@ -209,7 +239,10 @@
         "number": 11,
         "title": "[Story US-00-01] Decide concurrency and failure behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/11"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Done",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsg"
     },
     {
       "id": "T-00-01-01",
@@ -228,7 +261,10 @@
         "number": 12,
         "title": "[Task T-00-01-01] Review proximity-outage and concurrent-edit alternatives",
         "url": "https://github.com/Xsamii/geoassets/issues/12"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Done",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztg"
     },
     {
       "id": "T-00-01-02",
@@ -247,7 +283,10 @@
         "number": 13,
         "title": "[Task T-00-01-02] Review photo, map, connection and retry outcomes",
         "url": "https://github.com/Xsamii/geoassets/issues/13"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Done",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzto"
     },
     {
       "id": "US-00-02",
@@ -265,7 +304,10 @@
         "number": 14,
         "title": "[Story US-00-02] Finalize remaining business rules",
         "url": "https://github.com/Xsamii/geoassets/issues/14"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Done",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzs0"
     },
     {
       "id": "T-00-02-01",
@@ -284,7 +326,10 @@
         "number": 15,
         "title": "[Task T-00-02-01] Agree search, dates and geographic-edge examples",
         "url": "https://github.com/Xsamii/geoassets/issues/15"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Done",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzt0"
     },
     {
       "id": "T-00-02-02",
@@ -303,7 +348,10 @@
         "number": 16,
         "title": "[Task T-00-02-02] Agree text/account rules and stale-record outcomes",
         "url": "https://github.com/Xsamii/geoassets/issues/16"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Done",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzt4"
     },
     {
       "id": "US-00-03",
@@ -313,15 +361,18 @@
       "phase": "Business Analysis",
       "parent": "E-00",
       "goal": "As a Business Owner, I want to review and explicitly approve a versioned analysis package, so that later design and delivery have an authorized scope and acceptance baseline.",
-      "fr": "FR-01 through FR-36; NFR-01 through NFR-10",
-      "ac": "AC-01 through AC-54",
-      "dr": "DR-01 through DR-10",
+      "fr": "FR-01 through FR-36; NFR-01 through NFR-11",
+      "ac": "AC-01 through AC-57",
+      "dr": "DR-01 through DR-10 (approved in SRC-03; phase approval pending)",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sD1A",
         "number": 17,
         "title": "[Story US-00-03] Approve the Business Analysis baseline",
         "url": "https://github.com/Xsamii/geoassets/issues/17"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztU"
     },
     {
       "id": "T-00-03-01",
@@ -330,17 +381,20 @@
       "feature": "BA",
       "phase": "Business Analysis",
       "parent": "US-00-03",
-      "goal": "Verify all decisions are incorporated or explicitly deferred with scope exclusions; review features, requirements, rules, permissions, exceptions and acceptance criteria.",
+      "goal": "Review the v0.3 incorporation of approved decisions, account fields, search rules, growth requirement, traceability and process methods. Submit corrections or review evidence; this task is not phase approval.",
       "details": "Verify all decisions are incorporated or explicitly deferred with scope exclusions; review features, requirements, rules, permissions, exceptions and acceptance criteria.",
-      "fr": "FR-01 through FR-36; NFR-01 through NFR-10",
-      "ac": "AC-01 through AC-54",
+      "fr": "FR-01 through FR-36; NFR-01 through NFR-11",
+      "ac": "AC-01 through AC-57",
       "dr": "DR-01 through DR-10",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sEcw",
         "number": 18,
         "title": "[Task T-00-03-01] Review completeness and traceability after decisions",
         "url": "https://github.com/Xsamii/geoassets/issues/18"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzu4"
     },
     {
       "id": "T-00-03-02",
@@ -349,17 +403,20 @@
       "feature": "BA",
       "phase": "Business Analysis",
       "parent": "US-00-03",
-      "goal": "Obtain and record real Business Owner approval in the approval checklist, including version, date and reference. Do not mark complete based on this issue being created, client answers, or repository publication. This is the gate for post-approval work.",
+      "goal": "Record real Business Owner approval of a specific updated BA version. SRC-03 approves decisions but explicitly leaves phase approval pending. Keep this gate open/Blocked until a later explicit approval reference exists.",
       "details": "Obtain and record real Business Owner approval in the approval checklist, including version, date and reference. Do not mark complete based on this issue being created, client answers, or repository publication. This is the gate for post-approval work.",
-      "fr": "FR-01 through FR-36; NFR-01 through NFR-10",
-      "ac": "AC-01 through AC-54",
+      "fr": "FR-01 through FR-36; NFR-01 through NFR-11",
+      "ac": "AC-01 through AC-57",
       "dr": "DR-01 through DR-10",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sFKQ",
         "number": 19,
         "title": "[Task T-00-03-02] Record Business Owner approval of a specific BA version",
         "url": "https://github.com/Xsamii/geoassets/issues/19"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvg"
     },
     {
       "id": "US-01-01",
@@ -370,14 +427,17 @@
       "parent": "E-01",
       "goal": "As a authorized user, I want to sign in using my username and password, so that I can access only the functions permitted to my active account.",
       "fr": "FR-01 FR-04 FR-07 FR-08",
-      "ac": "AC-01 AC-07 AC-09",
+      "ac": "AC-01 AC-07 AC-09 AC-56",
       "dr": "DR-07 DR-08",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sFuA",
         "number": 20,
         "title": "[Story US-01-01] Sign in using local credentials",
         "url": "https://github.com/Xsamii/geoassets/issues/20"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsk"
     },
     {
       "id": "T-01-01-01",
@@ -389,14 +449,17 @@
       "goal": "After approval, deliver local credential entry and correct rejection of invalid or stopped accounts; exclude self-registration and SSO. First-admin and session mechanisms require engineering review.",
       "details": "After approval, deliver local credential entry and correct rejection of invalid or stopped accounts; exclude self-registration and SSO. First-admin and session mechanisms require engineering review.",
       "fr": "FR-01 FR-04 FR-07 FR-08",
-      "ac": "AC-01 AC-07 AC-09",
+      "ac": "AC-01 AC-07 AC-09 AC-56",
       "dr": "DR-07 DR-08",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sGUQ",
         "number": 21,
         "title": "[Task T-01-01-01] Deliver local sign-in and access-denial behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/21"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvA"
     },
     {
       "id": "T-01-01-02",
@@ -408,14 +471,17 @@
       "goal": "Cover case-insensitive usernames, case-sensitive passwords, inactive accounts and direct protected requests, using the approved credential policy.",
       "details": "Cover case-insensitive usernames, case-sensitive passwords, inactive accounts and direct protected requests, using the approved credential policy.",
       "fr": "FR-01 FR-04 FR-07 FR-08",
-      "ac": "AC-01 AC-07 AC-09",
+      "ac": "AC-01 AC-07 AC-09 AC-56",
       "dr": "DR-07 DR-08",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sG5g",
         "number": 22,
         "title": "[Task T-01-01-02] Verify credential matching and unauthenticated access",
         "url": "https://github.com/Xsamii/geoassets/issues/22"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvs"
     },
     {
       "id": "US-01-02",
@@ -426,14 +492,17 @@
       "parent": "E-01",
       "goal": "As a administrator, I want to create and maintain accounts, roles and password resets, so that authorized staff can gain or lose access through a controlled process.",
       "fr": "FR-02 FR-03 FR-04",
-      "ac": "AC-03 AC-04 AC-06 AC-07",
+      "ac": "AC-03 AC-04 AC-06 AC-07 AC-56 AC-57",
       "dr": "DR-07 DR-08",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sHfQ",
         "number": 23,
         "title": "[Story US-01-02] Manage user accounts and password resets",
         "url": "https://github.com/Xsamii/geoassets/issues/23"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzs8"
     },
     {
       "id": "T-01-02-01",
@@ -442,17 +511,20 @@
       "feature": "F-01",
       "phase": "After BA approval",
       "parent": "US-01-02",
-      "goal": "Provide approved account fields, creation, editing, activation, stopping, role changes and password reset; do not permanently delete accounts or add unapproved delivery channels.",
+      "goal": "After the phase/design/engineering gates, deliver Username 3–30 with the allowed characters and active/stopped uniqueness, required Full Name <=100, role/status management and administrator-set/reset passwords for others. Do not add required Username editing, forced first-login change, self-service password change or email/SMS recovery.",
       "details": "Provide approved account fields, creation, editing, activation, stopping, role changes and password reset; do not permanently delete accounts or add unapproved delivery channels.",
       "fr": "FR-02 FR-03 FR-04",
-      "ac": "AC-03 AC-04 AC-06 AC-07",
+      "ac": "AC-03 AC-04 AC-06 AC-07 AC-56 AC-57",
       "dr": "DR-07 DR-08",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sIVg",
         "number": 24,
         "title": "[Task T-01-02-01] Deliver account lifecycle and reset workflow",
         "url": "https://github.com/Xsamii/geoassets/issues/24"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuw"
     },
     {
       "id": "T-01-02-02",
@@ -464,14 +536,17 @@
       "goal": "Test username uniqueness including simultaneous creation, the approved stopped-account policy, role changes and the agreed reset outcomes.",
       "details": "Test username uniqueness including simultaneous creation, the approved stopped-account policy, role changes and the agreed reset outcomes.",
       "fr": "FR-02 FR-03 FR-04",
-      "ac": "AC-03 AC-04 AC-06 AC-07",
+      "ac": "AC-03 AC-04 AC-06 AC-07 AC-56 AC-57",
       "dr": "DR-07 DR-08",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sJFQ",
         "number": 25,
         "title": "[Task T-01-02-02] Verify uniqueness and lifecycle rules",
         "url": "https://github.com/Xsamii/geoassets/issues/25"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvc"
     },
     {
       "id": "US-01-03",
@@ -489,7 +564,10 @@
         "number": 26,
         "title": "[Story US-01-03] Preserve administrator access and enforce current permissions",
         "url": "https://github.com/Xsamii/geoassets/issues/26"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztc"
     },
     {
       "id": "T-01-03-01",
@@ -508,7 +586,10 @@
         "number": 27,
         "title": "[Task T-01-03-01] Deliver administrator safeguards and next-request permissions",
         "url": "https://github.com/Xsamii/geoassets/issues/27"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzu8"
     },
     {
       "id": "T-01-03-02",
@@ -527,7 +608,10 @@
         "number": 28,
         "title": "[Task T-01-03-02] Verify concurrent administrator changes and active sessions",
         "url": "https://github.com/Xsamii/geoassets/issues/28"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvk"
     },
     {
       "id": "US-02-01",
@@ -545,7 +629,10 @@
         "number": 29,
         "title": "[Story US-02-01] Register a geographic asset",
         "url": "https://github.com/Xsamii/geoassets/issues/29"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzs4"
     },
     {
       "id": "T-02-01-01",
@@ -564,7 +651,10 @@
         "number": 30,
         "title": "[Task T-02-01-01] Deliver asset registration and immutable identifiers",
         "url": "https://github.com/Xsamii/geoassets/issues/30"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuI"
     },
     {
       "id": "T-02-01-02",
@@ -583,7 +673,10 @@
         "number": 31,
         "title": "[Task T-02-01-02] Verify asset validation and identifier integrity",
         "url": "https://github.com/Xsamii/geoassets/issues/31"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuc"
     },
     {
       "id": "US-02-02",
@@ -601,7 +694,10 @@
         "number": 32,
         "title": "[Story US-02-02] Update asset details, condition and photo",
         "url": "https://github.com/Xsamii/geoassets/issues/32"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztY"
     },
     {
       "id": "T-02-02-01",
@@ -620,7 +716,10 @@
         "number": 33,
         "title": "[Task T-02-02-01] Deliver asset editing and optional single-photo lifecycle",
         "url": "https://github.com/Xsamii/geoassets/issues/33"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuo"
     },
     {
       "id": "T-02-02-02",
@@ -639,7 +738,10 @@
         "number": 34,
         "title": "[Task T-02-02-02] Verify edit, photo and condition exceptions",
         "url": "https://github.com/Xsamii/geoassets/issues/34"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvI"
     },
     {
       "id": "US-02-03",
@@ -657,7 +759,10 @@
         "number": 35,
         "title": "[Story US-02-03] Soft-delete an asset consistently",
         "url": "https://github.com/Xsamii/geoassets/issues/35"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztk"
     },
     {
       "id": "T-02-03-01",
@@ -676,7 +781,10 @@
         "number": 36,
         "title": "[Task T-02-03-01] Deliver confirmed soft deletion and consistent exclusion",
         "url": "https://github.com/Xsamii/geoassets/issues/36"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuM"
     },
     {
       "id": "T-02-03-02",
@@ -695,7 +803,10 @@
         "number": 37,
         "title": "[Task T-02-03-02] Verify deletion across views and stale requests",
         "url": "https://github.com/Xsamii/geoassets/issues/37"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzus"
     },
     {
       "id": "US-03-01",
@@ -706,14 +817,17 @@
       "parent": "E-03",
       "goal": "As a administrator, I want to create and edit categories with Arabic and English names, so that assets use consistent classifications in either interface language.",
       "fr": "FR-16 FR-18 FR-32",
-      "ac": "AC-20 AC-21 AC-38",
+      "ac": "AC-20 AC-21 AC-38 AC-56",
       "dr": "DR-07",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sSpQ",
         "number": 38,
         "title": "[Story US-03-01] Maintain bilingual flat categories",
         "url": "https://github.com/Xsamii/geoassets/issues/38"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzso"
     },
     {
       "id": "T-03-01-01",
@@ -722,17 +836,20 @@
       "feature": "F-03",
       "phase": "After BA approval",
       "parent": "US-03-01",
-      "goal": "Require both names and uniqueness within each language using the approved text rules; keep classification flat and one category per asset.",
+      "goal": "Deliver flat categories with required Arabic and English names, each <=50 characters and unique within its language after approved name trimming. Search normalization must not be reused for category uniqueness.",
       "details": "Require both names and uniqueness within each language using the approved text rules; keep classification flat and one category per asset.",
       "fr": "FR-16 FR-18 FR-32",
-      "ac": "AC-20 AC-21 AC-38",
+      "ac": "AC-20 AC-21 AC-38 AC-56",
       "dr": "DR-07",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sTQg",
         "number": 39,
         "title": "[Task T-03-01-01] Deliver bilingual category creation and editing",
         "url": "https://github.com/Xsamii/geoassets/issues/39"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuE"
     },
     {
       "id": "T-03-01-02",
@@ -744,14 +861,17 @@
       "goal": "Test missing or duplicated names, concurrent duplicate names, language switching and category renaming without moving or disconnecting existing assets.",
       "details": "Test missing or duplicated names, concurrent duplicate names, language switching and category renaming without moving or disconnecting existing assets.",
       "fr": "FR-16 FR-18 FR-32",
-      "ac": "AC-20 AC-21 AC-38",
+      "ac": "AC-20 AC-21 AC-38 AC-56",
       "dr": "DR-07",
       "issue": {
         "id": "I_kwDOWRoH288AAAABn_sT1w",
         "number": 40,
         "title": "[Task T-03-01-02] Verify names and existing asset references",
         "url": "https://github.com/Xsamii/geoassets/issues/40"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuQ"
     },
     {
       "id": "US-03-02",
@@ -769,7 +889,10 @@
         "number": 41,
         "title": "[Story US-03-02] Protect categories used by assets",
         "url": "https://github.com/Xsamii/geoassets/issues/41"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztM"
     },
     {
       "id": "T-03-02-01",
@@ -788,7 +911,10 @@
         "number": 42,
         "title": "[Task T-03-02-01] Deliver category deletion eligibility and clear rejection",
         "url": "https://github.com/Xsamii/geoassets/issues/42"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuU"
     },
     {
       "id": "T-03-02-02",
@@ -807,7 +933,10 @@
         "number": 43,
         "title": "[Task T-03-02-02] Verify historical references and deletion races",
         "url": "https://github.com/Xsamii/geoassets/issues/43"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuA"
     },
     {
       "id": "US-04-01",
@@ -825,7 +954,10 @@
         "number": 44,
         "title": "[Story US-04-01] Search asset names and numbers",
         "url": "https://github.com/Xsamii/geoassets/issues/44"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvM"
     },
     {
       "id": "T-04-01-01",
@@ -834,7 +966,7 @@
       "feature": "F-04",
       "phase": "After BA approval",
       "parent": "US-04-01",
-      "goal": "Apply the approved English/Arabic comparison semantics to active asset names and numbers without changing stored original text.",
+      "goal": "Deliver partial name/number search ignoring English case and Arabic diacritics/tatweel, equating أ/إ/آ/ا, ى/ي and ة/ه for search only without modifying stored data; empty search adds no constraint.",
       "details": "Apply the approved English/Arabic comparison semantics to active asset names and numbers without changing stored original text.",
       "fr": "FR-19",
       "ac": "AC-24 AC-25 AC-26 AC-41",
@@ -844,7 +976,10 @@
         "number": 45,
         "title": "[Task T-04-01-01] Deliver approved partial and normalized search",
         "url": "https://github.com/Xsamii/geoassets/issues/45"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzv8"
     },
     {
       "id": "T-04-01-02",
@@ -863,7 +998,10 @@
         "number": 46,
         "title": "[Task T-04-01-02] Verify a bilingual search example set",
         "url": "https://github.com/Xsamii/geoassets/issues/46"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyM"
     },
     {
       "id": "US-04-02",
@@ -881,7 +1019,10 @@
         "number": 47,
         "title": "[Story US-04-02] Filter assets consistently across list and map",
         "url": "https://github.com/Xsamii/geoassets/issues/47"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyQ"
     },
     {
       "id": "T-04-02-01",
@@ -890,7 +1031,7 @@
       "feature": "F-04",
       "phase": "After BA approval",
       "parent": "US-04-02",
-      "goal": "Support category, status and registration-date range with approved combination and inclusive/open-ended rules; default ordering remains a Product Design decision.",
+      "goal": "Deliver AND-combined category/status/date filters synchronized across list/map. Date ends are inclusive by Asia/Riyadh local day, a single end is allowed and reversed ranges show validation. Default ordering remains a Product Design detail.",
       "details": "Support category, status and registration-date range with approved combination and inclusive/open-ended rules; default ordering remains a Product Design decision.",
       "fr": "FR-20 FR-21 FR-33",
       "ac": "AC-27 AC-28 AC-41",
@@ -900,7 +1041,10 @@
         "number": 48,
         "title": "[Task T-04-02-01] Deliver shared list/map filters and date semantics",
         "url": "https://github.com/Xsamii/geoassets/issues/48"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyg"
     },
     {
       "id": "T-04-02-02",
@@ -919,7 +1063,10 @@
         "number": 49,
         "title": "[Task T-04-02-02] Verify combined filters and Riyadh date edges",
         "url": "https://github.com/Xsamii/geoassets/issues/49"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz1M"
     },
     {
       "id": "US-05-01",
@@ -937,7 +1084,10 @@
         "number": 50,
         "title": "[Story US-05-01] Choose an asset point inside Saudi Arabia",
         "url": "https://github.com/Xsamii/geoassets/issues/50"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz3A"
     },
     {
       "id": "T-05-01-01",
@@ -956,7 +1106,10 @@
         "number": 51,
         "title": "[Task T-05-01-01] Review map and boundary options then deliver valid location selection",
         "url": "https://github.com/Xsamii/geoassets/issues/51"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz3w"
     },
     {
       "id": "T-05-01-02",
@@ -975,7 +1128,10 @@
         "number": 52,
         "title": "[Task T-05-01-02] Verify geographic boundaries and unavailable-map behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/52"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz34"
     },
     {
       "id": "US-05-02",
@@ -993,7 +1149,10 @@
         "number": 53,
         "title": "[Story US-05-02] Explore assets on an interactive map",
         "url": "https://github.com/Xsamii/geoassets/issues/53"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz6g"
     },
     {
       "id": "T-05-02-01",
@@ -1012,7 +1171,10 @@
         "number": 54,
         "title": "[Task T-05-02-01] Deliver map browsing and asset detail selection",
         "url": "https://github.com/Xsamii/geoassets/issues/54"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7c"
     },
     {
       "id": "T-05-02-02",
@@ -1031,7 +1193,10 @@
         "number": 55,
         "title": "[Task T-05-02-02] Verify mobile map interaction and map/list fallback",
         "url": "https://github.com/Xsamii/geoassets/issues/55"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7g"
     },
     {
       "id": "US-06-01",
@@ -1049,7 +1214,10 @@
         "number": 56,
         "title": "[Story US-06-01] Review nearby possible duplicates before saving",
         "url": "https://github.com/Xsamii/geoassets/issues/56"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz8o"
     },
     {
       "id": "T-06-01-01",
@@ -1068,7 +1236,10 @@
         "number": 57,
         "title": "[Task T-06-01-01] Deliver the inclusive 10-metre warning and explicit continuation",
         "url": "https://github.com/Xsamii/geoassets/issues/57"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Q"
     },
     {
       "id": "T-06-01-02",
@@ -1087,7 +1258,10 @@
         "number": 58,
         "title": "[Task T-06-01-02] Verify proximity threshold and inclusion rules",
         "url": "https://github.com/Xsamii/geoassets/issues/58"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Y"
     },
     {
       "id": "US-06-02",
@@ -1105,7 +1279,10 @@
         "number": 59,
         "title": "[Story US-06-02] Recheck proximity when location or category changes",
         "url": "https://github.com/Xsamii/geoassets/issues/59"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz-8"
     },
     {
       "id": "T-06-02-01",
@@ -1114,7 +1291,7 @@
       "feature": "F-06",
       "phase": "After BA approval",
       "parent": "US-06-02",
-      "goal": "Recheck on location or category change, exclude the edited asset itself, and apply the approved outage policy without calling an unavailable check clear.",
+      "goal": "Recheck changed location/category excluding self. If the required check fails, temporarily block saving, retain available inputs and allow retry. A successful nearby warning remains bypassable without a reason.",
       "details": "Recheck on location or category change, exclude the edited asset itself, and apply the approved outage policy without calling an unavailable check clear.",
       "fr": "FR-27 FR-28 FR-35",
       "ac": "AC-32 AC-44",
@@ -1124,7 +1301,10 @@
         "number": 60,
         "title": "[Task T-06-02-01] Deliver edit-time rechecking and approved check-outage behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/60"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz_w"
     },
     {
       "id": "T-06-02-02",
@@ -1143,7 +1323,10 @@
         "number": 61,
         "title": "[Task T-06-02-02] Verify self-exclusion, changed categories and check failures",
         "url": "https://github.com/Xsamii/geoassets/issues/61"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0A8"
     },
     {
       "id": "US-07-01",
@@ -1161,7 +1344,10 @@
         "number": 62,
         "title": "[Story US-07-01] View the current asset overview",
         "url": "https://github.com/Xsamii/geoassets/issues/62"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0DE"
     },
     {
       "id": "T-07-01-01",
@@ -1180,7 +1366,10 @@
         "number": 63,
         "title": "[Task T-07-01-01] Deliver global dashboard totals and distributions",
         "url": "https://github.com/Xsamii/geoassets/issues/63"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Dg"
     },
     {
       "id": "T-07-01-02",
@@ -1199,7 +1388,10 @@
         "number": 64,
         "title": "[Task T-07-01-02] Verify totals after asset changes and with no records",
         "url": "https://github.com/Xsamii/geoassets/issues/64"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0D8"
     },
     {
       "id": "US-08-01",
@@ -1217,7 +1409,10 @@
         "number": 65,
         "title": "[Story US-08-01] Use Arabic or English with the correct layout",
         "url": "https://github.com/Xsamii/geoassets/issues/65"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0F8"
     },
     {
       "id": "T-08-01-01",
@@ -1236,7 +1431,10 @@
         "number": 66,
         "title": "[Task T-08-01-01] Deliver complete bilingual interface and local preference",
         "url": "https://github.com/Xsamii/geoassets/issues/66"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Gk"
     },
     {
       "id": "T-08-01-02",
@@ -1255,7 +1453,10 @@
         "number": 67,
         "title": "[Task T-08-01-02] Verify language coverage and retained choice",
         "url": "https://github.com/Xsamii/geoassets/issues/67"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Go"
     },
     {
       "id": "US-08-02",
@@ -1273,7 +1474,10 @@
         "number": 68,
         "title": "[Story US-08-02] Read consistent Saudi registration dates",
         "url": "https://github.com/Xsamii/geoassets/issues/68"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0IY"
     },
     {
       "id": "T-08-02-01",
@@ -1292,7 +1496,10 @@
         "number": 69,
         "title": "[Task T-08-02-01] Deliver Gregorian Riyadh date presentation",
         "url": "https://github.com/Xsamii/geoassets/issues/69"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0I8"
     },
     {
       "id": "T-08-02-02",
@@ -1311,7 +1518,10 @@
         "number": 70,
         "title": "[Task T-08-02-02] Verify local-midnight and immutable-date cases",
         "url": "https://github.com/Xsamii/geoassets/issues/70"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0w4"
     },
     {
       "id": "US-09-01",
@@ -1329,7 +1539,10 @@
         "number": 71,
         "title": "[Story US-09-01] Receive trustworthy save and conflict outcomes",
         "url": "https://github.com/Xsamii/geoassets/issues/71"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB05w"
     },
     {
       "id": "T-09-01-01",
@@ -1348,7 +1561,10 @@
         "number": 72,
         "title": "[Task T-09-01-01] Deliver approved failure, retry and concurrent-edit behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/72"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB090"
     },
     {
       "id": "T-09-01-02",
@@ -1367,7 +1583,10 @@
         "number": 73,
         "title": "[Task T-09-01-02] Verify interruption and concurrency scenarios end to end",
         "url": "https://github.com/Xsamii/geoassets/issues/73"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1CE"
     },
     {
       "id": "US-09-02",
@@ -1385,7 +1604,10 @@
         "number": 74,
         "title": "[Story US-09-02] Validate performance, accessibility and operating readiness",
         "url": "https://github.com/Xsamii/geoassets/issues/74"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1H4"
     },
     {
       "id": "T-09-02-01",
@@ -1404,7 +1626,10 @@
         "number": 75,
         "title": "[Task T-09-02-01] Define measurement conditions and operational/security recommendations",
         "url": "https://github.com/Xsamii/geoassets/issues/75"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1IY"
     },
     {
       "id": "T-09-02-02",
@@ -1423,7 +1648,199 @@
         "number": 76,
         "title": "[Task T-09-02-02] Execute quality checks and capture acceptance evidence",
         "url": "https://github.com/Xsamii/geoassets/issues/76"
-      }
+      },
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1Kc"
+    },
+    {
+      "id": "US-00-04",
+      "type": "User Story",
+      "title": "[Story US-00-04] Review lifecycle governance and traceability",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "E-00",
+      "goal": "As Business Owner, I want a clear lifecycle for states, feature completion, defects, retesting and release readiness, so progress reflects accepted evidence instead of issue counts.",
+      "fr": "Process governance; no additional application Feature",
+      "ac": "Process review of lifecycle, traceability and readiness definitions",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY3xQ",
+        "number": 77,
+        "title": "[Story US-00-04] Review lifecycle governance and traceability",
+        "url": "https://github.com/Xsamii/geoassets/issues/77"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcuk"
+    },
+    {
+      "id": "T-00-04-01",
+      "type": "Task",
+      "title": "[Task T-00-04-01] Review work-item states, feature Done and traceability",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-04",
+      "goal": "Review docs/process/DELIVERY-LIFECYCLE.md, Ready/Done at each level and AC-to-test/run/evidence registers; distinguish the Business Backlog from the later detailed engineering plan.",
+      "fr": "Process governance; no additional application Feature",
+      "ac": "Process review of lifecycle, traceability and readiness definitions",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY4eA",
+        "number": 78,
+        "title": "[Task T-00-04-01] Review work-item states, feature Done and traceability",
+        "url": "https://github.com/Xsamii/geoassets/issues/78"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcvQ"
+    },
+    {
+      "id": "T-00-04-02",
+      "type": "Task",
+      "title": "[Task T-00-04-02] Review defect, retest, change and release workflow",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-04",
+      "goal": "Review Bug links/template, fix and retest evidence, reopening affected work, business-change synchronization and future release gates without executing future stages.",
+      "fr": "Process governance; no additional application Feature",
+      "ac": "Process review of lifecycle, traceability and readiness definitions",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY5CQ",
+        "number": 79,
+        "title": "[Task T-00-04-02] Review defect, retest, change and release workflow",
+        "url": "https://github.com/Xsamii/geoassets/issues/79"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcvU"
+    },
+    {
+      "id": "US-00-05",
+      "type": "User Story",
+      "title": "[Story US-00-05] Review Skills evaluation and honest time tracking",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "E-00",
+      "goal": "As Business Owner, I want a practical way to evaluate Skill behaviour and record work/review/correction time, so quality, time and cost improvements can be assessed from evidence.",
+      "fr": "Project methodology; no additional application Feature",
+      "ac": "Process review; no behavioural Skill or app test pass implied",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY5ug",
+        "number": 80,
+        "title": "[Story US-00-05] Review Skills evaluation and honest time tracking",
+        "url": "https://github.com/Xsamii/geoassets/issues/80"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcxM"
+    },
+    {
+      "id": "T-00-05-01",
+      "type": "Task",
+      "title": "[Task T-00-05-01] Review behavioural Skills evaluation protocol",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-05",
+      "goal": "Review docs/process/SKILL-EVALUATION.md: representative scenarios, controlled comparisons where useful, reviewer evidence, correction tracking and quality/time/cost metrics. Planned scenarios are not independent runs or proven savings.",
+      "fr": "Project methodology; no additional application Feature",
+      "ac": "Process review; no behavioural Skill or app test pass implied",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY6Tw",
+        "number": 81,
+        "title": "[Task T-00-05-01] Review behavioural Skills evaluation protocol",
+        "url": "https://github.com/Xsamii/geoassets/issues/81"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcyQ"
+    },
+    {
+      "id": "T-00-05-02",
+      "type": "Task",
+      "title": "[Task T-00-05-02] Review measured time log and historical gaps",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-05",
+      "goal": "Review docs/process/TIME-TRACKING.md and the time ledger: observed elapsed vs active/human/reported/unknown effort, review/rework records, missing historical time and unavailable cost values.",
+      "fr": "Project methodology; no additional application Feature",
+      "ac": "Process review; no behavioural Skill or app test pass implied",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "In Review",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY6vw",
+        "number": 82,
+        "title": "[Task T-00-05-02] Review measured time log and historical gaps",
+        "url": "https://github.com/Xsamii/geoassets/issues/82"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcyY"
+    },
+    {
+      "id": "US-09-03",
+      "type": "User Story",
+      "title": "[Story US-09-03] Plan and measure growth without core redesign",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "E-09",
+      "goal": "As Business Owner, I want growth from 50 accounts/10,000 assets to 250 accounts/50,000 assets without redesigning the core architecture, so the initial design has a documented growth path.",
+      "fr": "NFR-03 NFR-11",
+      "ac": "AC-49 AC-50 AC-55",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY7TQ",
+        "number": 83,
+        "title": "[Story US-09-03] Plan and measure growth without core redesign",
+        "url": "https://github.com/Xsamii/geoassets/issues/83"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCcz0"
+    },
+    {
+      "id": "T-09-03-01",
+      "type": "Task",
+      "title": "[Task T-09-03-01] Document growth rationale and the two measurement scenarios",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "US-09-03",
+      "goal": "After BA approval and in Engineering Planning, document architecture growth rationale, realistic initial/larger datasets, concurrency/network/device/timing definitions and any bottlenecks; neither account count is concurrency or a ceiling.",
+      "fr": "NFR-03 NFR-11",
+      "ac": "AC-49 AC-50 AC-55",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY77w",
+        "number": 84,
+        "title": "[Task T-09-03-01] Document growth rationale and the two measurement scenarios",
+        "url": "https://github.com/Xsamii/geoassets/issues/84"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCc0o"
+    },
+    {
+      "id": "T-09-03-02",
+      "type": "Task",
+      "title": "[Task T-09-03-02] Measure and document initial and larger-size performance",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "US-09-03",
+      "goal": "After implementation, verify mandatory <=3-second pages and <=2-second search/filtering at 50 accounts/10,000 assets under agreed conditions; measure/document 250 accounts/50,000 assets without silently imposing the initial targets there.",
+      "fr": "NFR-03 NFR-11",
+      "ac": "AC-49 AC-50 AC-55",
+      "dr": "",
+      "baseline": "BA v0.3 draft; DR decisions approved; phase approval pending",
+      "desiredStatus": "Blocked",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABoAY8ew",
+        "number": 85,
+        "title": "[Task T-09-03-02] Measure and document initial and larger-size performance",
+        "url": "https://github.com/Xsamii/geoassets/issues/85"
+      },
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCc2c"
     }
   ]
 }

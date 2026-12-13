@@ -5,7 +5,7 @@ description: Verify an implemented GeoAssets story against approved acceptance c
 
 # Verify a GeoAssets implementation
 
-Read the story/task, [acceptance criteria](../../../docs/Acceptance-Criteria.md), [traceability](../../../docs/Traceability-Matrix.md), [decisions](../../../docs/Decision-Register.md), and [approval](../../../docs/Approval-Checklist.md). Preserve the current/future scope split. If there is no implemented app, report that implementation tests are not runnable; document/skill validation is a different result.
+Read the story/task, [acceptance criteria](../../../docs/Acceptance-Criteria.md), [traceability](../../../docs/Traceability-Matrix.md), [decisions](../../../docs/Decision-Register.md), and [approval](../../../docs/Approval-Checklist.md). Preserve the current/future scope split. DR-01 through DR-10 are approved, but BA v0.3 still awaits phase approval. If there is no implemented app, report that implementation tests are not runnable; document/skill validation is a different result.
 
 ## Build a focused acceptance inventory
 
@@ -20,7 +20,8 @@ For each applicable AC, record: approved expected behaviour, fixture, action, as
 | Proximity — AC-30 to AC-33 | Independent fixtures below/at/above 10 metres, same category only, nondeleted/out-of-service inclusion, self-exclusion, edit recheck and intentional warning bypass |
 | Indicators/language — AC-34 to AC-41 | Reconciled global counts, refresh, empty state, RTL/LTR, device-local preference, unchanged raw asset text and Saudi local-day display |
 | Failures — AC-42 to AC-48 | Approved map/photo/check outages, stale edit, unknown save result, repeated same operation, deleted record and changed permissions |
-| Quality — AC-49 to AC-54 | Documented performance conditions, supported browser/device matrix, basic accessibility and operational/security recommendations within scope |
+| Quality — AC-49 to AC-55 | Documented performance conditions, supported browser/device matrix, basic accessibility and operational/security recommendations and documented 250-account/50,000-asset growth evidence within scope |
+| Additional fields/password scope — AC-56/57 | Username 3–30 and specified characters, required Full Name <=100, category names <=50, image <=5,000,000 bytes, no required username change/forced first-login password change/self-service recovery |
 
 ## Match the test to the risk
 
@@ -35,3 +36,5 @@ For each applicable AC, record: approved expected behaviour, fixture, action, as
 ## Report
 
 Use [verification-before-completion](../verification-before-completion/SKILL.md). Provide tested commit/environment, FR/AC-to-test mapping, command/method, passed/failed/skipped counts, blockers and sanitized evidence paths. Do not close Business Owner approval based on technical results. When a result fails, investigate with [systematic-debugging](../systematic-debugging/SKILL.md); do not weaken approved assertions to match the defect.
+
+Use the lifecycle registers to link AC → Test ID → Run ID → evidence → Bug → fix → retest. Reopen affected story/feature readiness when a verified regression invalidates Done. Packaging integrity checks are not behavioural skill evaluation; follow docs/process/SKILL-EVALUATION.md and record real review/correction time without inventing historical effort.

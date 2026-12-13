@@ -1,6 +1,6 @@
 # GeoAssets — Proposed Business Scope Changes
 
-> **Future enhancements only.** Current delivery is the original scope clarified in [Business Analysis v0.2](GeoAssets-Business-Analysis-v0.2.md). This earlier expansion proposal is historical context, not an approved implementation plan.
+> **Future enhancements only.** Current delivery is the original scope clarified in [Business Analysis v0.3](GeoAssets-Business-Analysis-v0.3.md). This earlier expansion proposal is historical context, not an approved implementation plan.
 
 **Purpose:** Extend the original geographic asset register with maintenance management and supporting inventory management.
 

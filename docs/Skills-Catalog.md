@@ -78,3 +78,7 @@ The five verifier tests use temporary fixtures to check a valid inventory, chang
 Skill frontmatter is also checked during preparation with the skill-creator validator. A local temporary tooling environment was used for PyYAML; it is not an application dependency. Validation of packaging is not an application test result or a claim of a full security audit.
 
 To update an imported skill: inspect the candidate commit and license, use the skill-installer helper with an explicit commit into a staging directory, review changes and references, apply/document local adaptations, refresh only the intended manifest entries and file hashes, then rerun validation. Do not refresh hashes automatically merely to hide unexpected file changes. Do not install repository-wide hooks or silently replace the approved architecture.
+
+## v0.3 behavioural evaluation and lifecycle clarification
+
+DR-01 through DR-10 are now approved in SRC-03, while BA phase approval remains pending. The two GeoAssets-authored skills were updated to the new field/search/password/growth requirements; upstream copies remain pinned and unchanged. See [behavioural evaluation](process/SKILL-EVALUATION.md), [delivery lifecycle](process/DELIVERY-LIFECYCLE.md) and [time records](process/TIME-TRACKING.md). No independent skill-output benchmark, application acceptance or time/cost saving has been established by packaging tests.
