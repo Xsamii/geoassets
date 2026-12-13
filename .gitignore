@@ -10,3 +10,12 @@ dist/
 *.pem
 .DS_Store
 Thumbs.db
+
+# Local browser sessions, authentication state and generated test evidence
+.playwright/
+.playwright-cli/
+playwright-report/
+test-results/
+coverage/
+artifacts/qa/
+__pycache__/

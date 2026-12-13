@@ -32,11 +32,13 @@
 
 ## تعليمات وWorkflows وSkills المشروع
 
+- [Implementation and testing skills catalogue](docs/Skills-Catalog.md): سبع Skills محلية داخل `.agents/skills`، تشمل مصادر مثبتة الإصدار من OpenAI وMicrosoft وSuperpowers، وإرشادات GeoAssets للتنفيذ والقبول. وجودها لا يغير حالة اعتماد BA.
+
 - [Project instructions](docs/process/INSTRUCTIONS.md): تعليمات التعاون الخاصة بالمشروع، موثقة ضمن هذه الحزمة.
 - [Analysis workflow](docs/process/WORKFLOWS.md): سير إعداد ومراجعة وتحويل التحليل لخط أساس معتمد.
 - [Skills and tooling inventory](docs/process/SKILLS-AND-TOOLS.md): بيان ما استخدم وما لم ينشأ، دون ادعاء وجود Skills غير مستخدمة.
 
-هذه الملفات توثق تعليمات المشروع وسير عمله؛ لا تتضمن إعدادات الجهاز أو بيانات المصادقة. أضيفت وثائق العملية لتوثيق وتسليم العمل الحالي، وليست ملفات كانت موجودة قبل إعداد التحليل.
+هذه الملفات توثق تعليمات المشروع وسير عمله؛ لا تتضمن إعدادات الجهاز أو بيانات المصادقة. أضيفت وثائق العملية عند إعداد التحليل، وأضيفت لاحقًا Skills التنفيذ والاختبار بطلب المستخدم مع المصادر والتراخيص.
 
 ## نسخة المشاركة
 

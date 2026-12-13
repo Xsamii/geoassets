@@ -1,5 +1,12 @@
 # Change log
 
+## Implementation/testing skill pack — 13 December 2026
+
+- Researched upstream skills on the web and added seven repo-local skills: five selected upstream/adapted skills and two GeoAssets-specific implementation/acceptance skills.
+- Pinned OpenAI, Microsoft and Superpowers source commits, preserved licenses, documented adaptations and added per-file integrity metadata.
+- Added AGENTS.md routing, a skill catalogue and a dependency-free packaging verifier. No application runtime, browser dependencies or plugin hooks installed.
+- BA remains unapproved; no application design, implementation or application-test result is implied.
+
 ## Project backlog — 13 December 2026
 
 - Created a private repository-linked GitHub Project with 10 epics, 22 user stories and 44 tasks using native sub-issue hierarchy.

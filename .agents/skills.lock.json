@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-13",
+  "purpose": "Pinned repository-local implementation and testing guidance; BA approval remains required.",
+  "skills": [
+    {
+      "name": "aspnet-core",
+      "kind": "vendored",
+      "repository": "https://github.com/openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "upstreamPath": "skills/.curated/aspnet-core",
+      "sourceUrl": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core",
+      "upstreamSkillSha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+      "license": "Apache-2.0",
+      "licenseFile": ".agents/skills/aspnet-core/LICENSE.txt",
+      "adaptationNotes": "Unmodified upstream skill tree, including bundled license, references and metadata; conditional on approved framework selection.",
+      "directory": ".agents/skills/aspnet-core",
+      "files": {
+        ".agents/skills/aspnet-core/agents/openai.yaml": "06a421ca2f92fc86d83dc7c02e31ad5c85da8193eebbe17aa883ef274e26011a",
+        ".agents/skills/aspnet-core/assets/dotnet-logo.png": "7f561a8f84ca88130803ecc8664914a4c619530836c705a4b9169704b4195d7c",
+        ".agents/skills/aspnet-core/LICENSE.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        ".agents/skills/aspnet-core/references/_sections.md": "eefa51074986d078dd108857ff1e376bf6b75935ee125ebdafef47ba53a57f19",
+        ".agents/skills/aspnet-core/references/apis-minimal-and-controllers.md": "156283486289a1765d0cad6f7c296bad2f8aa45ad24d730c8ed0b845713cfee1",
+        ".agents/skills/aspnet-core/references/data-state-and-services.md": "9b0f2253c77a9ade7ebd39103de8fdfe1ae0cd73f71a86936bb1f5ccde064ef4",
+        ".agents/skills/aspnet-core/references/program-and-pipeline.md": "375d4e4580ce43f72f5d3d01e7c26a292eec2f43dc63c03f0200a4e24dbcd543",
+        ".agents/skills/aspnet-core/references/realtime-grpc-and-background-work.md": "ba6cfd463620b608c33ed65bcc4d6b25c4ec921cc77bd2fb9379cb486a11a824",
+        ".agents/skills/aspnet-core/references/security-and-identity.md": "a661dc33dc64e44f9a389d08c20f4e89f1ed62970197a3d2df35036b07884f35",
+        ".agents/skills/aspnet-core/references/source-map.md": "21e11fee79253f9c0050a3fb207b91e0c44360572662b2c900a855d0a332fa93",
+        ".agents/skills/aspnet-core/references/stack-selection.md": "9de61ba6c4c1fbb9b4b68d2fb6a9f3ed475feb87d912999c8a1c81911f38c8a3",
+        ".agents/skills/aspnet-core/references/testing-performance-and-operations.md": "14fecd1e3f5c7a54de2e7ffdd51a91a52101da5765f1ccdfd1f6c6437dd6c8ec",
+        ".agents/skills/aspnet-core/references/ui-blazor.md": "37267429839b21d084b35749550e85fa96077e06e96fef4917d558b8602afdcc",
+        ".agents/skills/aspnet-core/references/ui-mvc.md": "25657bf06f9f485967cc07d9cd93b5631d4a49871cd63bd7b2ae982fb776e659",
+        ".agents/skills/aspnet-core/references/ui-razor-pages.md": "3f3e2dc6e47ce6202649f28fd3143087c067048e60cb997030f8f0bc17a09f1a",
+        ".agents/skills/aspnet-core/references/versioning-and-upgrades.md": "3a51900fb9046ea9c0aec738410389854ab2474950253ab0719909aaf709a840",
+        ".agents/skills/aspnet-core/SKILL.md": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f"
+      }
+    },
+    {
+      "name": "playwright-cli",
+      "kind": "vendored",
+      "repository": "https://github.com/microsoft/playwright-cli",
+      "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+      "upstreamPath": "skills/playwright-cli",
+      "sourceUrl": "https://github.com/microsoft/playwright-cli/tree/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/skills/playwright-cli",
+      "upstreamSkillSha256": "5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b",
+      "license": "Apache-2.0",
+      "licenseFile": ".agents/skills/playwright-cli/LICENSE",
+      "adaptationNotes": "Unmodified upstream skill tree; upstream root Apache-2.0 LICENSE added. Runtime packages/browsers not installed.",
+      "directory": ".agents/skills/playwright-cli",
+      "files": {
+        ".agents/skills/playwright-cli/LICENSE": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+        ".agents/skills/playwright-cli/references/element-attributes.md": "bf19aa4671e0a50a0fefa9c790f39124e803060eefe395042b723c29fcb7faa2",
+        ".agents/skills/playwright-cli/references/playwright-tests.md": "c5b0719fef2cfdff50bd744051b2f9afc119775db4b48e9b2882c1cf3886797c",
+        ".agents/skills/playwright-cli/references/pr-attachments.md": "24b118e74598be72e73e24fe223d295b9099c85b1860a7c8f6e5690c9038fa2a",
+        ".agents/skills/playwright-cli/references/request-mocking.md": "659d700e0bdf3aab40ae6cdfc2fc79448e442d60314594b68ebc2e80deb3a16c",
+        ".agents/skills/playwright-cli/references/running-code.md": "eac97e0b77e723f8b1d7b64f276f92efa72f74453f45a805352d27ea1853a495",
+        ".agents/skills/playwright-cli/references/session-management.md": "227cb426f0f8aa4421917140dcb7631a621b15181584a38cf5b11ababf895b9e",
+        ".agents/skills/playwright-cli/references/storage-state.md": "71e90f774b5a7d61367f2336940f30be7c5693d43197b63d1154634b99ae5045",
+        ".agents/skills/playwright-cli/references/test-generation.md": "b9c5dda349a469b9abf9f10f3787135e6521f433f5743de399a164e14e76f7ce",
+        ".agents/skills/playwright-cli/references/tracing.md": "4e397e16e6bd92d8696cb815c4ee6dc4ce0be1da9e760e261a9c30b44c7857c7",
+        ".agents/skills/playwright-cli/references/video-recording.md": "3d20658567df37fdb35139a8a855e3d5595247aa5888daadd8635a1f56fcf5cd",
+        ".agents/skills/playwright-cli/SKILL.md": "5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b"
+      }
+    },
+    {
+      "name": "test-driven-development",
+      "kind": "adapted",
+      "repository": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "upstreamPath": "skills/test-driven-development",
+      "sourceUrl": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development",
+      "upstreamSkillSha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+      "license": "MIT",
+      "licenseFile": ".agents/skills/test-driven-development/LICENSE",
+      "adaptationNotes": "Entrypoint rewritten for meaningful scoped tests and preserving existing work. writing-good-tests.md retained with absent writing-skills plugin reference replaced. MIT license retained.",
+      "directory": ".agents/skills/test-driven-development",
+      "files": {
+        ".agents/skills/test-driven-development/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        ".agents/skills/test-driven-development/SKILL.md": "bfdbf52b911e5d5e58d6dd6c0d5ca680419fc4a238e22ded429f3a7f81d46aa6",
+        ".agents/skills/test-driven-development/writing-good-tests.md": "de9d172d21ef80d63cb4ee150caccbaf197a041f244e5d5d6c0b8f166ea15a15"
+      }
+    },
+    {
+      "name": "systematic-debugging",
+      "kind": "adapted",
+      "repository": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "upstreamPath": "skills/systematic-debugging",
+      "sourceUrl": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging",
+      "upstreamSkillSha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "license": "MIT",
+      "licenseFile": ".agents/skills/systematic-debugging/LICENSE",
+      "adaptationNotes": "Self-contained adapted entrypoint. Optional upstream helpers/references omitted. Local skill links replace plugin names; no fixed-attempt escalation or mandatory delegation.",
+      "directory": ".agents/skills/systematic-debugging",
+      "files": {
+        ".agents/skills/systematic-debugging/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        ".agents/skills/systematic-debugging/SKILL.md": "babc9e91a9042b497d7d1a757a3f13c597161d8d34ccfc3252acfcc8e8e1a4df"
+      }
+    },
+    {
+      "name": "verification-before-completion",
+      "kind": "adapted",
+      "repository": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "upstreamPath": "skills/verification-before-completion",
+      "sourceUrl": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion",
+      "upstreamSkillSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "license": "MIT",
+      "licenseFile": ".agents/skills/verification-before-completion/LICENSE",
+      "adaptationNotes": "Adapted entrypoint matching evidence to claims, preserving valid results and reporting failures without ceremonial reruns. MIT license retained.",
+      "directory": ".agents/skills/verification-before-completion",
+      "files": {
+        ".agents/skills/verification-before-completion/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        ".agents/skills/verification-before-completion/SKILL.md": "0316252cbcc3153d662015cb2d39900cde902488207d1d64823916f7c7793d8c"
+      }
+    },
+    {
+      "name": "geoassets-implementation",
+      "kind": "project-authored",
+      "repository": "https://github.com/Xsamii/geoassets",
+      "commit": null,
+      "sourceUrl": null,
+      "license": "NOASSERTION",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval.",
+      "directory": ".agents/skills/geoassets-implementation",
+      "files": {
+        ".agents/skills/geoassets-implementation/SKILL.md": "0e3395619b63de85899cc1e0e9cb5bd14c02cc15a02e7bec1b30017ada7ecf28"
+      }
+    },
+    {
+      "name": "geoassets-acceptance-testing",
+      "kind": "project-authored",
+      "repository": "https://github.com/Xsamii/geoassets",
+      "commit": null,
+      "sourceUrl": null,
+      "license": "NOASSERTION",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval.",
+      "directory": ".agents/skills/geoassets-acceptance-testing",
+      "files": {
+        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "6a07716b02d9b26104f86ee066a51a54b6288002b37d8cc338466bd202335adb"
+      }
+    }
+  ]
+}
