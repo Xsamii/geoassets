@@ -22,6 +22,7 @@ async function save(p){await p.locator('#save-asset').click();}
 async function shot(p,name){await p.screenshot({path:path.join(out,name+'.png'),fullPage:true});}
 async function contains(locator,text){assert((await locator.innerText()).includes(text),`Expected text: ${text}`);}
 async function count(p,n){await contains(p.locator('[data-result-count]'),String(n));}
+async function mapFilters(p){if(!await p.locator('.map-filter-drawer').evaluate(e=>e.open))await p.locator('.map-filter-drawer>summary').click();}
 
 test('DVC-01','Default Arabic login and no unapproved signup/recovery journey',async p=>{
  assert.equal(await p.locator('html').getAttribute('dir'),'rtl');assert.equal(await p.locator('html').getAttribute('lang'),'ar');
@@ -186,16 +187,16 @@ test('DVC-31','Map dashboard is visible on landing and selection previews the as
 });
 
 test('DVC-32','Map filters share results with the list while overview totals remain global',async p=>{
- await login(p);await p.locator('#filter-status').selectOption('maintenance');await p.locator('#filter-form button[type=submit]').click();
+ await login(p);await mapFilters(p);await p.locator('#filter-status').selectOption('maintenance');await p.locator('#filter-form button[type=submit]').click();
  assert.equal(await p.locator('[data-map-count]').innerText(),'2');assert.equal(await p.locator('.map-pin').count(),2);assert.equal(await p.locator('[data-total]').innerText(),'6');
  await click(p,'open-list');await count(p,2);assert.equal(await p.locator('#filter-status').inputValue(),'maintenance');
- await nav(p,'dashboard');assert.equal(await p.locator('.map-pin').count(),2);await click(p,'clear-filters');assert.equal(await p.locator('.map-pin').count(),6);
+ await nav(p,'dashboard');assert.equal(await p.locator('.map-pin').count(),2);await mapFilters(p);await click(p,'clear-filters');assert.equal(await p.locator('.map-pin').count(),6);
 });
 test('DVC-33','Map controls change the view; empty and outage states preserve other routes',async p=>{
  await login(p);const initial=await p.locator('.map-layer').getAttribute('style');await click(p,'zoom-in');assert.notEqual(await p.locator('.map-layer').getAttribute('style'),initial);
  await click(p,'reset-map');assert.equal(await p.locator('.map-layer').getAttribute('style'),initial);
- await p.locator('#search').fill('NO-SUCH-ASSET');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('.map-pin').count(),0);await contains(p.locator('.map-empty'),'لا توجد');
- await click(p,'clear-filters');await scenario(p,'map-failed');assert.equal(await p.locator('.map-pin').count(),0);assert.equal(await p.locator('.map-result').count(),6);
+ await mapFilters(p);await p.locator('#search').fill('NO-SUCH-ASSET');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('.map-pin').count(),0);await contains(p.locator('.map-empty'),'لا توجد');
+ await mapFilters(p);await click(p,'clear-filters');await scenario(p,'map-failed');assert.equal(await p.locator('.map-pin').count(),0);assert.equal(await p.locator('.map-result').count(),6);
  await click(p,'select-map-asset','[data-id="1"]');await contains(p.locator('[data-map-preview]'),'GA-0001');await click(p,'retry-map');assert.equal(await p.locator('.map-pin').count(),6);
 });
 test('DVC-34','Map dashboard fits desktop/tablet/phone in both directions and dark mode',async p=>{
@@ -218,7 +219,7 @@ test('DVC-34','Map dashboard fits desktop/tablet/phone in both directions and da
 });
 test('DVC-35','Viewer can inspect the map; filtering out a selection removes the stale preview',async p=>{
  await login(p,'viewer');assert.equal(await p.locator('[data-action="new-asset"]').count(),0);await click(p,'select-map-asset','[data-id="1"]');await contains(p.locator('[data-map-preview]'),'GA-0001');
- await p.locator('#filter-status').selectOption('out');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('[data-map-preview] [data-action="detail"]').count(),0);
+ await mapFilters(p);await p.locator('#filter-status').selectOption('out');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('[data-map-preview] [data-action="detail"]').count(),0);
  await click(p,'select-map-asset','[data-id="3"]');await click(p,'detail','[data-id="3"]');assert.equal(await p.locator('[data-action="edit-asset"]').count(),0);assert.equal(await p.locator('[data-action="delete-asset"]').count(),0);
 });
 
@@ -229,6 +230,22 @@ test('DVC-36','Phone prioritizes the map and exposes optional filters including 
  await p.locator('.map-filter-drawer>summary').click();await p.locator('.date-filter-options>summary').click();
  await p.locator('#filter-from').fill('12/12/2026');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('[data-map-count]').innerText(),'3');
  await click(p,'open-list');await count(p,3);assert.equal(await p.locator('#filter-from').inputValue(),'12/12/2026');
+});
+
+test('DVC-37','Desktop prioritizes a substantial map canvas before global summaries',async p=>{
+ await p.setViewportSize({width:1440,height:900});await login(p);
+ const map=await p.locator('.explorer-map .map-space').boundingBox(),stats=await p.locator('.stats').boundingBox();
+ assert(map.y<stats.y,'Map precedes overview cards');assert(map.height>=440,'Map has useful desktop workspace height');assert(map.y<600,'Map is discoverable in the first viewport');
+ assert.equal(await p.locator('.map-filter-drawer').evaluate(e=>e.open),false);
+ await mapFilters(p);await p.locator('#filter-status').selectOption('good');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('.map-pin').count(),3);
+});
+test('DVC-38','Unrelated RoomBook design specimen consumes shared tokens and preserves NOT RUN',async p=>{
+ await p.goto(pathToFileURL(path.join(root,'docs/process/evaluations/room-book-specimen.html')).href);
+ for(const width of [1440,390,320]){await p.setViewportSize({width,height:900});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'RoomBook horizontal overflow');await shot(p,'reuse-roombook-ar-'+width);}
+ assert.equal(await p.locator('link[href*="tokens.css"]').count(),1);await contains(p.locator('main'),'NOT RUN');
+ assert.equal(await p.locator('button').isDisabled(),true,'Specimen cannot perform actual booking');
+ const value=await p.locator('.ui-button-primary').evaluate(e=>getComputedStyle(e).getPropertyValue('--ui-action'));assert(value.includes('164e9a'),'RoomBook has its own brand binding');
+ await p.locator('#booking-topic').focus();await p.keyboard.type('عنوان مراجعة');assert.equal(await p.locator('#booking-topic').inputValue(),'عنوان مراجعة');
 });
 
 (async()=>{
@@ -248,7 +265,7 @@ test('DVC-36','Phone prioritizes the map and exposes optional filters including 
   if(browser)await browser.close();
   for(const check of selected)if(!results.some(r=>r.id===check.id))results.push({id:check.id,title:check.title,result:'NOT RUN',reason:'Review harness did not complete this selected check.'});
   const failed=results.filter(r=>r.result==='FAIL').length,notRun=results.filter(r=>r.result==='NOT RUN').length;
-  const crypto=require('node:crypto'),prototypeFiles=Object.fromEntries(['index.html','prototype.css','prototype.js'].map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'docs/product-design/prototype',n))).digest('hex')]));
+  const crypto=require('node:crypto'),prototypeFiles=Object.fromEntries(['index.html','prototype.css','prototype.js','../design-system/tokens.css','../../process/evaluations/room-book-specimen.html'].map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'docs/product-design/prototype',n))).digest('hex')]));
   const report={runId,scope:'Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.',selection:only.length?only:'All declared design checks',started,finished:new Date().toISOString(),node:process.version,playwright:'1.66.0',browser:browserChannel,browserVersion,prototypeFiles,results,errors,summary:{passed:results.filter(r=>r.result==='PASS').length,failed,notRun,required:selected.length,automationComplete:failed===0&&notRun===0&&errors.length===0},manualDesignReview:'Separate review required; not inferred from automated results.',productDesignApproval:'PENDING',applicationAcceptance:'NOT RUN'};
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n');fs.writeFileSync(path.join(root,'dist/latest-design-run.txt'),out);
   console.log(JSON.stringify(report.summary));if(!report.summary.automationComplete)process.exitCode=1;

@@ -36,3 +36,7 @@
 تبدأ فترات PD-T01 وما بعدها من 13:34:47 UTC في 13 ديسمبر 2026. تفصل التحضير الأولي والتصحيح وفترة الوثائق/المنهجية ومزامنة GitHub/التحقق كفترات elapsed مركبة صريحة الحدود؛ لا تدعي قياس الوقت الذهني الفعال أو وقت المراجع البشري. مراجعة العميل التي انتهت بموافقة SRC-04 مسجلة كحدث معلوم ومدة بشرية غير متاحة، لا كمدة مشتقة من الفجوة بين الرسائل.
 
 أزمنة تشغيل browser checks الفعلية من started/finished في JSON، وإصدارات الأدوات وعدد checks محفوظة. CPU/memory/tokens والفاتورة غير مقاسة؛ لا يفترض وفر أو تكلفة صفرية. أحدث نهاية في CSV هي حد القياس المتاح، ولا تشمل تلقائيًا إجراءات الإقفال والنشر اللاحقة لها.
+
+## Engineering / parallel visual review intervals
+
+ENG-T01–03 use observed clock boundaries16:21:25→16:36:56→16:46:14→16:50:27 UTC on13/12/2026. They are consecutive combined elapsed intervals for study/RoomBook/design/tool work, not isolated Skill or human effort. No idle gap before this task is counted. Later packaging/publication lies outside this cutoff. H-08 records the actual client review event with unknown human duration. Proposed Task-Plan person-days and calendar ranges are estimates, never actual time measurements.

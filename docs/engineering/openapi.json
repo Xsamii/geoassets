@@ -1,0 +1,2859 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GeoAssets Engineering Review Contract",
+    "version": "0.1.0",
+    "description": "Proposed technical specification only, not a running API. BA v0.3 unchanged; engineering approval #100 required before Implementation. All application acceptance NOT RUN. ED policies pending approval. API /api/v1; relative same-origin server. ISO dates/time in transport, DD/MM/YYYY Asia/Riyadh in UI. Input names have explicit canonical validation extensions: trim first then enforce lengths/patterns; these require server validation and are not guaranteed by generic schema validators."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Same-origin proposed host; no deployed endpoint"
+    }
+  ],
+  "security": [
+    {
+      "cookieAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "get__api_v1_auth_csrf",
+        "summary": "Get antiforgery token",
+        "description": "Get antiforgery token",
+        "x-required-role": "anonymous",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Get antiforgery token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "post__api_v1_auth_login",
+        "summary": "Start local session",
+        "description": "Only active local users. Set secure HttpOnly cookie. No signup, forgot-password or first-login-change journey. ED-06 password policy proposed.",
+        "x-required-role": "anonymous",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Start local session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "maxLength": 30
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "writeOnly": true
+                  }
+                },
+                "required": [
+                  "username",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session": {
+      "get": {
+        "operationId": "get__api_v1_auth_session",
+        "summary": "Get current active user and live role",
+        "description": "Get current active user and live role",
+        "x-required-role": "authenticated",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Get current active user and live role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "post__api_v1_auth_logout",
+        "summary": "Revoke current session",
+        "description": "Revoke current session",
+        "x-required-role": "authenticated",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Revoke current session",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "operationId": "get__api_v1_users",
+        "summary": "List user accounts including stopped accounts",
+        "description": "List user accounts including stopped accounts",
+        "x-required-role": "administrator",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful List user accounts including stopped accounts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_users",
+        "summary": "Create account",
+        "description": "Create account",
+        "x-required-role": "administrator",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Create account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{userId}": {
+      "get": {
+        "operationId": "get__api_v1_users__userId_",
+        "summary": "Get account and current ETag",
+        "description": "Get account and current ETag",
+        "x-required-role": "administrator",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Get account and current ETag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      },
+      "put": {
+        "operationId": "put__api_v1_users__userId_",
+        "summary": "Update full name role or active state",
+        "description": "Username immutable; reject own role/state change. Serialize all active-admin changes to preserve at least one active administrator. Live permissions apply next protected request.",
+        "x-required-role": "administrator",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"v[1-9][0-9]*\"$",
+              "description": "Strong resource version ETag, example \"v7\". Required for PUT/DELETE and reset-password."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Update full name role or active state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{userId}/password": {
+      "post": {
+        "operationId": "post__api_v1_users__userId__password",
+        "summary": "Reset another account password",
+        "description": "Another user or another admin only; revoke target sessions; no password in log/idempotency response. Hash request with server-keyed digest, never retain plaintext password.",
+        "x-required-role": "administrator",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"v[1-9][0-9]*\"$",
+              "description": "Strong resource version ETag, example \"v7\". Required for PUT/DELETE and reset-password."
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Reset another account password",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "minLength": 15,
+                    "writeOnly": true,
+                    "description": "Proposed ED-06 policy; Unicode scalar count, no trimming or case folding."
+                  }
+                },
+                "required": [
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "operationId": "get__api_v1_categories",
+        "summary": "List flat bilingual categories",
+        "description": "List flat bilingual categories",
+        "x-required-role": "authenticated",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful List flat bilingual categories",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Category"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_categories",
+        "summary": "Create category",
+        "description": "Create category",
+        "x-required-role": "administrator",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Create category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryWrite"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{categoryId}": {
+      "get": {
+        "operationId": "get__api_v1_categories__categoryId_",
+        "summary": "Get category and ETag",
+        "description": "Get category and ETag",
+        "x-required-role": "authenticated",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Get category and ETag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      },
+      "put": {
+        "operationId": "put__api_v1_categories__categoryId_",
+        "summary": "Rename category",
+        "description": "Rename category",
+        "x-required-role": "administrator",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"v[1-9][0-9]*\"$",
+              "description": "Strong resource version ETag, example \"v7\". Required for PUT/DELETE and reset-password."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Rename category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryWrite"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete__api_v1_categories__categoryId_",
+        "summary": "Delete unreferenced category",
+        "description": "Reject CATEGORY_IN_USE if any asset references it, including logically deleted assets. No reassignment or cascade.",
+        "x-required-role": "administrator",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"v[1-9][0-9]*\"$",
+              "description": "Strong resource version ETag, example \"v7\". Required for PUT/DELETE and reset-password."
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Delete unreferenced category",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/asset-queries": {
+      "post": {
+        "operationId": "post__api_v1_asset_queries",
+        "summary": "Create filtered consistent list and map snapshot",
+        "description": "Read query represented as POST to issue an opaque short-lived snapshot. CSRF and request limits protect short-lived snapshot allocation. No business mutation. All ordinary reads exclude deleted assets. Same filter result set for map/list; global dashboard unaffected. Date bounds inclusive in Asia/Riyadh; snapshot expires after proposed 5 minutes.",
+        "x-required-role": "authenticated",
+        "tags": [
+          "asset-queries"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Successful Create filtered consistent list and map snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetFilter"
+              }
+            }
+          }
+        },
+        "x-read-query": true
+      }
+    },
+    "/api/v1/asset-queries/{snapshotId}/list": {
+      "get": {
+        "operationId": "get__api_v1_asset_queries__snapshotId__list",
+        "summary": "Read next list page from same snapshot",
+        "description": "Read next list page from same snapshot",
+        "x-required-role": "authenticated",
+        "tags": [
+          "asset-queries"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Read next list page from same snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "410": {
+            "description": "Snapshot expired; restart query; do not mix versions",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/asset-queries/{snapshotId}/map": {
+      "get": {
+        "operationId": "get__api_v1_asset_queries__snapshotId__map",
+        "summary": "Read next map chunk from same snapshot",
+        "description": "Iterate every chunk until nextCursor=null. No viewport business filter or silent record cap. UI marks partial loading/error and loaded/total. Same-coordinate assets remain discoverable through results and cluster members.",
+        "x-required-role": "authenticated",
+        "tags": [
+          "asset-queries"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Read next map chunk from same snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "410": {
+            "description": "Snapshot expired; restart query",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{assetId}": {
+      "get": {
+        "operationId": "get__api_v1_assets__assetId_",
+        "summary": "Get active asset detail and ETag",
+        "description": "Get active asset detail and ETag",
+        "x-required-role": "authenticated",
+        "tags": [
+          "assets"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Get active asset detail and ETag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "Asset deleted or unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      },
+      "put": {
+        "operationId": "put__api_v1_assets__assetId_",
+        "summary": "Edit active asset",
+        "description": "Immutable number/date; reject stale version or deletion. Recheck proximity only when point/category changes; exclude self. If point/category unchanged and saved point still valid, a basemap outage does not block nongeographic edit. Photo failure preserves previous photo; no implicit remove or success before resolved choice.",
+        "x-required-role": "administrator",
+        "tags": [
+          "assets"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"v[1-9][0-9]*\"$",
+              "description": "Strong resource version ETag, example \"v7\". Required for PUT/DELETE and reset-password."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Edit active asset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetWrite"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetMultipart"
+              },
+              "encoding": {
+                "command": {
+                  "contentType": "application/json"
+                },
+                "photo": {
+                  "contentType": "image/jpeg, image/png"
+                }
+              }
+            }
+          },
+          "description": "JSON permits keep/remove only; replace requires multipart file and command.photoAction=replace. Unknown fields including assetNumber/registeredAt rejected. Scalar-value length checks after approved trimming."
+        }
+      },
+      "delete": {
+        "operationId": "delete__api_v1_assets__assetId_",
+        "summary": "Logically delete active asset",
+        "description": "Confirmed UI action; no reason required. Remove from ordinary list/map/photo/dashboard/proximity, retain number and category FK. Confirmed repeated same-key delete has no extra effect; stale other-key request cannot resurrect or overwrite.",
+        "x-required-role": "administrator",
+        "tags": [
+          "assets"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"v[1-9][0-9]*\"$",
+              "description": "Strong resource version ETag, example \"v7\". Required for PUT/DELETE and reset-password."
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Logically delete active asset",
+            "headers": {
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/assets": {
+      "post": {
+        "operationId": "post__api_v1_assets",
+        "summary": "Register one asset",
+        "description": "Create number/date on server. Validate Saudi boundary and required nearby check in transaction. 409 with nearby candidates and signed confirmation if unacknowledged. Token bound to business payload and candidate versions. Recheck on confirmation; no override reason. Commit asset/photo/outcome atomically. Use same key for confirmation of unchanged payload; distinct intended asset uses new key.",
+        "x-required-role": "administrator",
+        "tags": [
+          "assets"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Register one asset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Strong resource version ETag."
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                },
+                "description": "True only for confirmed replay; role/session checked before returning outcome."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Problem428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetWrite"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetMultipart"
+              },
+              "encoding": {
+                "command": {
+                  "contentType": "application/json"
+                },
+                "photo": {
+                  "contentType": "image/jpeg, image/png"
+                }
+              }
+            }
+          },
+          "description": "JSON permits keep/remove only; replace requires multipart file and command.photoAction=replace. Unknown fields including assetNumber/registeredAt rejected. Scalar-value length checks after approved trimming."
+        }
+      }
+    },
+    "/api/v1/nearby-preview": {
+      "post": {
+        "operationId": "post__api_v1_nearby_preview",
+        "summary": "Preview same-category nearby assets",
+        "description": "<=10m geography inclusive; same category/nondeleted/exclude self. Preview does not replace required transaction-time check. 503 PROXIMITY_UNAVAILABLE blocks required save; never an empty result on dependency failure. No persisted operation business mutation beyond optional read outcome.",
+        "x-required-role": "administrator",
+        "tags": [
+          "nearby-preview"
+        ],
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Preview same-category nearby assets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NearbyResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NearbyPreview"
+              }
+            }
+          }
+        },
+        "x-read-query": true
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "operationId": "get__api_v1_dashboard",
+        "summary": "Read global unfiltered current asset indicators",
+        "description": "Exclude deleted assets, include out_of_service and zero categories. One consistent statement/transaction. No asset-query filters accepted; explicit refresh, not realtime.",
+        "x-required-role": "authenticated",
+        "tags": [
+          "dashboard"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Read global unfiltered current asset indicators",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{assetId}/photo": {
+      "get": {
+        "operationId": "get__api_v1_assets__assetId__photo",
+        "summary": "Read protected active asset photo",
+        "description": "Read protected active asset photo",
+        "x-required-role": "authenticated",
+        "tags": [
+          "assets"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One decoded/validated JPEG or PNG, protected on every request. Cache-Control:no-store; X-Content-Type-Options:nosniff.",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "No photo or asset unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    },
+    "/api/v1/operations/{key}": {
+      "get": {
+        "operationId": "get__api_v1_operations__key_",
+        "summary": "Check uncertain operation outcome",
+        "description": "Own actor/key only and current authority for the original action. Committed/rejected_no_write only with durable evidence; absent/uncommitted key returns 202 unknown, never proof of failure. Retry the same command/key safely.",
+        "x-required-role": "authenticated",
+        "tags": [
+          "operations"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Check uncertain operation outcome",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Unknown or still in flight; verify/retry same operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-GeoAssets",
+        "description": "Protected opaque server ticket; live account/session validation every protected request, not stale roles in a JWT."
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token",
+        "description": "Issued by /auth/csrf; validates unsafe cookie-auth requests including login/logout."
+      }
+    },
+    "responses": {
+      "Problem400": {
+        "description": "Malformed request",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem401": {
+        "description": "Missing/expired/revoked session",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem403": {
+        "description": "Current role forbidden or invalid CSRF",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem429": {
+        "description": "Rate limited",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem503": {
+        "description": "Dependency unavailable; explicit outcome status, never empty nearby result",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem409": {
+        "description": "Constraint/idempotency/nearby confirmation conflict, no business write",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem422": {
+        "description": "Field/location/photo input rejected; no write",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem428": {
+        "description": "Required precondition/header missing",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem412": {
+        "description": "Stale If-Match; fetch latest and reapply; no merge",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem410": {
+        "description": "Snapshot expired; restart query; do not mix versions",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Problem404": {
+        "description": "Asset deleted or unavailable",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Condition": {
+        "type": "string",
+        "enum": [
+          "good",
+          "maintenance",
+          "out_of_service"
+        ]
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "administrator",
+          "viewer"
+        ]
+      },
+      "Point": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "Point"
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "WGS84 [longitude,latitude], finite values. Range and authoritative Saudi boundary validated on server."
+          }
+        },
+        "required": [
+          "type",
+          "coordinates"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "fullName": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "fullName",
+          "role",
+          "isActive",
+          "version"
+        ]
+      },
+      "UserCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "type": "string",
+            "x-trim-before-validation": true,
+            "x-canonical-minLength": 3,
+            "x-canonical-maxLength": 30,
+            "x-canonical-pattern": "^[A-Za-z0-9._-]+$",
+            "description": " Trim outer whitespace first, then enforce the documented canonical scalar length/pattern. Original inner Unicode preserved."
+          },
+          "fullName": {
+            "type": "string",
+            "x-trim-before-validation": true,
+            "x-canonical-minLength": 1,
+            "x-canonical-maxLength": 100,
+            "description": " Trim outer whitespace first, then enforce the documented canonical scalar length/pattern. Original inner Unicode preserved."
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 15,
+            "writeOnly": true,
+            "description": "Proposed ED-06 policy; Unicode scalar count, no trimming or case folding."
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "username",
+          "fullName",
+          "password",
+          "role",
+          "isActive"
+        ]
+      },
+      "UserUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "x-trim-before-validation": true,
+            "x-canonical-minLength": 1,
+            "x-canonical-maxLength": 100,
+            "description": " Trim outer whitespace first, then enforce the documented canonical scalar length/pattern. Original inner Unicode preserved."
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fullName",
+          "role",
+          "isActive"
+        ]
+      },
+      "Category": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "nameAr": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "nameEn": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "nameAr",
+          "nameEn",
+          "version"
+        ]
+      },
+      "CategoryWrite": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nameAr": {
+            "type": "string",
+            "x-trim-before-validation": true,
+            "x-canonical-minLength": 1,
+            "x-canonical-maxLength": 50,
+            "description": " Trim outer whitespace first, then enforce the documented canonical scalar length/pattern. Original inner Unicode preserved."
+          },
+          "nameEn": {
+            "type": "string",
+            "x-trim-before-validation": true,
+            "x-canonical-minLength": 1,
+            "x-canonical-maxLength": 50,
+            "description": " Trim outer whitespace first, then enforce the documented canonical scalar length/pattern. Original inner Unicode preserved."
+          }
+        },
+        "required": [
+          "nameAr",
+          "nameEn"
+        ]
+      },
+      "Asset": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "assetNumber": {
+            "type": "string",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "location": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "hasPhoto": {
+            "type": "boolean"
+          },
+          "registeredAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "assetNumber",
+          "name",
+          "categoryId",
+          "condition",
+          "location",
+          "notes",
+          "hasPhoto",
+          "registeredAt",
+          "version"
+        ]
+      },
+      "AssetWrite": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-trim-before-validation": true,
+            "x-canonical-minLength": 1,
+            "x-canonical-maxLength": 100,
+            "description": " Trim outer whitespace first, then enforce the documented canonical scalar length/pattern. Original inner Unicode preserved."
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "location": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000,
+            "default": ""
+          },
+          "photoAction": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "replace",
+              "remove"
+            ],
+            "description": "Explicit choice. keep means no photo for new asset; remove requires an existing asset. replace requires multipart photo."
+          },
+          "nearbyConfirmation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "categoryId",
+          "condition",
+          "location",
+          "photoAction"
+        ]
+      },
+      "AssetMultipart": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "$ref": "#/components/schemas/AssetWrite"
+          },
+          "photo": {
+            "type": "string",
+            "format": "binary",
+            "description": "Required only for replace; JPEG/PNG <=5,000,000 bytes inclusive; actual decode required. Unselected/failed file is never implicit remove."
+          }
+        },
+        "required": [
+          "command",
+          "photo"
+        ]
+      },
+      "AssetFilter": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Substring name/number; approved search-only normalization. Literal %/_ are escaped."
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "fromDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "toDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "AssetSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "assetNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "location": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "registeredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "assetNumber",
+          "name",
+          "categoryId",
+          "condition",
+          "location",
+          "registeredAt",
+          "version"
+        ]
+      },
+      "Snapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "snapshotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "totalMatches": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AssetFilter"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetSummary"
+            }
+          },
+          "nextListCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mapUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshotId",
+          "createdAt",
+          "expiresAt",
+          "totalMatches",
+          "filter",
+          "items",
+          "nextListCursor",
+          "mapUrl"
+        ]
+      },
+      "QueryPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "snapshotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "totalMatches": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetSummary"
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "snapshotId",
+          "totalMatches",
+          "items",
+          "nextCursor"
+        ]
+      },
+      "NearbyCandidate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "assetNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "condition": {
+            "$ref": "#/components/schemas/Condition"
+          },
+          "distanceMeters": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "assetNumber",
+          "name",
+          "condition",
+          "distanceMeters",
+          "version"
+        ]
+      },
+      "NearbyPreview": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "location": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "excludeAssetId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "categoryId",
+          "location"
+        ]
+      },
+      "NearbyResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NearbyCandidate"
+            }
+          },
+          "confirmationToken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "candidates",
+          "confirmationToken",
+          "expiresAt"
+        ]
+      },
+      "Dashboard": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "categoryId": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "nameAr": {
+                  "type": "string"
+                },
+                "nameEn": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "categoryId",
+                "nameAr",
+                "nameEn",
+                "count"
+              ]
+            }
+          },
+          "byCondition": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "good": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maintenance": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "out_of_service": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "good",
+              "maintenance",
+              "out_of_service"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "total",
+          "byCategory",
+          "byCondition",
+          "asOf"
+        ]
+      },
+      "OperationResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "committed",
+              "rejected_no_write",
+              "unknown"
+            ]
+          },
+          "resourceType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resourceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resultVersion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "httpStatus": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "resourceType",
+          "resourceId",
+          "resultVersion",
+          "httpStatus",
+          "code"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "operationStatus",
+          "traceId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_INPUT",
+              "AUTHENTICATION_REQUIRED",
+              "INVALID_CREDENTIALS",
+              "ACCOUNT_DISABLED",
+              "FORBIDDEN",
+              "SELF_ACCOUNT_CHANGE_FORBIDDEN",
+              "LAST_ADMIN_REQUIRED",
+              "USERNAME_EXISTS",
+              "CATEGORY_NAME_EXISTS",
+              "CATEGORY_IN_USE",
+              "CATEGORY_UNAVAILABLE",
+              "ASSET_UNAVAILABLE",
+              "PRECONDITION_REQUIRED",
+              "STALE_VERSION",
+              "IDEMPOTENCY_KEY_REQUIRED",
+              "IDEMPOTENCY_KEY_REUSED",
+              "NEARBY_CONFIRMATION_REQUIRED",
+              "NEARBY_CONFIRMATION_EXPIRED",
+              "PROXIMITY_UNAVAILABLE",
+              "OUTSIDE_SAUDI_BOUNDARY",
+              "BOUNDARY_UNAVAILABLE",
+              "PHOTO_UPLOAD_FAILED",
+              "PHOTO_INVALID",
+              "PHOTO_TOO_LARGE",
+              "SNAPSHOT_EXPIRED",
+              "RATE_LIMITED",
+              "DEPENDENCY_UNAVAILABLE",
+              "UNKNOWN_OUTCOME"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "operationStatus": {
+            "type": "string",
+            "enum": [
+              "not_applied",
+              "unknown"
+            ],
+            "description": "A network timeout never proves not_applied. Use operation lookup/retry with same key."
+          },
+          "fieldErrors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "nearby": {
+            "$ref": "#/components/schemas/NearbyResult"
+          },
+          "latestVersion": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

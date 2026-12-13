@@ -1,0 +1,15 @@
+{
+  "started": "2026-12-13T16:49:19.075693+00:00",
+  "finished": "2026-12-13T16:49:19.205209+00:00",
+  "command": [
+    "py",
+    "-3.13",
+    "scripts/review-engineering-package.py",
+    "--only",
+    "ENG-C01"
+  ],
+  "exitCode": 1,
+  "stdout": "NOT RUN ENG-C01 No module named 'openapi_spec_validator'\n",
+  "stderr": "",
+  "expected": "Missing mandatory validator reports NOT RUN and nonzero exit; no application tests were run."
+}

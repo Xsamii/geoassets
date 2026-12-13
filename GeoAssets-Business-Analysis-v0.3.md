@@ -1,7 +1,10 @@
 # GeoAssets — Business Analysis v0.3
 
+> الحالة الحالية وفق [SRC-05](docs/sources/Client-Engineering-Authorization.md): الدراسة الهندسية مسموحة بالتوازي مع المراجعة البصرية؛ اعتماد التصميم ليس شرط بدء الهندسة. Implementation يحتاج اعتماد Engineering Planning & Technical Specification صراحة. فقرات ترتيب البوابات السابقة أدناه تاريخية حيث تخالف هذا التوجيه؛ متطلبات BA/DR/AC لم تتغير.
+
+
 **التاريخ:** 13 ديسمبر 2026  
-**الحالة:** BA v0.3 معتمد من العميل في SRC-04؛ يسمح بـProduct Design. التصميم والهندسة والتنفيذ لها بوابات مستقلة. لم تتغير متطلبات BA بهذا التوثيق.  
+**الحالة:** BA v0.3 معتمد من العميل في SRC-04؛ SRC-05 يسمح بالدراسة الهندسية بالتوازي مع المراجعة البصرية؛ Implementation يحتاج اعتماد الهندسة صراحة. لم تتغير متطلبات BA بهذا التوثيق.  
 **المصدر:** [الـ Brief الأصلي](docs/sources/Original-Business-Brief.md)، [إجابات Q-01 إلى Q-22](docs/sources/Client-Answers-Q01-Q22.txt)، و[مراجعة العميل وقراراته SRC-03](docs/sources/Client-Review-v0.2-Decisions.txt).  
 **المستندات المكملة:** [معايير القبول](docs/Acceptance-Criteria.md)، [سجل القرارات والبدائل](docs/Decision-Register.md)، [مصفوفة التتبع](docs/Traceability-Matrix.md).
 
@@ -10,7 +13,7 @@
 هذا الإصدار يحل محل v0.2 للمراجعة، مع الحفاظ على FR-01 إلى FR-36 وAC-01 إلى AC-54، وإضافة BR-25 إلى BR-30 وNFR-11 وAC-55 إلى AC-57 دون إعادة استخدام معرفات. النسخة السابقة الكاملة محفوظة عند [commit db68343](https://github.com/Xsamii/geoassets/tree/db6834380c7cd166414ac9cf43a790ae0e3fea59) وRelease v0.2.
 
 - **قرارات الأعمال:** DR-01 إلى DR-10 معتمدة صراحة من العميل في SRC-03، وتم إدراجها أدناه. تم توثيق الرسالة في 13 ديسمبر 2026؛ لا يفترض اسم موقع فردي أو تاريخ إرسال غير موجودين.
-- **اعتماد المرحلة:** اعتمد العميل BA v0.3 والمخرجات المرتبطة في [SRC-04](docs/sources/Client-Approval-BA-v0.3.md)، بعد تعليقها في SRC-03. Product Design مسموح، ولا هندسة أو تنفيذ قبل اعتماد مراحلها اللازمة.
+- **اعتماد المرحلة:** اعتمد العميل BA v0.3 والمخرجات المرتبطة في [SRC-04](docs/sources/Client-Approval-BA-v0.3.md)، بعد تعليقها في SRC-03. Product Design مسموح، وSRC-05 يسمح بالهندسة بالتوازي؛ لا Implementation قبل اعتماد الدراسة والمواصفات الهندسية صراحة.
 - **مؤجل للهندسة/تصميم المنتج:** آليات التنفيذ والتفاصيل التي فوضها العميل؛ لا تعاد معاملتها كقرارات أعمال مفتوحة ولا تختار هنا.
 - منهجية إدارة الدورة وتقييم Skills والوقت موثقة في [Delivery Lifecycle](docs/process/DELIVERY-LIFECYCLE.md)، [Skill Evaluation](docs/process/SKILL-EVALUATION.md)، و[Time Tracking](docs/process/TIME-TRACKING.md). هذه ضوابط عمل للمشروع وليست Features إضافية للتطبيق.
 

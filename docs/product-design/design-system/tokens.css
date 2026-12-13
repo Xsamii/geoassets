@@ -1,0 +1,29 @@
+/* Reusable review-design primitives. No GeoAssets domain rules or state names. */
+:root{
+ color-scheme:light dark;
+ --ui-bg:light-dark(#f4f6f5,#101a17);
+ --ui-surface:light-dark(#fff,#192620);
+ --ui-ink:light-dark(#1b3028,#e7f1ec);
+ --ui-muted:light-dark(#53665c,#b6c8bc);
+ --ui-border:light-dark(#cfdad3,#405449);
+ --ui-action:light-dark(#12694e,#97d8b9);
+ --ui-on-action:light-dark(#fff,#102f23);
+ --ui-soft:light-dark(#e6f2ec,#253d31);
+ --ui-danger:light-dark(#a02c2c,#ffb3ad);
+ --ui-danger-bg:light-dark(#fff0ee,#402623);
+ --ui-warning:light-dark(#8a4c05,#f4c578);
+ --ui-warning-bg:light-dark(#fff5e2,#3d3320);
+ --ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;
+ --ui-space-5:24px;--ui-space-6:32px;
+ --ui-radius-control:8px;--ui-radius-panel:12px;
+ --ui-control-min:44px;--ui-font:"Segoe UI",Tahoma,Arial,sans-serif;
+ --ui-text:16px;--ui-line-height:1.7;
+}
+.ui-page{margin:0;padding:var(--ui-space-5);font:var(--ui-text)/var(--ui-line-height) var(--ui-font);color:var(--ui-ink);background:var(--ui-bg)}
+.ui-panel{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-panel);padding:var(--ui-space-5)}
+.ui-button,.ui-field{font:inherit;min-height:var(--ui-control-min);border:1px solid var(--ui-border);border-radius:var(--ui-radius-control);padding:8px 16px;color:var(--ui-ink);background:var(--ui-surface)}
+.ui-button{cursor:pointer}.ui-button:hover{background:var(--ui-soft)}.ui-button-primary{background:var(--ui-action);color:var(--ui-on-action);border-color:var(--ui-action)}
+.ui-button:focus-visible,.ui-field:focus-visible{outline:3px solid var(--ui-action);outline-offset:3px}
+.ui-status{display:inline-flex;align-items:center;gap:8px;padding:4px 0;font-size:14px}
+.ui-status-danger{color:var(--ui-danger)}
+@media(max-width:650px){.ui-page{padding:var(--ui-space-4)}.ui-panel{padding:var(--ui-space-4)}}

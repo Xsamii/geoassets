@@ -1,35 +1,19 @@
-# GeoAssets lifecycle profile — Product Design review
+# GeoAssets lifecycle profile — engineering review with parallel visual review
 
-General stage/state/Ready/Done/defect/retest/change/release rules are in [LIFECYCLE-CORE](LIFECYCLE-CORE.md), reusable without GeoAssets business content. This profile binds them to this project.
-
-## Current approvals and gates
+Reusable rules: [LIFECYCLE-CORE](LIFECYCLE-CORE.md). Project bindings here follow [SRC-05](../sources/Client-Engineering-Authorization.md), superseding the old requirement to approve Product Design before engineering.
 
 | Stage | State | Evidence / gate |
 |---|---|---|
-| BA v0.3 | Approved | [SRC-04](../sources/Client-Approval-BA-v0.3.md); BA sign-off #19 and reviewed analysis work close |
-| Product Design v0.2 | In Review | [Design package](../product-design/README.md); Business Owner approval pending |
-| Engineering Planning & Solution Design | Blocked | Requires Product Design approval, then review of its own outputs |
-| Implementation | Blocked | All necessary phases must be approved; no application implementation now |
-| Application acceptance/release | Not run / not ready | Application absent; prototype checks are not application acceptance |
+| BA v0.3 | Approved | SRC-04; #19 closed; unchanged FR/BR/AC |
+| Product Design v0.3 | In Review | Final visual review #97 remains open and separate from automated DVC checks |
+| Engineering Planning & Technical Specification v0.1 | In Review | SRC-05 authorizes it concurrently; [package](../engineering/README.md), decisions awaiting review |
+| Implementation | Blocked | Requires explicit approval of engineering baseline at #100; no application code/migrations executed |
+| Application acceptance/release | NOT RUN / not ready | All57 mandatory AC remain NOT RUN; design/spec checks do not satisfy them |
 
-Do not retain a resolved BA gate as the reason for all future blockage. GitHub dependencies follow Product Design approval → Engineering approval → application readiness. Passing checks or issue labels cannot supply Business Owner approval.
+GitHub: remove #97 as blocker of engineering #87/#100, retain nine application Epics blocked by #100. #97 is visual/design review, not an engineering-entry approval gate. #100 is an OPEN review request, not approval supplied by labels or test counts. Changes in source, gates and linked artifacts retain history.
 
-## Scope and completion
+Nine business Features F-01–F-09 remain; maintenance/inventory/multi-tenancy remain excluded. Forty existing application Tasks are refined in [Task-Plan.csv](../engineering/Task-Plan.csv); planned [TC cases](../engineering/Test-Cases.csv) are NOT RUN. Engineering documents do not close application tasks. Actual results stay in [application coverage](../quality/Acceptance-Coverage.csv) / [runs](../quality/Test-Runs.csv); prototype evidence stays in product-design.
 
-There remain nine business Features F-01–F-09. Governance epics organize work and are not additional application Features. Maintenance, inventory and the other exclusions remain future scope. Existing delivery tasks are business-level placeholders; refinement/estimation follows authorized Engineering Planning.
+Mandatory failed/unrun criteria remain unmet even with an approved exception. Only an explicit BO scope-change decision with updated BA/AC/traceability can change mandatory scope, preserving prior results. No waiver or closed-issue ratio supplies readiness. Operational/security logs are separate from Business Audit History.
 
-Apply the reusable core to each Feature's approved FR/BR/AC/NFR and shared dependencies. Hidden buttons do not prove backend authorization; schematic points do not prove boundaries/metres; in-memory results do not prove durable or concurrent save guarantees. Work-item Done must identify which kind of output actually completed.
-
-## Records
-
-- [Requirements and rules](../Traceability-Matrix.md), [Business Backlog](../Project-Backlog.md).
-- [Application coverage](../quality/Acceptance-Coverage.csv) / [runs](../quality/Test-Runs.csv): all application criteria remain NOT RUN.
-- [Product-design review](../product-design/README.md): separate DVC checks, design defects and before/red/green evidence.
-- [Skill evaluation](SKILL-EVALUATION.md), [practical results](../product-design/Design-Review.md), [time tracking](TIME-TRACKING.md).
-- [Bug form](../../.github/ISSUE_TEMPLATE/bug_report.yml): actual defects identify artifact type and affected work/criterion/run.
-
-## GeoAssets release conditions — later stage
-
-Mandatory response targets: <=3-second pages and <=2-second search/filtering at 50 accounts/10,000 assets under approved measurement conditions. Growth to 250 accounts/50,000 assets needs justification without core redesign, measurement and documentation, not assumed concurrency or automatic transfer of the initial latency targets.
-
-Actual application languages, supported browsers/devices, authorization/concurrency/failure behaviour and accessibility basics need evidence. No invented SLA/RPO/RTO, government Production requirement or full business audit history. Supply appropriate operating/recovery guidance and delivery authorization when that stage is reached; none is claimed complete now.
+Performance baseline: <=3s pages/<=2s search at50 accounts/10,000 assets under approved measurement conditions; growth250/50,000 measured/documented without assuming concurrency or automatically transferring latency thresholds. [Delivery plan](../engineering/Delivery-Plan.md) proposes exact conditions; not approved or executed yet. Browser/device/visual, real geography, security/concurrency and restore require actual evidence. No government Production certification/SLA or RPO/RTO has been claimed.

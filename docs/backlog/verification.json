@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-13T14:38:15.464Z",
+  "checkedAt": "2026-12-13T16:52:33.138Z",
   "project": "https://github.com/users/Xsamii/projects/1",
-  "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 In Review; Engineering/Implementation gated",
+  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.1 In Review in parallel; Implementation gated by #100",
   "issues": 103,
   "projectItems": 103,
   "types": {
@@ -12,8 +12,8 @@
   },
   "states": {
     "Done": 19,
-    "Blocked": 73,
-    "In Review": 11
+    "Blocked": 69,
+    "In Review": 15
   },
   "parentChildLinks": 91,
   "gates": {
@@ -21,6 +21,54 @@
     "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
     "engineering": "https://github.com/Xsamii/geoassets/issues/100"
   },
+  "transitionPolicy": {
+    "source": "SRC-05",
+    "requiredClosedIds": [
+      "T-00-03-02"
+    ],
+    "requiredOpenIds": [
+      "T-PD-03-03",
+      "T-ENG-01-02"
+    ],
+    "requiredBlockers": {
+      "E-01": [
+        "T-ENG-01-02"
+      ],
+      "E-02": [
+        "T-ENG-01-02"
+      ],
+      "E-03": [
+        "T-ENG-01-02"
+      ],
+      "E-04": [
+        "T-ENG-01-02"
+      ],
+      "E-05": [
+        "T-ENG-01-02"
+      ],
+      "E-06": [
+        "T-ENG-01-02"
+      ],
+      "E-07": [
+        "T-ENG-01-02"
+      ],
+      "E-08": [
+        "T-ENG-01-02"
+      ],
+      "E-09": [
+        "T-ENG-01-02"
+      ]
+    },
+    "forbiddenBlockers": {
+      "E-11": [
+        "T-PD-03-03"
+      ],
+      "T-ENG-01-02": [
+        "T-PD-03-03"
+      ]
+    },
+    "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required."
+  },
   "errors": [],
-  "scope": "16 approved BA items and 3 retested design defects are Done. 11 Product Design items await review. 73 engineering/delivery items are Blocked. No application Feature or application AC is marked verified by these states."
+  "scope": "Verifies actual GitHub fields/hierarchy/declared blockers and gate states only; does not approve stages or execute application tests. All application acceptance remains NOT RUN."
 }

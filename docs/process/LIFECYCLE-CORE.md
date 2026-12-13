@@ -8,6 +8,8 @@ Analysis defines requirements/acceptance; Product Design defines journeys, prese
 
 Use actual current approvals; do not ask again because an old template says draft. An earlier stage approval does not authorize later gated work. A prototype is design evidence, not proof of real persistence, security or performance.
 
+The project profile records whether product-design review must finish before engineering planning or may continue in parallel. Follow the owner's explicit transition rule; do not infer design approval from permission to plan engineering. Business-analysis approval precedes product design; Engineering Planning & Technical Specification approval precedes Implementation. Record subsequent changes with source and history.
+
 ## States and completion
 
 | State | Meaning |
@@ -30,6 +32,8 @@ Separate business review, design prototype completion, technical app verificatio
 Source/change → Feature → Story → Task → requirement/rule → criterion → Test ID → Run ID → result/evidence → defect → fix commit → retest.
 
 PASS, FAIL, BLOCKED, NOT RUN and NOT APPLICABLE are distinct. Failed/unrun mandatory checks cannot count as PASS or complete a requirement. A subset green cannot establish readiness of the whole artifact. Automated and visual/manual checks have separate scopes; retain failures and state what is unverified.
+
+An approved exception never converts an unmet mandatory criterion to PASS, Done or readiness. A mandatory scope change requires an explicit Business Owner decision and updated specification, criteria and traceability; a waiver in a test report is insufficient. The original unmet result remains visible. Exceptions for nonmandatory limitations are identified separately and cannot erase a mandatory denominator.
 
 ## Defects and changes
 

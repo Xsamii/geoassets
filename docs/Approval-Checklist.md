@@ -1,6 +1,6 @@
 # سجل مراجعة واعتماد Business Analysis v0.3
 
-**حالة قرارات DR:** معتمدة في [SRC-03](sources/Client-Review-v0.2-Decisions.txt). **حالة BA v0.3:** معتمد صراحة في [SRC-04](sources/Client-Approval-BA-v0.3.md). Product Design مسموح؛ Engineering Planning & Solution Design محجوب حتى اعتماد التصميم، وImplementation محجوب حتى استكمال واعتماد المراحل المطلوبة.
+**حالة قرارات DR:** معتمدة في [SRC-03](sources/Client-Review-v0.2-Decisions.txt). **حالة BA v0.3:** معتمد صراحة في [SRC-04](sources/Client-Approval-BA-v0.3.md). SRC-05 يسمح بالدراسة الهندسية بالتوازي مع المراجعة البصرية؛ لا Implementation قبل اعتماد Engineering Planning & Technical Specification صراحة.
 
 ## حزمة المراجعة
 
@@ -40,11 +40,13 @@
 | مرجع الحالة | SRC-04؛ تتقدم على تعليق الاعتماد السابق في SRC-03 |
 | استثناءات على BA | لم ترد استثناءات جديدة؛ توجيهات التقييم والوقت تستمر |
 
-مهمة GitHub رقم 19 تغلق الآن بدليل SRC-04؛ إغلاقها لا يعتمد التصميم أو الهندسة أو التطبيق. [Product Design v0.2](product-design/README.md) مقدم للمراجعة، وموافقة Business Owner عليه غير مسجلة بعد. بوابة Engineering Planning & Solution Design تنتظر اعتماد التصميم، وبوابة Implementation تنتظر اعتماد المخرجات الهندسية اللازمة.
+## التوجيه الحالي SRC-05 — 13 ديسمبر 2026
 
-## مراجعة Product Design
+- BA v0.3 معتمد في SRC-04، ومهمته #19 مغلقة؛ متطلباته لم تتغير.
+- لا اعتراض جوهري مبدئي على PD-D01–PD-D08، لكن المراجعة البصرية النهائية ما زالت مفتوحة. Product Design v0.3 للمراجعة؛ #97 لا يحجب الهندسة.
+- [SRC-05](sources/Client-Engineering-Authorization.md) يسمح بـEngineering Planning بالتوازي مع المراجعة البصرية دون انتظار اعتماد التصميم.
+- [Engineering Planning & Technical Specification v0.1](engineering/README.md) مقدم للمراجعة، غير معتمد. #100 OPEN/In Review هو بوابة Implementation الإلزامية.
+- لا Implementation حتى اعتماد Business Owner صراحة الإصدار الهندسي وملاحقه وتسوية القرارات اللازمة. قيم السياسات/التقديرات ومصدر الحدود والمزود مقترحة/مفتوحة كما في ED-01–ED-12.
+- لا يسجل استثناء كاجتياز متطلب إلزامي؛ تعديل النطاق الإلزامي يتطلب قرار BO وتحديث BA/AC والتتبع. نجاح الوثائق أو Prototype ليس قبول تطبيق أو موافقة بصرية.
 
-- الإصدار: PD v0.2.
-- الحالة: In Review، غير معتمد.
-- المطلوب: مراجعة PD-D01 إلى PD-D08 والرحلات والشاشات والاستثناءات والنسخ المحمولة/اللغات وأدلة الفحص.
-- لا يمكن اعتبار نجاح النموذج أو اختباراته موافقة Business Owner أو قبول التطبيق.
+السجل السابق للبوابات محفوظ في releases/commits؛ SRC-05 يغير ترتيب الانتقال ولا يمنح موافقة هندسية أو موافقة نهائية بصرية.

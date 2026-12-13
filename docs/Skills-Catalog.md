@@ -1,6 +1,6 @@
 # GeoAssets implementation and verification skills
 
-**Current stage:** BA v0.3 approved in SRC-04; Product Design v0.1 in review; engineering/implementation gated. [Actual bounded evaluation](product-design/Design-Review.md) records real failures, corrections, a 30-check final design run and an intentional mandatory NOT RUN case. It is self-review, not a blind comparison or proof of time/cost savings.
+**Current stage:** SRC-05 permits Engineering Planning in parallel with Product Design visual review; implementation requires explicit engineering approval. Current evidence includes PD design runs and a cross-project self-review; no application acceptance or causal saving is claimed.
 
 Reusable principles are separated from project facts: [lifecycle core](process/LIFECYCLE-CORE.md) vs [GeoAssets profile](process/DELIVERY-LIFECYCLE.md); five general-purpose Skills plus two project adapters linking current BA/approvals instead of duplicating mutable business rules. The documented local adaptations/hashes changed; upstream sources and licenses remain pinned. No new stage-specific Skills were added. Historical pending-BA statements below describe earlier pack revisions.
 
@@ -47,7 +47,7 @@ All adapted Superpowers directories contain the original MIT license. The manife
 
 1. Open/reload a Codex session rooted in this checkout so it discovers `.agents/skills`. These are repo-local skills, not a global installation. Discovery conventions in other agents may differ; they can read the SKILL.md paths explicitly.
 2. During BA, use the analysis documents and approval record. Installing this pack permits tooling preparation, not application delivery.
-3. After BA and relevant design approval, invoke `$geoassets-implementation` with the story/task identifier and the approved scope.
+3. After required BA and explicit Engineering Planning & Technical Specification approval, invoke `$geoassets-implementation` with the story/task identifier and the approved scope.
 4. To verify an implemented story, invoke `$geoassets-acceptance-testing` with its AC references, app/test environment and test identities. Existing authorization is preserved; an unresolved DR is reported rather than silently decided.
 5. Use `$systematic-debugging` for a demonstrated defect and `$verification-before-completion` before technical completion claims.
 
@@ -90,3 +90,7 @@ DR-01 through DR-10 are now approved in SRC-03, while BA phase approval remains 
 ## Design reference used in PD v0.2 (not an installed eighth Skill)
 
 At the user's request, [Taste](https://www.tasteskill.dev/) and `design-taste-frontend` 2.5.1 were read at [commit 952435f](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill), MIT. Applied selectively to the operational map dashboard: neutral surfaces, consistent spacing, live product UI, touch controls and viewport review. Marketing heroes, mandatory effects and suppression of simulation disclosures conflict with this review prototype's purpose and were not adopted. No upstream gate was run or reported PASS; no Taste code/assets were vendored and the seven installed Skills/lock hashes are unchanged. See [design revision](product-design/Product-Design.md) and practical evaluation EV-PD-03.
+
+## SRC-05 adaptation and current-source check
+
+Two intended local changes: acceptance-testing and verification-before-completion explicitly forbid treating an approved exception as satisfaction of a mandatory failed/unrun requirement. Their entrypoint hashes were updated; other files/licenses/upstream pins are unchanged. Engineering alternatives used ASP.NET reference guidance conditionally; its March2026 statement that .NET11 is preview is historical. The December2026 official support policy supersedes that fact; no silent upstream rewrite. See Solution-Design.md and EV-ENG-01/EV-REUSE-01.

@@ -118,10 +118,12 @@ PD-DEF-01 (date mask; AC-27/39) and PD-DEF-02 (Arabic file-control text; AC-36) 
 
 | الحلقة | موضع السجل | الحالة الحالية |
 |---|---|---|
-| Feature → Story → Task | GitHub Project وdocs/backlog/issue-index.json | Business Backlog؛ ليس خطة تنفيذ هندسية معتمدة |
-| FR → BR → AC | هذه المصفوفة وBA ومعايير القبول | محدث للمراجعة v0.3 |
-| AC → Test ID → Run ID → Result → Evidence | docs/quality/Test-Coverage.csv وTest-Runs.csv | غير منفذ؛ توجد أمثلة تتبع مخططة صريحة لا نتائج مزعومة |
+| Feature → Story → Task | GitHub Project وdocs/backlog/issue-index.json | خطة هندسية مقترحة مرتبطة بـ40 مهمة قائمة؛ غير معتمدة للتنفيذ |
+| FR → BR → AC | هذه المصفوفة وBA ومعايير القبول | BA v0.3 معتمد؛ تعريفات FR/BR/AC محفوظة |
+| AC → Test ID → Run ID → Result → Evidence | docs/quality/Acceptance-Coverage.csv وTest-Runs.csv | غير منفذ؛ توجد أمثلة تتبع مخططة صريحة لا نتائج مزعومة |
 | Bug → Feature/Story/Task/AC/Test/Run → Fix → Retest | Bug issue ثم PR وRun جديد | آلية موثقة؛ لا Bugs تطبيق مختلقة |
 | تعديل البيزنس → تحليل أثر → تحديث المصدر/الوثائق/Backlog/Tests | docs/process/DELIVERY-LIFECYCLE.md | يسري من الآن دون تنفيذ المراحل المستقبلية |
 
 تفصيل الحالات ومعنى Done وإعادة الفتح والجاهزية للإصدار في [منهجية الدورة](process/DELIVERY-LIFECYCLE.md).
+
+[Engineering Task Plan](engineering/Task-Plan.csv) يربط التقديرات والتبعيات بنفس المهام، و[Test Cases](engineering/Test-Cases.csv) يربط AC-01–57 بـTC-01–57 والقصص والمهام. نتائج التطبيق NOT RUN وRun IDs فارغة. SRC-05 يسمح بالهندسة بالتوازي مع مراجعة #97؛ #100 اعتماد الهندسة الإلزامي قبل Implementation. الاستثناء لا يحول متطلبًا إلزاميًا غير ناجح إلى مكتمل.

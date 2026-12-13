@@ -107,11 +107,11 @@
       "upstreamSkillSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
       "license": "MIT",
       "licenseFile": ".agents/skills/verification-before-completion/LICENSE",
-      "adaptationNotes": "Adapted entrypoint matching evidence to claims, preserving valid results and reporting failures without ceremonial reruns. MIT license retained.",
+      "adaptationNotes": "Adapted entrypoint matching evidence to claims, preserving valid results and reporting failures without ceremonial reruns. MIT license retained. SRC-05: explicitly disallow mandatory acceptance completion via exception; scope changes require Business Owner decision and updated traceability.",
       "directory": ".agents/skills/verification-before-completion",
       "files": {
         ".agents/skills/verification-before-completion/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
-        ".agents/skills/verification-before-completion/SKILL.md": "0316252cbcc3153d662015cb2d39900cde902488207d1d64823916f7c7793d8c"
+        ".agents/skills/verification-before-completion/SKILL.md": "a037d79501af0dd31f40ef9a2fc907ddd8eec30833d786fb04281cc71e55ded2"
       }
     },
     {
@@ -134,10 +134,10 @@
       "commit": null,
       "sourceUrl": null,
       "license": "NOASSERTION",
-      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings.",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings. SRC-05: explicitly disallow mandatory acceptance completion via exception; scope changes require Business Owner decision and updated traceability.",
       "directory": ".agents/skills/geoassets-acceptance-testing",
       "files": {
-        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "c2fde1b531542f0df6006d7c8004ca1a3299192f82f9dac8a266436cc3e2db8e"
+        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "9dd4ec5a47b67629b9ba26d90ea3889533fb586ed4fe8f56f3013fd98c7154fa"
       }
     }
   ]

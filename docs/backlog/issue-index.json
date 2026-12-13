@@ -1,7 +1,7 @@
 {
   "project": "https://github.com/users/Xsamii/projects/1",
   "repository": "https://github.com/Xsamii/geoassets",
-  "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 In Review; Engineering/Implementation gated",
+  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.1 In Review in parallel; Implementation gated by #100",
   "gates": {
     "ba": "https://github.com/Xsamii/geoassets/issues/19",
     "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
@@ -25,7 +25,7 @@
         "title": "[Epic E-00] Business Analysis review and approval",
         "url": "https://github.com/Xsamii/geoassets/issues/1"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzrU"
     },
@@ -47,7 +47,7 @@
         "title": "[Epic E-01] Identity and user administration",
         "url": "https://github.com/Xsamii/geoassets/issues/2"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzrc"
     },
@@ -69,7 +69,7 @@
         "title": "[Epic E-02] Asset register and lifecycle",
         "url": "https://github.com/Xsamii/geoassets/issues/3"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzrk"
     },
@@ -91,7 +91,7 @@
         "title": "[Epic E-03] Bilingual asset categories",
         "url": "https://github.com/Xsamii/geoassets/issues/4"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzr0"
     },
@@ -113,7 +113,7 @@
         "title": "[Epic E-04] Asset search and filtering",
         "url": "https://github.com/Xsamii/geoassets/issues/5"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzr8"
     },
@@ -135,7 +135,7 @@
         "title": "[Epic E-05] Saudi geographic coverage and interactive map",
         "url": "https://github.com/Xsamii/geoassets/issues/6"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsA"
     },
@@ -157,7 +157,7 @@
         "title": "[Epic E-06] Nearby-asset duplicate warnings",
         "url": "https://github.com/Xsamii/geoassets/issues/7"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsE"
     },
@@ -179,7 +179,7 @@
         "title": "[Epic E-07] Asset dashboard",
         "url": "https://github.com/Xsamii/geoassets/issues/8"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsM"
     },
@@ -201,7 +201,7 @@
         "title": "[Epic E-08] Arabic and English experience",
         "url": "https://github.com/Xsamii/geoassets/issues/9"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzss"
     },
@@ -223,7 +223,7 @@
         "title": "[Epic E-09] Data integrity and operational quality",
         "url": "https://github.com/Xsamii/geoassets/issues/10"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztQ"
     },
@@ -244,7 +244,7 @@
         "title": "[Story US-00-01] Decide concurrency and failure behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/11"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsg"
     },
@@ -265,7 +265,7 @@
         "title": "[Task T-00-01-01] Review proximity-outage and concurrent-edit alternatives",
         "url": "https://github.com/Xsamii/geoassets/issues/12"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztg"
     },
@@ -286,7 +286,7 @@
         "title": "[Task T-00-01-02] Review photo, map, connection and retry outcomes",
         "url": "https://github.com/Xsamii/geoassets/issues/13"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzto"
     },
@@ -307,7 +307,7 @@
         "title": "[Story US-00-02] Finalize remaining business rules",
         "url": "https://github.com/Xsamii/geoassets/issues/14"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzs0"
     },
@@ -328,7 +328,7 @@
         "title": "[Task T-00-02-01] Agree search, dates and geographic-edge examples",
         "url": "https://github.com/Xsamii/geoassets/issues/15"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzt0"
     },
@@ -349,7 +349,7 @@
         "title": "[Task T-00-02-02] Agree text/account rules and stale-record outcomes",
         "url": "https://github.com/Xsamii/geoassets/issues/16"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzt4"
     },
@@ -370,7 +370,7 @@
         "title": "[Story US-00-03] Approve the Business Analysis baseline",
         "url": "https://github.com/Xsamii/geoassets/issues/17"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztU"
     },
@@ -391,7 +391,7 @@
         "title": "[Task T-00-03-01] Review completeness and traceability after decisions",
         "url": "https://github.com/Xsamii/geoassets/issues/18"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzu4"
     },
@@ -412,7 +412,7 @@
         "title": "[Task T-00-03-02] Record Business Owner approval of a specific BA version",
         "url": "https://github.com/Xsamii/geoassets/issues/19"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvg"
     },
@@ -433,7 +433,7 @@
         "title": "[Story US-01-01] Sign in using local credentials",
         "url": "https://github.com/Xsamii/geoassets/issues/20"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzsk"
     },
@@ -455,7 +455,7 @@
         "title": "[Task T-01-01-01] Deliver local sign-in and access-denial behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/21"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvA"
     },
@@ -477,7 +477,7 @@
         "title": "[Task T-01-01-02] Verify credential matching and unauthenticated access",
         "url": "https://github.com/Xsamii/geoassets/issues/22"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvs"
     },
@@ -498,7 +498,7 @@
         "title": "[Story US-01-02] Manage user accounts and password resets",
         "url": "https://github.com/Xsamii/geoassets/issues/23"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzs8"
     },
@@ -520,7 +520,7 @@
         "title": "[Task T-01-02-01] Deliver account lifecycle and reset workflow",
         "url": "https://github.com/Xsamii/geoassets/issues/24"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuw"
     },
@@ -542,7 +542,7 @@
         "title": "[Task T-01-02-02] Verify uniqueness and lifecycle rules",
         "url": "https://github.com/Xsamii/geoassets/issues/25"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvc"
     },
@@ -563,7 +563,7 @@
         "title": "[Story US-01-03] Preserve administrator access and enforce current permissions",
         "url": "https://github.com/Xsamii/geoassets/issues/26"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztc"
     },
@@ -585,7 +585,7 @@
         "title": "[Task T-01-03-01] Deliver administrator safeguards and next-request permissions",
         "url": "https://github.com/Xsamii/geoassets/issues/27"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzu8"
     },
@@ -607,7 +607,7 @@
         "title": "[Task T-01-03-02] Verify concurrent administrator changes and active sessions",
         "url": "https://github.com/Xsamii/geoassets/issues/28"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvk"
     },
@@ -628,7 +628,7 @@
         "title": "[Story US-02-01] Register a geographic asset",
         "url": "https://github.com/Xsamii/geoassets/issues/29"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzs4"
     },
@@ -650,7 +650,7 @@
         "title": "[Task T-02-01-01] Deliver asset registration and immutable identifiers",
         "url": "https://github.com/Xsamii/geoassets/issues/30"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuI"
     },
@@ -672,7 +672,7 @@
         "title": "[Task T-02-01-02] Verify asset validation and identifier integrity",
         "url": "https://github.com/Xsamii/geoassets/issues/31"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuc"
     },
@@ -693,7 +693,7 @@
         "title": "[Story US-02-02] Update asset details, condition and photo",
         "url": "https://github.com/Xsamii/geoassets/issues/32"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztY"
     },
@@ -715,7 +715,7 @@
         "title": "[Task T-02-02-01] Deliver asset editing and optional single-photo lifecycle",
         "url": "https://github.com/Xsamii/geoassets/issues/33"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuo"
     },
@@ -737,7 +737,7 @@
         "title": "[Task T-02-02-02] Verify edit, photo and condition exceptions",
         "url": "https://github.com/Xsamii/geoassets/issues/34"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvI"
     },
@@ -758,7 +758,7 @@
         "title": "[Story US-02-03] Soft-delete an asset consistently",
         "url": "https://github.com/Xsamii/geoassets/issues/35"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztk"
     },
@@ -780,7 +780,7 @@
         "title": "[Task T-02-03-01] Deliver confirmed soft deletion and consistent exclusion",
         "url": "https://github.com/Xsamii/geoassets/issues/36"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuM"
     },
@@ -802,7 +802,7 @@
         "title": "[Task T-02-03-02] Verify deletion across views and stale requests",
         "url": "https://github.com/Xsamii/geoassets/issues/37"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzus"
     },
@@ -823,7 +823,7 @@
         "title": "[Story US-03-01] Maintain bilingual flat categories",
         "url": "https://github.com/Xsamii/geoassets/issues/38"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzso"
     },
@@ -845,7 +845,7 @@
         "title": "[Task T-03-01-01] Deliver bilingual category creation and editing",
         "url": "https://github.com/Xsamii/geoassets/issues/39"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuE"
     },
@@ -867,7 +867,7 @@
         "title": "[Task T-03-01-02] Verify names and existing asset references",
         "url": "https://github.com/Xsamii/geoassets/issues/40"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuQ"
     },
@@ -888,7 +888,7 @@
         "title": "[Story US-03-02] Protect categories used by assets",
         "url": "https://github.com/Xsamii/geoassets/issues/41"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBztM"
     },
@@ -910,7 +910,7 @@
         "title": "[Task T-03-02-01] Deliver category deletion eligibility and clear rejection",
         "url": "https://github.com/Xsamii/geoassets/issues/42"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuU"
     },
@@ -932,7 +932,7 @@
         "title": "[Task T-03-02-02] Verify historical references and deletion races",
         "url": "https://github.com/Xsamii/geoassets/issues/43"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuA"
     },
@@ -953,7 +953,7 @@
         "title": "[Story US-04-01] Search asset names and numbers",
         "url": "https://github.com/Xsamii/geoassets/issues/44"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvM"
     },
@@ -975,7 +975,7 @@
         "title": "[Task T-04-01-01] Deliver approved partial and normalized search",
         "url": "https://github.com/Xsamii/geoassets/issues/45"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzv8"
     },
@@ -997,7 +997,7 @@
         "title": "[Task T-04-01-02] Verify a bilingual search example set",
         "url": "https://github.com/Xsamii/geoassets/issues/46"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyM"
     },
@@ -1018,7 +1018,7 @@
         "title": "[Story US-04-02] Filter assets consistently across list and map",
         "url": "https://github.com/Xsamii/geoassets/issues/47"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyQ"
     },
@@ -1040,7 +1040,7 @@
         "title": "[Task T-04-02-01] Deliver shared list/map filters and date semantics",
         "url": "https://github.com/Xsamii/geoassets/issues/48"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyg"
     },
@@ -1062,7 +1062,7 @@
         "title": "[Task T-04-02-02] Verify combined filters and Riyadh date edges",
         "url": "https://github.com/Xsamii/geoassets/issues/49"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz1M"
     },
@@ -1083,7 +1083,7 @@
         "title": "[Story US-05-01] Choose an asset point inside Saudi Arabia",
         "url": "https://github.com/Xsamii/geoassets/issues/50"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz3A"
     },
@@ -1105,7 +1105,7 @@
         "title": "[Task T-05-01-01] Review map and boundary options then deliver valid location selection",
         "url": "https://github.com/Xsamii/geoassets/issues/51"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz3w"
     },
@@ -1127,7 +1127,7 @@
         "title": "[Task T-05-01-02] Verify geographic boundaries and unavailable-map behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/52"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz34"
     },
@@ -1148,7 +1148,7 @@
         "title": "[Story US-05-02] Explore assets on an interactive map",
         "url": "https://github.com/Xsamii/geoassets/issues/53"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz6g"
     },
@@ -1170,7 +1170,7 @@
         "title": "[Task T-05-02-01] Deliver map browsing and asset detail selection",
         "url": "https://github.com/Xsamii/geoassets/issues/54"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7c"
     },
@@ -1192,7 +1192,7 @@
         "title": "[Task T-05-02-02] Verify mobile map interaction and map/list fallback",
         "url": "https://github.com/Xsamii/geoassets/issues/55"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7g"
     },
@@ -1213,7 +1213,7 @@
         "title": "[Story US-06-01] Review nearby possible duplicates before saving",
         "url": "https://github.com/Xsamii/geoassets/issues/56"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz8o"
     },
@@ -1235,7 +1235,7 @@
         "title": "[Task T-06-01-01] Deliver the inclusive 10-metre warning and explicit continuation",
         "url": "https://github.com/Xsamii/geoassets/issues/57"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Q"
     },
@@ -1257,7 +1257,7 @@
         "title": "[Task T-06-01-02] Verify proximity threshold and inclusion rules",
         "url": "https://github.com/Xsamii/geoassets/issues/58"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Y"
     },
@@ -1278,7 +1278,7 @@
         "title": "[Story US-06-02] Recheck proximity when location or category changes",
         "url": "https://github.com/Xsamii/geoassets/issues/59"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz-8"
     },
@@ -1300,7 +1300,7 @@
         "title": "[Task T-06-02-01] Deliver edit-time rechecking and approved check-outage behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/60"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz_w"
     },
@@ -1322,7 +1322,7 @@
         "title": "[Task T-06-02-02] Verify self-exclusion, changed categories and check failures",
         "url": "https://github.com/Xsamii/geoassets/issues/61"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0A8"
     },
@@ -1343,7 +1343,7 @@
         "title": "[Story US-07-01] View the current asset overview",
         "url": "https://github.com/Xsamii/geoassets/issues/62"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0DE"
     },
@@ -1365,7 +1365,7 @@
         "title": "[Task T-07-01-01] Deliver global dashboard totals and distributions",
         "url": "https://github.com/Xsamii/geoassets/issues/63"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Dg"
     },
@@ -1387,7 +1387,7 @@
         "title": "[Task T-07-01-02] Verify totals after asset changes and with no records",
         "url": "https://github.com/Xsamii/geoassets/issues/64"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0D8"
     },
@@ -1408,7 +1408,7 @@
         "title": "[Story US-08-01] Use Arabic or English with the correct layout",
         "url": "https://github.com/Xsamii/geoassets/issues/65"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0F8"
     },
@@ -1430,7 +1430,7 @@
         "title": "[Task T-08-01-01] Deliver complete bilingual interface and local preference",
         "url": "https://github.com/Xsamii/geoassets/issues/66"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Gk"
     },
@@ -1452,7 +1452,7 @@
         "title": "[Task T-08-01-02] Verify language coverage and retained choice",
         "url": "https://github.com/Xsamii/geoassets/issues/67"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Go"
     },
@@ -1473,7 +1473,7 @@
         "title": "[Story US-08-02] Read consistent Saudi registration dates",
         "url": "https://github.com/Xsamii/geoassets/issues/68"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0IY"
     },
@@ -1495,7 +1495,7 @@
         "title": "[Task T-08-02-01] Deliver Gregorian Riyadh date presentation",
         "url": "https://github.com/Xsamii/geoassets/issues/69"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0I8"
     },
@@ -1517,7 +1517,7 @@
         "title": "[Task T-08-02-02] Verify local-midnight and immutable-date cases",
         "url": "https://github.com/Xsamii/geoassets/issues/70"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0w4"
     },
@@ -1538,7 +1538,7 @@
         "title": "[Story US-09-01] Receive trustworthy save and conflict outcomes",
         "url": "https://github.com/Xsamii/geoassets/issues/71"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB05w"
     },
@@ -1560,7 +1560,7 @@
         "title": "[Task T-09-01-01] Deliver approved failure, retry and concurrent-edit behaviour",
         "url": "https://github.com/Xsamii/geoassets/issues/72"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB090"
     },
@@ -1582,7 +1582,7 @@
         "title": "[Task T-09-01-02] Verify interruption and concurrency scenarios end to end",
         "url": "https://github.com/Xsamii/geoassets/issues/73"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1CE"
     },
@@ -1603,7 +1603,7 @@
         "title": "[Story US-09-02] Validate performance, accessibility and operating readiness",
         "url": "https://github.com/Xsamii/geoassets/issues/74"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1H4"
     },
@@ -1625,7 +1625,7 @@
         "title": "[Task T-09-02-01] Define measurement conditions and operational/security recommendations",
         "url": "https://github.com/Xsamii/geoassets/issues/75"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1IY"
     },
@@ -1647,7 +1647,7 @@
         "title": "[Task T-09-02-02] Execute quality checks and capture acceptance evidence",
         "url": "https://github.com/Xsamii/geoassets/issues/76"
       },
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1Kc"
     },
@@ -1662,7 +1662,7 @@
       "fr": "Process governance; no additional application Feature",
       "ac": "Process review of lifecycle, traceability and readiness definitions",
       "dr": "DR-01 through DR-10 and BA v0.3 approved; SRC-04 authorizes Product Design only.",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY3xQ",
@@ -1683,7 +1683,7 @@
       "fr": "Process governance; no additional application Feature",
       "ac": "Process review of lifecycle, traceability and readiness definitions",
       "dr": "DR-01 through DR-10 and BA v0.3 approved; SRC-04 authorizes Product Design only.",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY4eA",
@@ -1704,7 +1704,7 @@
       "fr": "Process governance; no additional application Feature",
       "ac": "Process review of lifecycle, traceability and readiness definitions",
       "dr": "DR-01 through DR-10 and BA v0.3 approved; SRC-04 authorizes Product Design only.",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY5CQ",
@@ -1725,7 +1725,7 @@
       "fr": "Project methodology; no additional application Feature",
       "ac": "Process review; no behavioural Skill or app test pass implied",
       "dr": "DR-01 through DR-10 and BA v0.3 approved; SRC-04 authorizes Product Design only.",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY5ug",
@@ -1746,7 +1746,7 @@
       "fr": "Project methodology; no additional application Feature",
       "ac": "Process review; no behavioural Skill or app test pass implied",
       "dr": "DR-01 through DR-10 and BA v0.3 approved; SRC-04 authorizes Product Design only.",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY6Tw",
@@ -1767,7 +1767,7 @@
       "fr": "Project methodology; no additional application Feature",
       "ac": "Process review; no behavioural Skill or app test pass implied",
       "dr": "DR-01 through DR-10 and BA v0.3 approved; SRC-04 authorizes Product Design only.",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Done",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY6vw",
@@ -1788,7 +1788,7 @@
       "fr": "NFR-03 NFR-11",
       "ac": "AC-49 AC-50 AC-55",
       "dr": "",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY7TQ",
@@ -1809,7 +1809,7 @@
       "fr": "NFR-03 NFR-11",
       "ac": "AC-49 AC-50 AC-55",
       "dr": "",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY77w",
@@ -1830,7 +1830,7 @@
       "fr": "NFR-03 NFR-11",
       "ac": "AC-49 AC-50 AC-55",
       "dr": "",
-      "baseline": "BA v0.3 approved in SRC-04; Product Design v0.2 in review; engineering/implementation gated",
+      "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoAY8ew",
@@ -1863,19 +1863,19 @@
     {
       "id": "E-11",
       "type": "Epic",
-      "title": "[Epic E-11] Engineering Planning and Solution Design — gated",
+      "title": "[Epic E-11] Engineering Planning and Technical Specification review",
       "feature": "ENG",
       "phase": "Engineering Planning",
       "parent": null,
-      "goal": "Engineering Planning and Solution Design — gated",
+      "goal": "Prepare engineering study concurrently with visual Product Design review under SRC-05. Implementation requires explicit engineering approval #100.",
       "fr": "",
       "ac": "",
-      "dr": "",
-      "desiredStatus": "Blocked",
+      "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
+      "desiredStatus": "In Review",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoCIM3w",
         "number": 87,
-        "title": "[Epic E-11] Engineering Planning and Solution Design — gated",
+        "title": "[Epic E-11] Engineering Planning and Technical Specification review",
         "url": "https://github.com/Xsamii/geoassets/issues/87"
       },
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREHzc"
@@ -2003,19 +2003,19 @@
     {
       "id": "US-PD-03",
       "type": "User Story",
-      "title": "[Story US-PD-03] Verify design evidence and approve the Product Design stage",
+      "title": "[Story US-PD-03] Review design evidence, reusable method and final visual design",
       "feature": "PD",
       "phase": "Product Design",
       "parent": "E-10",
-      "goal": "As Business Owner, I want honest design-review and Skill evaluation evidence before approving the stage, so engineering cannot begin based solely on a prototype or green file checks.",
+      "goal": "Review Product Design and practical evidence, including design-system reuse and independent final visual review. SRC-05 allows concurrent engineering without implying visual acceptance.",
       "fr": "Approved BA v0.3; relevant FR/BR/AC bindings in the design coverage",
       "ac": "Product-design deliverables and review evidence; no application PASS implied",
-      "dr": "Approved DR decisions remain unchanged",
+      "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
       "desiredStatus": "In Review",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoCIWbQ",
         "number": 94,
-        "title": "[Story US-PD-03] Verify design evidence and approve the Product Design stage",
+        "title": "[Story US-PD-03] Review design evidence, reusable method and final visual design",
         "url": "https://github.com/Xsamii/geoassets/issues/94"
       },
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREGO8"
@@ -2063,19 +2063,19 @@
     {
       "id": "T-PD-03-03",
       "type": "Task",
-      "title": "[Task T-PD-03-03] Approve a specific Product Design version before engineering",
+      "title": "[Task T-PD-03-03] Complete final visual Product Design review",
       "feature": "PD",
       "phase": "Product Design",
       "parent": "US-PD-03",
-      "goal": "Business Owner must explicitly approve Product Design v0.2 or a later revised version. SRC-04 authorizes doing this stage; it does NOT approve its new outputs. Keep this gate open In Review.",
+      "goal": "Keep final visual review open; review map centrality, responsive layout and reusable design system. This item no longer blocks engineering entry under SRC-05. Real geographic app experience remains NOT RUN.",
       "fr": "Approved BA v0.3",
       "ac": "Artifact-specific review; application acceptance remains NOT RUN",
-      "dr": "",
+      "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
       "desiredStatus": "In Review",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoCIaJQ",
         "number": 97,
-        "title": "[Task T-PD-03-03] Approve a specific Product Design version before engineering",
+        "title": "[Task T-PD-03-03] Complete final visual Product Design review",
         "url": "https://github.com/Xsamii/geoassets/issues/97"
       },
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREGQY"
@@ -2083,19 +2083,19 @@
     {
       "id": "US-ENG-01",
       "type": "User Story",
-      "title": "[Story US-ENG-01] Plan and approve the technical solution after design approval",
+      "title": "[Story US-ENG-01] Review the technical solution alongside visual design",
       "feature": "ENG",
       "phase": "Engineering Planning",
       "parent": "E-11",
-      "goal": "As Business Owner, I want the engineering plan and solution reviewed after product approval, so implementation has an authorized technical basis.",
+      "goal": "As Business Owner, I want alternatives, data/API/security/operations/test/delivery specifications linked to the existing backlog before explicitly authorizing Implementation.",
       "fr": "Approved BA v0.3; relevant FR/BR/AC bindings in the design coverage",
       "ac": "Engineering outputs and explicit approval after Product Design approval",
-      "dr": "Approved DR decisions remain unchanged",
-      "desiredStatus": "Blocked",
+      "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
+      "desiredStatus": "In Review",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoCIbYw",
         "number": 98,
-        "title": "[Story US-ENG-01] Plan and approve the technical solution after design approval",
+        "title": "[Story US-ENG-01] Review the technical solution alongside visual design",
         "url": "https://github.com/Xsamii/geoassets/issues/98"
       },
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREH0A"
@@ -2103,19 +2103,19 @@
     {
       "id": "T-ENG-01-01",
       "type": "Task",
-      "title": "[Task T-ENG-01-01] Prepare Engineering Planning and Solution Design after the product gate",
+      "title": "[Task T-ENG-01-01] Prepare Engineering Planning and Technical Specification",
       "feature": "ENG",
       "phase": "Engineering Planning",
       "parent": "US-ENG-01",
-      "goal": "BLOCKED. Once Product Design is approved, prepare the appropriate technical alternatives/decisions, data/security/test/operations/growth plan and refined delivery backlog. Do not execute that stage now.",
+      "goal": "Review docs/engineering/README.md and linked solution, data model, OpenAPI, 40-task estimates/dependencies and 57 planned acceptance cases. Specifications only; company fit/data licensing and proposed policies identified.",
       "fr": "Approved BA v0.3",
       "ac": "Artifact-specific review; application acceptance remains NOT RUN",
-      "dr": "",
-      "desiredStatus": "Blocked",
+      "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
+      "desiredStatus": "In Review",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoCIcxQ",
         "number": 99,
-        "title": "[Task T-ENG-01-01] Prepare Engineering Planning and Solution Design after the product gate",
+        "title": "[Task T-ENG-01-01] Prepare Engineering Planning and Technical Specification",
         "url": "https://github.com/Xsamii/geoassets/issues/99"
       },
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREH0c"
@@ -2127,11 +2127,11 @@
       "feature": "ENG",
       "phase": "Engineering Planning",
       "parent": "US-ENG-01",
-      "goal": "BLOCKED. Record actual approval of the necessary engineering outputs before implementation. No framework, database schema, endpoint design or deployment architecture is selected by creating this placeholder.",
+      "goal": "Explicit Business Owner approval of a named technical baseline and its required decisions is mandatory before any Implementation. SRC-05 permits planning only; Product Design review does not block engineering.",
       "fr": "Approved BA v0.3",
-      "ac": "Artifact-specific review; application acceptance remains NOT RUN",
-      "dr": "",
-      "desiredStatus": "Blocked",
+      "ac": "Explicit engineering approval required before Implementation; not supplied by file/prototype checks",
+      "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
+      "desiredStatus": "In Review",
       "issue": {
         "id": "I_kwDOWRoH288AAAABoCIeNw",
         "number": 100,
@@ -2220,5 +2220,53 @@
       "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhREX-Y",
       "fixCommit": "51afdf35994be28b3425d95fdfd2ec280da54cb6"
     }
-  ]
+  ],
+  "workflow": {
+    "source": "SRC-05",
+    "requiredClosedIds": [
+      "T-00-03-02"
+    ],
+    "requiredOpenIds": [
+      "T-PD-03-03",
+      "T-ENG-01-02"
+    ],
+    "requiredBlockers": {
+      "E-01": [
+        "T-ENG-01-02"
+      ],
+      "E-02": [
+        "T-ENG-01-02"
+      ],
+      "E-03": [
+        "T-ENG-01-02"
+      ],
+      "E-04": [
+        "T-ENG-01-02"
+      ],
+      "E-05": [
+        "T-ENG-01-02"
+      ],
+      "E-06": [
+        "T-ENG-01-02"
+      ],
+      "E-07": [
+        "T-ENG-01-02"
+      ],
+      "E-08": [
+        "T-ENG-01-02"
+      ],
+      "E-09": [
+        "T-ENG-01-02"
+      ]
+    },
+    "forbiddenBlockers": {
+      "E-11": [
+        "T-PD-03-03"
+      ],
+      "T-ENG-01-02": [
+        "T-PD-03-03"
+      ]
+    },
+    "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required."
+  }
 }

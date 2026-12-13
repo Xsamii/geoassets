@@ -1,0 +1,26 @@
+{
+  "runId": "ENG-REVIEW-20261213T164329341967Z",
+  "started": "2026-12-13T16:43:29.341967+00:00",
+  "finished": "2026-12-13T16:43:29.354236+00:00",
+  "scope": "Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "openapiValidator": null,
+  "checks": [
+    {
+      "id": "ENG-C01",
+      "title": "OpenAPI 3.1 document schema validation, not API execution",
+      "result": "NOT RUN",
+      "reason": "No module named 'openapi_spec_validator'",
+      "elapsedSeconds": 0.0002
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 0,
+    "notRun": 1
+  },
+  "applicationAcceptance": "NOT RUN",
+  "engineeringApproval": "PENDING",
+  "visualApproval": "PENDING",
+  "specSha256": "a5849fb912b8b2e118d375ad6605bd454fecc8278548117b5ea6cca778c4bc7e"
+}

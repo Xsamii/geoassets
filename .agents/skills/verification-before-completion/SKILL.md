@@ -22,4 +22,6 @@ Run the needed checks against the final changed state and inspect exit codes and
 
 Report the command or method, result and practical limits. A lint pass does not establish a successful build. A screenshot does not establish correct persistence. A mocked boundary does not prove database concurrency or real map-provider availability. Browser emulation does not prove every supported physical device works.
 
+An approved exception does not satisfy a failed or unrun mandatory requirement. Keep it unmet until verified, or record an explicit Business Owner scope change with updated specifications and traceability; a test-report waiver alone cannot change the requirement.
+
 Keep **passed**, **failed**, **blocked**, **not run**, and **not applicable** distinct. Do not mark a project task done based on an authored test file, another agent's unsupported claim or a guessed result. Mention unrelated failures discovered during the selected checks without silently expanding into an unrelated rewrite.

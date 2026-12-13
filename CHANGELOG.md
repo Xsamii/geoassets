@@ -53,3 +53,7 @@
 ## 2026-12-13 — Product Design v0.2 review revision
 
 User requested a visible map dashboard and Taste design guidance. S-02 now combines map exploration, shared asset filters and a selection preview while global indicators remain unfiltered. Phone prioritizes the map with expandable filters. Revised PD-D01/02 remain pending approval; no engineering/provider/stack selection or application implementation. Preserved earlier design runs and added map interaction/responsive checks, including a real press-animation regression and correction. See the current [design review](docs/product-design/Design-Review.md).
+
+## 2026-12-13 — Engineering v0.1 review and Product Design v0.3
+
+SRC-05 permits concurrent engineering/visual review; removed obsolete #97 blockers and retained explicit engineering approval #100 before Implementation. Proposed alternatives, architecture/security/data/OpenAPI/operations/test/delivery specification,40 existing task estimates/dependencies and57 planned TC cases; no application execution. Map centrality refined, reusable design tokens/components documented and exercised on an unrelated RoomBook design specimen. Mandatory-failure exceptions cannot supply completion; intended two-Skill updates preserve pins/licenses. Actual review evidence/unknown costs and estimated effort remain distinct.

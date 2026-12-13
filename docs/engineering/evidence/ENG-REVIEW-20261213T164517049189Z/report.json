@@ -1,0 +1,67 @@
+{
+  "runId": "ENG-REVIEW-20261213T164517049189Z",
+  "started": "2026-12-13T16:45:17.049189+00:00",
+  "finished": "2026-12-13T16:45:18.196717+00:00",
+  "scope": "Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "openapiValidator": "0.7.2",
+  "checks": [
+    {
+      "id": "ENG-C01",
+      "title": "OpenAPI 3.1 document schema validation, not API execution",
+      "result": "PASS",
+      "elapsedSeconds": 0.7858
+    },
+    {
+      "id": "ENG-C02",
+      "title": "Auth/precondition/DTO contract declarations, not security enforcement",
+      "result": "PASS",
+      "elapsedSeconds": 0.0001
+    },
+    {
+      "id": "ENG-C03",
+      "title": "40 existing task/57 planned-case links and no app PASS",
+      "result": "PASS",
+      "elapsedSeconds": 0.0007
+    },
+    {
+      "id": "ENG-C04",
+      "title": "Estimate sums, graph and critical-path arithmetic",
+      "result": "PASS",
+      "elapsedSeconds": 0.0005
+    },
+    {
+      "id": "ENG-C05",
+      "title": "Approved FR/BR/NFR/AC definitions unchanged",
+      "result": "PASS",
+      "elapsedSeconds": 0.0756
+    },
+    {
+      "id": "ENG-C06",
+      "title": "Actual design-review source hashes match current prototypes",
+      "result": "PASS",
+      "elapsedSeconds": 0.0011
+    },
+    {
+      "id": "ENG-C07",
+      "title": "Review-package local links resolve",
+      "result": "PASS",
+      "elapsedSeconds": 0.0032
+    },
+    {
+      "id": "ENG-C08",
+      "title": "Skill inventory and five verifier regressions execute",
+      "result": "PASS",
+      "elapsedSeconds": 0.2764
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "notRun": 0
+  },
+  "applicationAcceptance": "NOT RUN",
+  "engineeringApproval": "PENDING",
+  "visualApproval": "PENDING",
+  "specSha256": "a5849fb912b8b2e118d375ad6605bd454fecc8278548117b5ea6cca778c4bc7e"
+}
