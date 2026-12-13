@@ -86,3 +86,7 @@ To update an imported skill: inspect the candidate commit and license, use the s
 ## v0.3 behavioural evaluation and lifecycle clarification
 
 DR-01 through DR-10 are now approved in SRC-03, while BA phase approval remains pending. The two GeoAssets-authored skills were updated to the new field/search/password/growth requirements; upstream copies remain pinned and unchanged. See [behavioural evaluation](process/SKILL-EVALUATION.md), [delivery lifecycle](process/DELIVERY-LIFECYCLE.md) and [time records](process/TIME-TRACKING.md). No independent skill-output benchmark, application acceptance or time/cost saving has been established by packaging tests.
+
+## Design reference used in PD v0.2 (not an installed eighth Skill)
+
+At the user's request, [Taste](https://www.tasteskill.dev/) and `design-taste-frontend` 2.5.1 were read at [commit 952435f](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill), MIT. Applied selectively to the operational map dashboard: neutral surfaces, consistent spacing, live product UI, touch controls and viewport review. Marketing heroes, mandatory effects and suppression of simulation disclosures conflict with this review prototype's purpose and were not adopted. No upstream gate was run or reported PASS; no Taste code/assets were vendored and the seven installed Skills/lock hashes are unchanged. See [design revision](product-design/Product-Design.md) and practical evaluation EV-PD-03.

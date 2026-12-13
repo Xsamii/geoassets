@@ -1,0 +1,67 @@
+{
+  "runId": "PD-RUN-20261213T142945118Z",
+  "scope": "Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.",
+  "selection": [
+    "DVC-31",
+    "DVC-32",
+    "DVC-33",
+    "DVC-34",
+    "DVC-35"
+  ],
+  "started": "2026-12-13T14:29:45.119Z",
+  "finished": "2026-12-13T14:30:04.382Z",
+  "node": "v24.24.0",
+  "playwright": "1.66.0",
+  "browser": "msedge",
+  "browserVersion": "159.0.4402.55",
+  "prototypeFiles": {
+    "index.html": "3bf20a2063d7013f0b5a2b36e36e6b478a6955e623543e1a78b57e3daf484d1f",
+    "prototype.css": "2ada3225d5d7160aa1817b4baac1e1cb478481726bfca0fe6c58691f3abd3464",
+    "prototype.js": "1745ef6df71d6701ef4131cb0c258be8314a1e058b662e3a712c9fcbe266651a"
+  },
+  "results": [
+    {
+      "id": "DVC-31",
+      "title": "Map dashboard is visible on landing and selection previews the asset before details",
+      "result": "FAIL",
+      "elapsedMs": 7593,
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"select-map-asset\"][data-id=\"1\"]').visible().first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-id=\"1\" aria-pressed=\"false\" class=\"map-pin good \" data-action=\"select-map-asset\" aria-label=\"GA-0001 — عمود إنارة — الممر الشرقي — بحالة جيدة\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <div class=\"map-layer\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <div class=\"map-layer\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - performing click action\u001b[22m\n\u001b[2m       - <div class=\"map-layer\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "id": "DVC-32",
+      "title": "Map filters share results with the list while overview totals remain global",
+      "result": "PASS",
+      "elapsedMs": 355
+    },
+    {
+      "id": "DVC-33",
+      "title": "Map controls change the view; empty and outage states preserve other routes",
+      "result": "PASS",
+      "elapsedMs": 471
+    },
+    {
+      "id": "DVC-34",
+      "title": "Map dashboard fits desktop/tablet/phone in both directions and dark mode",
+      "result": "PASS",
+      "elapsedMs": 2067
+    },
+    {
+      "id": "DVC-35",
+      "title": "Viewer can inspect the map; filtering out a selection removes the stale preview",
+      "result": "FAIL",
+      "elapsedMs": 7245,
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"select-map-asset\"][data-id=\"1\"]').visible().first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-id=\"1\" aria-pressed=\"false\" class=\"map-pin good \" data-action=\"select-map-asset\" aria-label=\"GA-0001 — عمود إنارة — الممر الشرقي — بحالة جيدة\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <div class=\"map-layer\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <div class=\"map-layer\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - performing click action\u001b[22m\n\u001b[2m       - <div class=\"map-layer\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "notRun": 0,
+    "required": 5,
+    "automationComplete": false
+  },
+  "manualDesignReview": "Separate review required; not inferred from automated results.",
+  "productDesignApproval": "PENDING",
+  "applicationAcceptance": "NOT RUN"
+}

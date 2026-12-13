@@ -176,6 +176,61 @@ test('DVC-30','Missing-category simulation refuses save rather than leaving an i
  await login(p);await newAsset(p);await scenario(p,'category-missing');await save(p);await contains(p.locator('#form-errors'),'التصنيف لم يعد متاحًا');
 });
 
+test('DVC-31','Map dashboard is visible on landing and selection previews the asset before details',async p=>{
+ await login(p);
+ assert.equal(await p.locator('[data-map-dashboard]').count(),1,'Landing dashboard must expose the geographic workspace');
+ assert.equal(await p.locator('[data-map-dashboard] .map-pin').count(),6);
+ await click(p,'select-map-asset','[data-id="1"]');await contains(p.locator('[data-map-preview]'),'GA-0001');
+ await click(p,'detail','[data-id="1"]');await contains(p.locator('#workspace'),'GA-0001');
+ await click(p,'map-back');assert.equal(await p.locator('[data-map-dashboard]').count(),1);
+});
+
+test('DVC-32','Map filters share results with the list while overview totals remain global',async p=>{
+ await login(p);await p.locator('#filter-status').selectOption('maintenance');await p.locator('#filter-form button[type=submit]').click();
+ assert.equal(await p.locator('[data-map-count]').innerText(),'2');assert.equal(await p.locator('.map-pin').count(),2);assert.equal(await p.locator('[data-total]').innerText(),'6');
+ await click(p,'open-list');await count(p,2);assert.equal(await p.locator('#filter-status').inputValue(),'maintenance');
+ await nav(p,'dashboard');assert.equal(await p.locator('.map-pin').count(),2);await click(p,'clear-filters');assert.equal(await p.locator('.map-pin').count(),6);
+});
+test('DVC-33','Map controls change the view; empty and outage states preserve other routes',async p=>{
+ await login(p);const initial=await p.locator('.map-layer').getAttribute('style');await click(p,'zoom-in');assert.notEqual(await p.locator('.map-layer').getAttribute('style'),initial);
+ await click(p,'reset-map');assert.equal(await p.locator('.map-layer').getAttribute('style'),initial);
+ await p.locator('#search').fill('NO-SUCH-ASSET');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('.map-pin').count(),0);await contains(p.locator('.map-empty'),'لا توجد');
+ await click(p,'clear-filters');await scenario(p,'map-failed');assert.equal(await p.locator('.map-pin').count(),0);assert.equal(await p.locator('.map-result').count(),6);
+ await click(p,'select-map-asset','[data-id="1"]');await contains(p.locator('[data-map-preview]'),'GA-0001');await click(p,'retry-map');assert.equal(await p.locator('.map-pin').count(),6);
+});
+test('DVC-34','Map dashboard fits desktop/tablet/phone in both directions and dark mode',async p=>{
+ await login(p);
+ for(const lang of ['ar','en']){
+  if(await p.locator('html').getAttribute('lang')!==lang)await click(p,'language');
+  for(const width of [1440,1024,768,390,320]){
+   await p.setViewportSize({width,height:900});await nav(p,'dashboard');
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Map dashboard overflows at ${lang} ${width}`);
+   for(const pin of await p.locator('.map-pin').all()){
+    const b=await pin.boundingBox();assert(b.width>=44&&b.height>=44,'Map markers must remain touch-sized');
+   }
+   // Real clicks at the narrow widths catch overlays that a scroll-width assertion cannot.
+   if(width<=390){for(const id of [1,2,3,4,5,6])await p.locator(`.map-pin[data-id="${id}"]`).click();await click(p,'clear-map-selection');}
+   await shot(p,`map-dashboard-${lang}-${width}`);
+  }
+ }
+ await p.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});await p.setViewportSize({width:1440,height:900});await click(p,'select-map-asset','[data-id="1"]');await shot(p,'map-dashboard-en-dark-selected');
+ await p.locator('.map-pin[data-id="2"]').focus();await p.keyboard.press('Enter');await contains(p.locator('[data-map-preview]'),'GA-0002');
+});
+test('DVC-35','Viewer can inspect the map; filtering out a selection removes the stale preview',async p=>{
+ await login(p,'viewer');assert.equal(await p.locator('[data-action="new-asset"]').count(),0);await click(p,'select-map-asset','[data-id="1"]');await contains(p.locator('[data-map-preview]'),'GA-0001');
+ await p.locator('#filter-status').selectOption('out');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('[data-map-preview] [data-action="detail"]').count(),0);
+ await click(p,'select-map-asset','[data-id="3"]');await click(p,'detail','[data-id="3"]');assert.equal(await p.locator('[data-action="edit-asset"]').count(),0);assert.equal(await p.locator('[data-action="delete-asset"]').count(),0);
+});
+
+test('DVC-36','Phone prioritizes the map and exposes optional filters including shared date criteria',async p=>{
+ await p.setViewportSize({width:390,height:844});await login(p);
+ assert.equal(await p.locator('.map-filter-drawer').evaluate(e=>e.open),false);
+ const map=await p.locator('.explorer-map').boundingBox(),stats=await p.locator('.stats').boundingBox();assert(map.y<stats.y,'Phone map should precede the overview cards');
+ await p.locator('.map-filter-drawer>summary').click();await p.locator('.date-filter-options>summary').click();
+ await p.locator('#filter-from').fill('12/12/2026');await p.locator('#filter-form button[type=submit]').click();assert.equal(await p.locator('[data-map-count]').innerText(),'3');
+ await click(p,'open-list');await count(p,3);assert.equal(await p.locator('#filter-from').inputValue(),'12/12/2026');
+});
+
 (async()=>{
  const started=new Date().toISOString();let browserVersion=null;
  const only=arg('--only','').split(',').filter(Boolean),selected=only.length?tests.filter(t=>only.includes(t.id)):tests;

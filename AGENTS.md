@@ -2,7 +2,7 @@
 
 ## Current stage
 
-BA v0.3 and its related outputs are approved in docs/sources/Client-Approval-BA-v0.3.md (SRC-04). Product Design is authorized. PD v0.1 is a review draft: do not start Engineering Planning & Solution Design until product-design approval; do not start Implementation before all required phases are approved. Read current approval records/session instructions rather than inferring permission from old draft labels.
+BA v0.3 and its related outputs are approved in docs/sources/Client-Approval-BA-v0.3.md (SRC-04). Product Design is authorized. PD v0.2 is a review draft: do not start Engineering Planning & Solution Design until product-design approval; do not start Implementation before all required phases are approved. Read current approval records/session instructions rather than inferring permission from old draft labels.
 
 Static files under docs/product-design/prototype are a synthetic design prototype, not application implementation. Its checks are design-review evidence; all actual application acceptance criteria remain NOT RUN. Missing or failing mandatory checks cannot count as PASS or complete a mandatory requirement.
 

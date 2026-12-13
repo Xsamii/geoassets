@@ -7,7 +7,7 @@ General stage/state/Ready/Done/defect/retest/change/release rules are in [LIFECY
 | Stage | State | Evidence / gate |
 |---|---|---|
 | BA v0.3 | Approved | [SRC-04](../sources/Client-Approval-BA-v0.3.md); BA sign-off #19 and reviewed analysis work close |
-| Product Design v0.1 | In Review | [Design package](../product-design/README.md); Business Owner approval pending |
+| Product Design v0.2 | In Review | [Design package](../product-design/README.md); Business Owner approval pending |
 | Engineering Planning & Solution Design | Blocked | Requires Product Design approval, then review of its own outputs |
 | Implementation | Blocked | All necessary phases must be approved; no application implementation now |
 | Application acceptance/release | Not run / not ready | Application absent; prototype checks are not application acceptance |

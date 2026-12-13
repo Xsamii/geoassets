@@ -2,11 +2,11 @@
 
 حزمة تحليل أعمال عربية للنطاق الأصلي لنظام إدارة الأصول الجغرافية، محدثة وفق إجابات Q-01 إلى Q-22 ومراجعة العميل SRC-03 وقراراته المعتمدة.
 
-**BA v0.3 معتمد في SRC-04. Product Design v0.1 مقدم للمراجعة؛ الهندسة والتنفيذ محجوبان.**
+**BA v0.3 معتمد في SRC-04. Product Design v0.2 مقدم للمراجعة؛ الهندسة والتنفيذ محجوبان.**
 
 ## Product Design — current review
 
-- [Product Design v0.1](docs/product-design/README.md): الرحلات والشاشات والحالات وPD-D01 إلى PD-D08 وتغطية التصميم.
+- [Product Design v0.2](docs/product-design/README.md): الرحلات والشاشات والحالات وPD-D01 إلى PD-D08 وتغطية التصميم.
 - [النموذج التفاعلي](docs/product-design/prototype/index.html): افتحه محليًا بعد تنزيل الملفات؛ لا Build أو Server مطلوب. الدخول والحفظ والبيانات والخريطة محاكاة تصميم، وليست تطبيقًا فعليًا.
 - [مراجعة التصميم والتقييم العملي](docs/product-design/Design-Review.md): 30 فحصًا للنموذج، وفشل وتصحيح وإعادة فحص موثقة، وحالة إلزامية NOT RUN لم تتحول إلى PASS. كل اختبارات قبول التطبيق غير منفذة.
 - [موافقة BA](docs/sources/Client-Approval-BA-v0.3.md) و[البوابات الحالية](docs/Approval-Checklist.md).
@@ -57,8 +57,8 @@
 
 ## نسخة المشاركة
 
-حزمة التسليم الحالية في GitHub Release `product-design-v0.1-review`؛ تبقى نسخ BA السابقة snapshots تاريخية قبل موافقة SRC-04. يمكن أيضًا تنزيل المستودع من **Code → Download ZIP**. افتح ملف النموذج محليًا للتفاعل، وREADME لقراءة حدود الأدلة؛ لا حاجة لبناء تطبيق.
+حزمة التسليم الحالية في GitHub Release `product-design-v0.2-review`؛ تبقى نسخ BA السابقة snapshots تاريخية قبل موافقة SRC-04. يمكن أيضًا تنزيل المستودع من **Code → Download ZIP**. افتح ملف النموذج محليًا للتفاعل، وREADME لقراءة حدود الأدلة؛ لا حاجة لبناء تطبيق.
 
 ## بوابة المرحلة التالية
 
-الخطوة التالية مراجعة Product Design v0.1 وقراراته المقترحة واعتماد إصدار محدد قبل Engineering Planning & Solution Design. لا يبدأ Implementation قبل اعتماد المراحل المطلوبة؛ نجاح النموذج ليس موافقة أو قبولًا للتطبيق.
+الخطوة التالية مراجعة Product Design v0.2 وقراراته المقترحة واعتماد إصدار محدد قبل Engineering Planning & Solution Design. لا يبدأ Implementation قبل اعتماد المراحل المطلوبة؛ نجاح النموذج ليس موافقة أو قبولًا للتطبيق.

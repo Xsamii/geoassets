@@ -49,3 +49,7 @@
 
 - Initial analysis of original scope with 22 clarification questions and preliminary acceptance criteria.
 - Separate maintenance/inventory expansion proposal; client subsequently confirmed these are future scope only.
+
+## 2026-12-13 — Product Design v0.2 review revision
+
+User requested a visible map dashboard and Taste design guidance. S-02 now combines map exploration, shared asset filters and a selection preview while global indicators remain unfiltered. Phone prioritizes the map with expandable filters. Revised PD-D01/02 remain pending approval; no engineering/provider/stack selection or application implementation. Preserved earlier design runs and added map interaction/responsive checks, including a real press-animation regression and correction. See the current [design review](docs/product-design/Design-Review.md).

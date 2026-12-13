@@ -1,0 +1,44 @@
+{
+  "runId": "PD-RUN-20261213T143019787Z",
+  "scope": "Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.",
+  "selection": [
+    "DVC-31",
+    "DVC-35"
+  ],
+  "started": "2026-12-13T14:30:19.788Z",
+  "finished": "2026-12-13T14:30:22.035Z",
+  "node": "v24.24.0",
+  "playwright": "1.66.0",
+  "browser": "msedge",
+  "browserVersion": "159.0.4402.55",
+  "prototypeFiles": {
+    "index.html": "3bf20a2063d7013f0b5a2b36e36e6b478a6955e623543e1a78b57e3daf484d1f",
+    "prototype.css": "2695dd962229497c34733200506d5645f98bedb83117013ea56f0d76761beeaf",
+    "prototype.js": "1745ef6df71d6701ef4131cb0c258be8314a1e058b662e3a712c9fcbe266651a"
+  },
+  "results": [
+    {
+      "id": "DVC-31",
+      "title": "Map dashboard is visible on landing and selection previews the asset before details",
+      "result": "PASS",
+      "elapsedMs": 943
+    },
+    {
+      "id": "DVC-35",
+      "title": "Viewer can inspect the map; filtering out a selection removes the stale preview",
+      "result": "PASS",
+      "elapsedMs": 344
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "notRun": 0,
+    "required": 2,
+    "automationComplete": true
+  },
+  "manualDesignReview": "Separate review required; not inferred from automated results.",
+  "productDesignApproval": "PENDING",
+  "applicationAcceptance": "NOT RUN"
+}

@@ -1,0 +1,66 @@
+{
+  "runId": "PD-RUN-20261213T142845735Z",
+  "scope": "Product Design prototype only; not application acceptance, geography, database concurrency, authentication or performance verification.",
+  "selection": [
+    "DVC-02",
+    "DVC-06",
+    "DVC-13",
+    "DVC-24",
+    "DVC-31"
+  ],
+  "started": "2026-12-13T14:28:45.736Z",
+  "finished": "2026-12-13T14:28:57.175Z",
+  "node": "v24.24.0",
+  "playwright": "1.66.0",
+  "browser": "msedge",
+  "browserVersion": "159.0.4402.55",
+  "prototypeFiles": {
+    "index.html": "3bf20a2063d7013f0b5a2b36e36e6b478a6955e623543e1a78b57e3daf484d1f",
+    "prototype.css": "195f71e913fcaba40b419f61f07dace13d4ddfdd9356f84006de23dcb1703486",
+    "prototype.js": "1745ef6df71d6701ef4131cb0c258be8314a1e058b662e3a712c9fcbe266651a"
+  },
+  "results": [
+    {
+      "id": "DVC-02",
+      "title": "Dashboard totals and explicit zero-category representation",
+      "result": "PASS",
+      "elapsedMs": 1010
+    },
+    {
+      "id": "DVC-06",
+      "title": "Arabic ة/ه search and category AND filter remain synchronized between views",
+      "result": "PASS",
+      "elapsedMs": 371
+    },
+    {
+      "id": "DVC-13",
+      "title": "Map outage keeps list/detail routes and cannot create a locationless record",
+      "result": "PASS",
+      "elapsedMs": 516
+    },
+    {
+      "id": "DVC-24",
+      "title": "Mobile Arabic/English layouts fit 320 and 390 px without page-level overflow",
+      "result": "PASS",
+      "elapsedMs": 932
+    },
+    {
+      "id": "DVC-31",
+      "title": "Map dashboard is visible on landing and selection previews the asset before details",
+      "result": "FAIL",
+      "elapsedMs": 7226,
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=\"select-map-asset\"][data-id=\"1\"]').visible().first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-id=\"1\" aria-pressed=\"false\" class=\"map-pin good \" data-action=\"select-map-asset\" aria-label=\"GA-0001 — عمود إنارة — الممر الشرقي — بحالة جيدة\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <rect width=\"1000\" height=\"650\" fill=\"var(--map-land)\"></rect> from <svg class=\"site-plan\" aria-hidden=\"true\" viewBox=\"0 0 1000 650\" preserveAspectRatio=\"none\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <rect width=\"1000\" height=\"650\" fill=\"var(--map-land)\"></rect> from <svg class=\"site-plan\" aria-hidden=\"true\" viewBox=\"0 0 1000 650\" preserveAspectRatio=\"none\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - performing click action\u001b[22m\n\u001b[2m       - <rect width=\"1000\" height=\"650\" fill=\"var(--map-land)\"></rect> from <svg class=\"site-plan\" aria-hidden=\"true\" viewBox=\"0 0 1000 650\" preserveAspectRatio=\"none\">…</svg> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "notRun": 0,
+    "required": 5,
+    "automationComplete": false
+  },
+  "manualDesignReview": "Separate review required; not inferred from automated results.",
+  "productDesignApproval": "PENDING",
+  "applicationAcceptance": "NOT RUN"
+}
