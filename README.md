@@ -4,6 +4,12 @@
 
 **الإصدار الحالي: v0.2 — مسودة للمراجعة، غير معتمدة.**
 
+## Project backlog
+
+[GitHub Project — Epics, Stories and Tasks](https://github.com/users/Xsamii/projects/1) مرتبط بهذا المستودع. يتضمن 10 Epics و22 User Stories و44 Tasks بعلاقات Sub-issues أصلية، مع تتبع المتطلبات ومعايير القبول. ابدأ بمراجعة BA؛ أعمال التسليم اللاحقة محجوبة حتى اعتماد Business Owner.
+
+راجع [دليل الـ Backlog وروابط القصص والمهام](docs/Project-Backlog.md) أو [فهرس العناصر](docs/backlog/issue-index.json). الوصول للمشروع والمستودع خاص.
+
 لا يوجد تطبيق منفذ أو تصميم منتج/قاعدة بيانات معتمد أو تقنية معتمدة في هذا المستودع. لا يبدأ Product Design أو Implementation قبل اعتماد Business Owner لمخرجات BA. خيارات التقنية السابقة كانت نقاشًا أوليًا فقط.
 
 ## ترتيب المراجعة

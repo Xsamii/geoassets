@@ -1,5 +1,12 @@
 # Change log
 
+## Project backlog — 13 December 2026
+
+- Created a private repository-linked GitHub Project with 10 epics, 22 user stories and 44 tasks using native sub-issue hierarchy.
+- Added type, feature, phase and status fields, plus review/type views and a delivery board.
+- Kept current Business Analysis work in Todo and post-approval delivery work Blocked; delivery epics depend on explicit Business Owner sign-off.
+- Added a linked backlog guide and machine-readable issue index. No change to BA approval state or current/future scope.
+
 ## v0.2 — 13 December 2026 — Draft, pending Business Owner approval
 
 - Incorporated the client's Q-01–Q-22 answers; retained their exact attachment as a source.

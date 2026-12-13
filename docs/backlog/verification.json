@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-13T10:26:17.377Z",
+  "project": "https://github.com/users/Xsamii/projects/1",
+  "private": true,
+  "repositoryIssues": 76,
+  "projectItems": 76,
+  "epics": 10,
+  "userStories": 22,
+  "tasks": 44,
+  "parentChildLinks": 66,
+  "approvalBlockedEpics": 9,
+  "statusCounts": {
+    "Todo": 10,
+    "Blocked": 66
+  },
+  "views": [
+    {
+      "name": "All work",
+      "filter": "",
+      "layout": "TABLE_LAYOUT"
+    },
+    {
+      "name": "BA review",
+      "filter": "label:\"phase:business-analysis\"",
+      "layout": "TABLE_LAYOUT"
+    },
+    {
+      "name": "Epics",
+      "filter": "label:\"type:epic\"",
+      "layout": "TABLE_LAYOUT"
+    },
+    {
+      "name": "User stories",
+      "filter": "label:\"type:story\"",
+      "layout": "TABLE_LAYOUT"
+    },
+    {
+      "name": "Tasks",
+      "filter": "label:\"type:task\"",
+      "layout": "TABLE_LAYOUT"
+    },
+    {
+      "name": "Delivery board",
+      "filter": "",
+      "layout": "BOARD_LAYOUT"
+    }
+  ],
+  "errors": [],
+  "scope": "Project/backlog verification only; no application implementation, BA approval or acceptance-test execution."
+}

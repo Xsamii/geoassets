@@ -1,0 +1,1429 @@
+{
+  "project": "https://github.com/users/Xsamii/projects/1",
+  "repository": "https://github.com/Xsamii/geoassets",
+  "baseline": "BA v0.2 draft; not approved",
+  "items": [
+    {
+      "id": "E-00",
+      "type": "Epic",
+      "title": "[Epic E-00] Business Analysis review and approval",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": null,
+      "goal": "Business Analysis review and approval",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Complete client review, resolve pending business decisions and obtain explicit Business Owner approval of a versioned baseline.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r3fA",
+        "number": 1,
+        "title": "[Epic E-00] Business Analysis review and approval",
+        "url": "https://github.com/Xsamii/geoassets/issues/1"
+      }
+    },
+    {
+      "id": "E-01",
+      "type": "Epic",
+      "title": "[Epic E-01] Identity and user administration",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Identity and user administration",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r4Ew",
+        "number": 2,
+        "title": "[Epic E-01] Identity and user administration",
+        "url": "https://github.com/Xsamii/geoassets/issues/2"
+      }
+    },
+    {
+      "id": "E-02",
+      "type": "Epic",
+      "title": "[Epic E-02] Asset register and lifecycle",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Asset register and lifecycle",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r4pg",
+        "number": 3,
+        "title": "[Epic E-02] Asset register and lifecycle",
+        "url": "https://github.com/Xsamii/geoassets/issues/3"
+      }
+    },
+    {
+      "id": "E-03",
+      "type": "Epic",
+      "title": "[Epic E-03] Bilingual asset categories",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Bilingual asset categories",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r5Yw",
+        "number": 4,
+        "title": "[Epic E-03] Bilingual asset categories",
+        "url": "https://github.com/Xsamii/geoassets/issues/4"
+      }
+    },
+    {
+      "id": "E-04",
+      "type": "Epic",
+      "title": "[Epic E-04] Asset search and filtering",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Asset search and filtering",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r6DA",
+        "number": 5,
+        "title": "[Epic E-04] Asset search and filtering",
+        "url": "https://github.com/Xsamii/geoassets/issues/5"
+      }
+    },
+    {
+      "id": "E-05",
+      "type": "Epic",
+      "title": "[Epic E-05] Saudi geographic coverage and interactive map",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Saudi geographic coverage and interactive map",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r6tw",
+        "number": 6,
+        "title": "[Epic E-05] Saudi geographic coverage and interactive map",
+        "url": "https://github.com/Xsamii/geoassets/issues/6"
+      }
+    },
+    {
+      "id": "E-06",
+      "type": "Epic",
+      "title": "[Epic E-06] Nearby-asset duplicate warnings",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Nearby-asset duplicate warnings",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r7Tw",
+        "number": 7,
+        "title": "[Epic E-06] Nearby-asset duplicate warnings",
+        "url": "https://github.com/Xsamii/geoassets/issues/7"
+      }
+    },
+    {
+      "id": "E-07",
+      "type": "Epic",
+      "title": "[Epic E-07] Asset dashboard",
+      "feature": "F-07",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Asset dashboard",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r8Iw",
+        "number": 8,
+        "title": "[Epic E-07] Asset dashboard",
+        "url": "https://github.com/Xsamii/geoassets/issues/8"
+      }
+    },
+    {
+      "id": "E-08",
+      "type": "Epic",
+      "title": "[Epic E-08] Arabic and English experience",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Arabic and English experience",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r9SQ",
+        "number": 9,
+        "title": "[Epic E-08] Arabic and English experience",
+        "url": "https://github.com/Xsamii/geoassets/issues/9"
+      }
+    },
+    {
+      "id": "E-09",
+      "type": "Epic",
+      "title": "[Epic E-09] Data integrity and operational quality",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": null,
+      "goal": "Data integrity and operational quality",
+      "fr": "",
+      "ac": "",
+      "dr": "",
+      "details": "Current-scope delivery planning only. Do not begin Product Design, engineering selection or implementation before Business Analysis approval.",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r-Zg",
+        "number": 10,
+        "title": "[Epic E-09] Data integrity and operational quality",
+        "url": "https://github.com/Xsamii/geoassets/issues/10"
+      }
+    },
+    {
+      "id": "US-00-01",
+      "type": "User Story",
+      "title": "[Story US-00-01] Decide concurrency and failure behaviour",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "E-00",
+      "goal": "As a Business Owner, I want to review and decide the alternatives for failures and simultaneous edits, so that data quality and work continuity have an explicit agreed balance.",
+      "fr": "FR-34 FR-35",
+      "ac": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+      "dr": "DR-01 DR-02 DR-03 DR-04",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_r_SQ",
+        "number": 11,
+        "title": "[Story US-00-01] Decide concurrency and failure behaviour",
+        "url": "https://github.com/Xsamii/geoassets/issues/11"
+      }
+    },
+    {
+      "id": "T-00-01-01",
+      "type": "Task",
+      "title": "[Task T-00-01-01] Review proximity-outage and concurrent-edit alternatives",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-01",
+      "goal": "Record the selected behaviour for DR-01 and DR-02, rationale, approver and affected acceptance criteria. Do not choose implementation mechanisms.",
+      "details": "Record the selected behaviour for DR-01 and DR-02, rationale, approver and affected acceptance criteria. Do not choose implementation mechanisms.",
+      "fr": "FR-34 FR-35",
+      "ac": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+      "dr": "DR-01 DR-02 DR-03 DR-04",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sAhg",
+        "number": 12,
+        "title": "[Task T-00-01-01] Review proximity-outage and concurrent-edit alternatives",
+        "url": "https://github.com/Xsamii/geoassets/issues/12"
+      }
+    },
+    {
+      "id": "T-00-01-02",
+      "type": "Task",
+      "title": "[Task T-00-01-02] Review photo, map, connection and retry outcomes",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-01",
+      "goal": "Record decisions for DR-03 and DR-04, distinguish failure from unknown outcome, and update the dependent acceptance criteria.",
+      "details": "Record decisions for DR-03 and DR-04, distinguish failure from unknown outcome, and update the dependent acceptance criteria.",
+      "fr": "FR-34 FR-35",
+      "ac": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+      "dr": "DR-01 DR-02 DR-03 DR-04",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sBKg",
+        "number": 13,
+        "title": "[Task T-00-01-02] Review photo, map, connection and retry outcomes",
+        "url": "https://github.com/Xsamii/geoassets/issues/13"
+      }
+    },
+    {
+      "id": "US-00-02",
+      "type": "User Story",
+      "title": "[Story US-00-02] Finalize remaining business rules",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "E-00",
+      "goal": "As a Business Owner, I want to resolve field, search, date, password and boundary ambiguities, so that the baseline contains no implicit business assumptions.",
+      "fr": "FR-01 FR-02 FR-03 FR-09 FR-12 FR-16 FR-19 FR-20 FR-23 FR-33",
+      "ac": "AC-03 AC-06 AC-13 AC-15 AC-20 AC-25 AC-26 AC-27 AC-29",
+      "dr": "DR-05 DR-06 DR-07 DR-08 DR-09 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sCAw",
+        "number": 14,
+        "title": "[Story US-00-02] Finalize remaining business rules",
+        "url": "https://github.com/Xsamii/geoassets/issues/14"
+      }
+    },
+    {
+      "id": "T-00-02-01",
+      "type": "Task",
+      "title": "[Task T-00-02-01] Agree search, dates and geographic-edge examples",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-02",
+      "goal": "Approve DR-05, DR-06 and DR-09 using positive, negative and boundary examples. Record decisions and update the criteria.",
+      "details": "Approve DR-05, DR-06 and DR-09 using positive, negative and boundary examples. Record decisions and update the criteria.",
+      "fr": "FR-01 FR-02 FR-03 FR-09 FR-12 FR-16 FR-19 FR-20 FR-23 FR-33",
+      "ac": "AC-03 AC-06 AC-13 AC-15 AC-20 AC-25 AC-26 AC-27 AC-29",
+      "dr": "DR-05 DR-06 DR-07 DR-08 DR-09 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sCpA",
+        "number": 15,
+        "title": "[Task T-00-02-01] Agree search, dates and geographic-edge examples",
+        "url": "https://github.com/Xsamii/geoassets/issues/15"
+      }
+    },
+    {
+      "id": "T-00-02-02",
+      "type": "Task",
+      "title": "[Task T-00-02-02] Agree text/account rules and stale-record outcomes",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-02",
+      "goal": "Resolve DR-07, DR-08 and DR-10, including password-reset delivery without adding unapproved notifications or SSO.",
+      "details": "Resolve DR-07, DR-08 and DR-10, including password-reset delivery without adding unapproved notifications or SSO.",
+      "fr": "FR-01 FR-02 FR-03 FR-09 FR-12 FR-16 FR-19 FR-20 FR-23 FR-33",
+      "ac": "AC-03 AC-06 AC-13 AC-15 AC-20 AC-25 AC-26 AC-27 AC-29",
+      "dr": "DR-05 DR-06 DR-07 DR-08 DR-09 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sDLA",
+        "number": 16,
+        "title": "[Task T-00-02-02] Agree text/account rules and stale-record outcomes",
+        "url": "https://github.com/Xsamii/geoassets/issues/16"
+      }
+    },
+    {
+      "id": "US-00-03",
+      "type": "User Story",
+      "title": "[Story US-00-03] Approve the Business Analysis baseline",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "E-00",
+      "goal": "As a Business Owner, I want to review and explicitly approve a versioned analysis package, so that later design and delivery have an authorized scope and acceptance baseline.",
+      "fr": "FR-01 through FR-36; NFR-01 through NFR-10",
+      "ac": "AC-01 through AC-54",
+      "dr": "DR-01 through DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sD1A",
+        "number": 17,
+        "title": "[Story US-00-03] Approve the Business Analysis baseline",
+        "url": "https://github.com/Xsamii/geoassets/issues/17"
+      }
+    },
+    {
+      "id": "T-00-03-01",
+      "type": "Task",
+      "title": "[Task T-00-03-01] Review completeness and traceability after decisions",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-03",
+      "goal": "Verify all decisions are incorporated or explicitly deferred with scope exclusions; review features, requirements, rules, permissions, exceptions and acceptance criteria.",
+      "details": "Verify all decisions are incorporated or explicitly deferred with scope exclusions; review features, requirements, rules, permissions, exceptions and acceptance criteria.",
+      "fr": "FR-01 through FR-36; NFR-01 through NFR-10",
+      "ac": "AC-01 through AC-54",
+      "dr": "DR-01 through DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sEcw",
+        "number": 18,
+        "title": "[Task T-00-03-01] Review completeness and traceability after decisions",
+        "url": "https://github.com/Xsamii/geoassets/issues/18"
+      }
+    },
+    {
+      "id": "T-00-03-02",
+      "type": "Task",
+      "title": "[Task T-00-03-02] Record Business Owner approval of a specific BA version",
+      "feature": "BA",
+      "phase": "Business Analysis",
+      "parent": "US-00-03",
+      "goal": "Obtain and record real Business Owner approval in the approval checklist, including version, date and reference. Do not mark complete based on this issue being created, client answers, or repository publication. This is the gate for post-approval work.",
+      "details": "Obtain and record real Business Owner approval in the approval checklist, including version, date and reference. Do not mark complete based on this issue being created, client answers, or repository publication. This is the gate for post-approval work.",
+      "fr": "FR-01 through FR-36; NFR-01 through NFR-10",
+      "ac": "AC-01 through AC-54",
+      "dr": "DR-01 through DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sFKQ",
+        "number": 19,
+        "title": "[Task T-00-03-02] Record Business Owner approval of a specific BA version",
+        "url": "https://github.com/Xsamii/geoassets/issues/19"
+      }
+    },
+    {
+      "id": "US-01-01",
+      "type": "User Story",
+      "title": "[Story US-01-01] Sign in using local credentials",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "E-01",
+      "goal": "As a authorized user, I want to sign in using my username and password, so that I can access only the functions permitted to my active account.",
+      "fr": "FR-01 FR-04 FR-07 FR-08",
+      "ac": "AC-01 AC-07 AC-09",
+      "dr": "DR-07 DR-08",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sFuA",
+        "number": 20,
+        "title": "[Story US-01-01] Sign in using local credentials",
+        "url": "https://github.com/Xsamii/geoassets/issues/20"
+      }
+    },
+    {
+      "id": "T-01-01-01",
+      "type": "Task",
+      "title": "[Task T-01-01-01] Deliver local sign-in and access-denial behaviour",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "US-01-01",
+      "goal": "After approval, deliver local credential entry and correct rejection of invalid or stopped accounts; exclude self-registration and SSO. First-admin and session mechanisms require engineering review.",
+      "details": "After approval, deliver local credential entry and correct rejection of invalid or stopped accounts; exclude self-registration and SSO. First-admin and session mechanisms require engineering review.",
+      "fr": "FR-01 FR-04 FR-07 FR-08",
+      "ac": "AC-01 AC-07 AC-09",
+      "dr": "DR-07 DR-08",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sGUQ",
+        "number": 21,
+        "title": "[Task T-01-01-01] Deliver local sign-in and access-denial behaviour",
+        "url": "https://github.com/Xsamii/geoassets/issues/21"
+      }
+    },
+    {
+      "id": "T-01-01-02",
+      "type": "Task",
+      "title": "[Task T-01-01-02] Verify credential matching and unauthenticated access",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "US-01-01",
+      "goal": "Cover case-insensitive usernames, case-sensitive passwords, inactive accounts and direct protected requests, using the approved credential policy.",
+      "details": "Cover case-insensitive usernames, case-sensitive passwords, inactive accounts and direct protected requests, using the approved credential policy.",
+      "fr": "FR-01 FR-04 FR-07 FR-08",
+      "ac": "AC-01 AC-07 AC-09",
+      "dr": "DR-07 DR-08",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sG5g",
+        "number": 22,
+        "title": "[Task T-01-01-02] Verify credential matching and unauthenticated access",
+        "url": "https://github.com/Xsamii/geoassets/issues/22"
+      }
+    },
+    {
+      "id": "US-01-02",
+      "type": "User Story",
+      "title": "[Story US-01-02] Manage user accounts and password resets",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "E-01",
+      "goal": "As a administrator, I want to create and maintain accounts, roles and password resets, so that authorized staff can gain or lose access through a controlled process.",
+      "fr": "FR-02 FR-03 FR-04",
+      "ac": "AC-03 AC-04 AC-06 AC-07",
+      "dr": "DR-07 DR-08",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sHfQ",
+        "number": 23,
+        "title": "[Story US-01-02] Manage user accounts and password resets",
+        "url": "https://github.com/Xsamii/geoassets/issues/23"
+      }
+    },
+    {
+      "id": "T-01-02-01",
+      "type": "Task",
+      "title": "[Task T-01-02-01] Deliver account lifecycle and reset workflow",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "US-01-02",
+      "goal": "Provide approved account fields, creation, editing, activation, stopping, role changes and password reset; do not permanently delete accounts or add unapproved delivery channels.",
+      "details": "Provide approved account fields, creation, editing, activation, stopping, role changes and password reset; do not permanently delete accounts or add unapproved delivery channels.",
+      "fr": "FR-02 FR-03 FR-04",
+      "ac": "AC-03 AC-04 AC-06 AC-07",
+      "dr": "DR-07 DR-08",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sIVg",
+        "number": 24,
+        "title": "[Task T-01-02-01] Deliver account lifecycle and reset workflow",
+        "url": "https://github.com/Xsamii/geoassets/issues/24"
+      }
+    },
+    {
+      "id": "T-01-02-02",
+      "type": "Task",
+      "title": "[Task T-01-02-02] Verify uniqueness and lifecycle rules",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "US-01-02",
+      "goal": "Test username uniqueness including simultaneous creation, the approved stopped-account policy, role changes and the agreed reset outcomes.",
+      "details": "Test username uniqueness including simultaneous creation, the approved stopped-account policy, role changes and the agreed reset outcomes.",
+      "fr": "FR-02 FR-03 FR-04",
+      "ac": "AC-03 AC-04 AC-06 AC-07",
+      "dr": "DR-07 DR-08",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sJFQ",
+        "number": 25,
+        "title": "[Task T-01-02-02] Verify uniqueness and lifecycle rules",
+        "url": "https://github.com/Xsamii/geoassets/issues/25"
+      }
+    },
+    {
+      "id": "US-01-03",
+      "type": "User Story",
+      "title": "[Story US-01-03] Preserve administrator access and enforce current permissions",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "E-01",
+      "goal": "As a administrator, I want to apply access changes immediately without removing every active administrator, so that the system remains manageable and unauthorized actions stop promptly.",
+      "fr": "FR-05 FR-06 FR-07",
+      "ac": "AC-02 AC-05 AC-08 AC-09",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sJug",
+        "number": 26,
+        "title": "[Story US-01-03] Preserve administrator access and enforce current permissions",
+        "url": "https://github.com/Xsamii/geoassets/issues/26"
+      }
+    },
+    {
+      "id": "T-01-03-01",
+      "type": "Task",
+      "title": "[Task T-01-03-01] Deliver administrator safeguards and next-request permissions",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "US-01-03",
+      "goal": "Prevent self-stopping and self-role change, preserve at least one active administrator and apply account/role changes from the next protected request.",
+      "details": "Prevent self-stopping and self-role change, preserve at least one active administrator and apply account/role changes from the next protected request.",
+      "fr": "FR-05 FR-06 FR-07",
+      "ac": "AC-02 AC-05 AC-08 AC-09",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sKpQ",
+        "number": 27,
+        "title": "[Task T-01-03-01] Deliver administrator safeguards and next-request permissions",
+        "url": "https://github.com/Xsamii/geoassets/issues/27"
+      }
+    },
+    {
+      "id": "T-01-03-02",
+      "type": "Task",
+      "title": "[Task T-01-03-02] Verify concurrent administrator changes and active sessions",
+      "feature": "F-01",
+      "phase": "After BA approval",
+      "parent": "US-01-03",
+      "goal": "Test simultaneous administrator updates, already-open sessions and direct unauthorized requests; confirm viewer access is read-only across all modules.",
+      "details": "Test simultaneous administrator updates, already-open sessions and direct unauthorized requests; confirm viewer access is read-only across all modules.",
+      "fr": "FR-05 FR-06 FR-07",
+      "ac": "AC-02 AC-05 AC-08 AC-09",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sLjA",
+        "number": 28,
+        "title": "[Task T-01-03-02] Verify concurrent administrator changes and active sessions",
+        "url": "https://github.com/Xsamii/geoassets/issues/28"
+      }
+    },
+    {
+      "id": "US-02-01",
+      "type": "User Story",
+      "title": "[Story US-02-01] Register a geographic asset",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "E-02",
+      "goal": "As a administrator, I want to register an asset with its required information, so that the organization has a reliable identifiable inventory record.",
+      "fr": "FR-09 FR-10 FR-18 FR-22",
+      "ac": "AC-10 AC-11 AC-12 AC-13 AC-14",
+      "dr": "DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sMMw",
+        "number": 29,
+        "title": "[Story US-02-01] Register a geographic asset",
+        "url": "https://github.com/Xsamii/geoassets/issues/29"
+      }
+    },
+    {
+      "id": "T-02-01-01",
+      "type": "Task",
+      "title": "[Task T-02-01-01] Deliver asset registration and immutable identifiers",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "US-02-01",
+      "goal": "Provide required name/category/status/location and automatic unique immutable number/registration date. Allow duplicate names and optional notes/photo. Integrate map and proximity requirements.",
+      "details": "Provide required name/category/status/location and automatic unique immutable number/registration date. Allow duplicate names and optional notes/photo. Integrate map and proximity requirements.",
+      "fr": "FR-09 FR-10 FR-18 FR-22",
+      "ac": "AC-10 AC-11 AC-12 AC-13 AC-14",
+      "dr": "DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sM9A",
+        "number": 30,
+        "title": "[Task T-02-01-01] Deliver asset registration and immutable identifiers",
+        "url": "https://github.com/Xsamii/geoassets/issues/30"
+      }
+    },
+    {
+      "id": "T-02-01-02",
+      "type": "Task",
+      "title": "[Task T-02-01-02] Verify asset validation and identifier integrity",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "US-02-01",
+      "goal": "Test required fields, 100-character names, 1000-character notes, invalid references, duplicate names and concurrent creation; use approved Unicode counting rules.",
+      "details": "Test required fields, 100-character names, 1000-character notes, invalid references, duplicate names and concurrent creation; use approved Unicode counting rules.",
+      "fr": "FR-09 FR-10 FR-18 FR-22",
+      "ac": "AC-10 AC-11 AC-12 AC-13 AC-14",
+      "dr": "DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sNjA",
+        "number": 31,
+        "title": "[Task T-02-01-02] Verify asset validation and identifier integrity",
+        "url": "https://github.com/Xsamii/geoassets/issues/31"
+      }
+    },
+    {
+      "id": "US-02-02",
+      "type": "User Story",
+      "title": "[Story US-02-02] Update asset details, condition and photo",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "E-02",
+      "goal": "As a administrator, I want to update an existing asset and its optional photo, so that the record reflects the current field assessment.",
+      "fr": "FR-11 FR-12 FR-15",
+      "ac": "AC-14 AC-15 AC-16 AC-17 AC-40 AC-43 AC-45",
+      "dr": "DR-02 DR-03 DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sOOw",
+        "number": 32,
+        "title": "[Story US-02-02] Update asset details, condition and photo",
+        "url": "https://github.com/Xsamii/geoassets/issues/32"
+      }
+    },
+    {
+      "id": "T-02-02-01",
+      "type": "Task",
+      "title": "[Task T-02-02-01] Deliver asset editing and optional single-photo lifecycle",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "US-02-02",
+      "goal": "Support permitted field updates, JPG/PNG up to the approved 5 MB definition, replacement and explicit removal. Do not modify asset number/date or create maintenance work.",
+      "details": "Support permitted field updates, JPG/PNG up to the approved 5 MB definition, replacement and explicit removal. Do not modify asset number/date or create maintenance work.",
+      "fr": "FR-11 FR-12 FR-15",
+      "ac": "AC-14 AC-15 AC-16 AC-17 AC-40 AC-43 AC-45",
+      "dr": "DR-02 DR-03 DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sPIQ",
+        "number": 33,
+        "title": "[Task T-02-02-01] Deliver asset editing and optional single-photo lifecycle",
+        "url": "https://github.com/Xsamii/geoassets/issues/33"
+      }
+    },
+    {
+      "id": "T-02-02-02",
+      "type": "Task",
+      "title": "[Task T-02-02-02] Verify edit, photo and condition exceptions",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "US-02-02",
+      "goal": "Test each status, file limits/types, failed replacement retaining the previous photo under the approved decision, and stale-edit rejection behaviour if adopted.",
+      "details": "Test each status, file limits/types, failed replacement retaining the previous photo under the approved decision, and stale-edit rejection behaviour if adopted.",
+      "fr": "FR-11 FR-12 FR-15",
+      "ac": "AC-14 AC-15 AC-16 AC-17 AC-40 AC-43 AC-45",
+      "dr": "DR-02 DR-03 DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sQHQ",
+        "number": 34,
+        "title": "[Task T-02-02-02] Verify edit, photo and condition exceptions",
+        "url": "https://github.com/Xsamii/geoassets/issues/34"
+      }
+    },
+    {
+      "id": "US-02-03",
+      "type": "User Story",
+      "title": "[Story US-02-03] Soft-delete an asset consistently",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "E-02",
+      "goal": "As a administrator, I want to remove a record from operational views after confirmation, so that the visible register stays accurate without reusing its identity.",
+      "fr": "FR-13 FR-14",
+      "ac": "AC-18 AC-19 AC-31 AC-34 AC-48",
+      "dr": "DR-04 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sQ1A",
+        "number": 35,
+        "title": "[Story US-02-03] Soft-delete an asset consistently",
+        "url": "https://github.com/Xsamii/geoassets/issues/35"
+      }
+    },
+    {
+      "id": "T-02-03-01",
+      "type": "Task",
+      "title": "[Task T-02-03-01] Deliver confirmed soft deletion and consistent exclusion",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "US-02-03",
+      "goal": "Require clear confirmation without a reason, exclude deleted assets from every normal view and proximity check, keep numbers reserved, and omit restore/deleted-management interfaces.",
+      "details": "Require clear confirmation without a reason, exclude deleted assets from every normal view and proximity check, keep numbers reserved, and omit restore/deleted-management interfaces.",
+      "fr": "FR-13 FR-14",
+      "ac": "AC-18 AC-19 AC-31 AC-34 AC-48",
+      "dr": "DR-04 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sRXQ",
+        "number": 36,
+        "title": "[Task T-02-03-01] Deliver confirmed soft deletion and consistent exclusion",
+        "url": "https://github.com/Xsamii/geoassets/issues/36"
+      }
+    },
+    {
+      "id": "T-02-03-02",
+      "type": "Task",
+      "title": "[Task T-02-03-02] Verify deletion across views and stale requests",
+      "feature": "F-02",
+      "phase": "After BA approval",
+      "parent": "US-02-03",
+      "goal": "Test cancel/confirm, dashboard and map refresh, search/proximity exclusion, number nonreuse and edits attempted after deletion; retain linked-category protection.",
+      "details": "Test cancel/confirm, dashboard and map refresh, search/proximity exclusion, number nonreuse and edits attempted after deletion; retain linked-category protection.",
+      "fr": "FR-13 FR-14",
+      "ac": "AC-18 AC-19 AC-31 AC-34 AC-48",
+      "dr": "DR-04 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sR_A",
+        "number": 37,
+        "title": "[Task T-02-03-02] Verify deletion across views and stale requests",
+        "url": "https://github.com/Xsamii/geoassets/issues/37"
+      }
+    },
+    {
+      "id": "US-03-01",
+      "type": "User Story",
+      "title": "[Story US-03-01] Maintain bilingual flat categories",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": "E-03",
+      "goal": "As a administrator, I want to create and edit categories with Arabic and English names, so that assets use consistent classifications in either interface language.",
+      "fr": "FR-16 FR-18 FR-32",
+      "ac": "AC-20 AC-21 AC-38",
+      "dr": "DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sSpQ",
+        "number": 38,
+        "title": "[Story US-03-01] Maintain bilingual flat categories",
+        "url": "https://github.com/Xsamii/geoassets/issues/38"
+      }
+    },
+    {
+      "id": "T-03-01-01",
+      "type": "Task",
+      "title": "[Task T-03-01-01] Deliver bilingual category creation and editing",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": "US-03-01",
+      "goal": "Require both names and uniqueness within each language using the approved text rules; keep classification flat and one category per asset.",
+      "details": "Require both names and uniqueness within each language using the approved text rules; keep classification flat and one category per asset.",
+      "fr": "FR-16 FR-18 FR-32",
+      "ac": "AC-20 AC-21 AC-38",
+      "dr": "DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sTQg",
+        "number": 39,
+        "title": "[Task T-03-01-01] Deliver bilingual category creation and editing",
+        "url": "https://github.com/Xsamii/geoassets/issues/39"
+      }
+    },
+    {
+      "id": "T-03-01-02",
+      "type": "Task",
+      "title": "[Task T-03-01-02] Verify names and existing asset references",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": "US-03-01",
+      "goal": "Test missing or duplicated names, concurrent duplicate names, language switching and category renaming without moving or disconnecting existing assets.",
+      "details": "Test missing or duplicated names, concurrent duplicate names, language switching and category renaming without moving or disconnecting existing assets.",
+      "fr": "FR-16 FR-18 FR-32",
+      "ac": "AC-20 AC-21 AC-38",
+      "dr": "DR-07",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sT1w",
+        "number": 40,
+        "title": "[Task T-03-01-02] Verify names and existing asset references",
+        "url": "https://github.com/Xsamii/geoassets/issues/40"
+      }
+    },
+    {
+      "id": "US-03-02",
+      "type": "User Story",
+      "title": "[Story US-03-02] Protect categories used by assets",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": "E-03",
+      "goal": "As a administrator, I want to delete only categories with no asset references, so that historical and active asset classification remains valid.",
+      "fr": "FR-17 FR-18",
+      "ac": "AC-22 AC-23",
+      "dr": "DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sUiw",
+        "number": 41,
+        "title": "[Story US-03-02] Protect categories used by assets",
+        "url": "https://github.com/Xsamii/geoassets/issues/41"
+      }
+    },
+    {
+      "id": "T-03-02-01",
+      "type": "Task",
+      "title": "[Task T-03-02-01] Deliver category deletion eligibility and clear rejection",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": "US-03-02",
+      "goal": "Allow deletion only when no asset, including a soft-deleted asset, references the category; do not automatically transfer assets.",
+      "details": "Allow deletion only when no asset, including a soft-deleted asset, references the category; do not automatically transfer assets.",
+      "fr": "FR-17 FR-18",
+      "ac": "AC-22 AC-23",
+      "dr": "DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sVVg",
+        "number": 42,
+        "title": "[Task T-03-02-01] Deliver category deletion eligibility and clear rejection",
+        "url": "https://github.com/Xsamii/geoassets/issues/42"
+      }
+    },
+    {
+      "id": "T-03-02-02",
+      "type": "Task",
+      "title": "[Task T-03-02-02] Verify historical references and deletion races",
+      "feature": "F-03",
+      "phase": "After BA approval",
+      "parent": "US-03-02",
+      "goal": "Test unused, active-linked and deleted-asset-linked categories and a simultaneous asset-creation/category-deletion attempt.",
+      "details": "Test unused, active-linked and deleted-asset-linked categories and a simultaneous asset-creation/category-deletion attempt.",
+      "fr": "FR-17 FR-18",
+      "ac": "AC-22 AC-23",
+      "dr": "DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sV6Q",
+        "number": 43,
+        "title": "[Task T-03-02-02] Verify historical references and deletion races",
+        "url": "https://github.com/Xsamii/geoassets/issues/43"
+      }
+    },
+    {
+      "id": "US-04-01",
+      "type": "User Story",
+      "title": "[Story US-04-01] Search asset names and numbers",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": "E-04",
+      "goal": "As a viewer or administrator, I want to find assets using partial names or numbers, so that I can locate the record even with agreed common spelling differences.",
+      "fr": "FR-19",
+      "ac": "AC-24 AC-25 AC-26 AC-41",
+      "dr": "DR-05",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sW2A",
+        "number": 44,
+        "title": "[Story US-04-01] Search asset names and numbers",
+        "url": "https://github.com/Xsamii/geoassets/issues/44"
+      }
+    },
+    {
+      "id": "T-04-01-01",
+      "type": "Task",
+      "title": "[Task T-04-01-01] Deliver approved partial and normalized search",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": "US-04-01",
+      "goal": "Apply the approved English/Arabic comparison semantics to active asset names and numbers without changing stored original text.",
+      "details": "Apply the approved English/Arabic comparison semantics to active asset names and numbers without changing stored original text.",
+      "fr": "FR-19",
+      "ac": "AC-24 AC-25 AC-26 AC-41",
+      "dr": "DR-05",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sXrA",
+        "number": 45,
+        "title": "[Task T-04-01-01] Deliver approved partial and normalized search",
+        "url": "https://github.com/Xsamii/geoassets/issues/45"
+      }
+    },
+    {
+      "id": "T-04-01-02",
+      "type": "Task",
+      "title": "[Task T-04-01-02] Verify a bilingual search example set",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": "US-04-01",
+      "goal": "Create positive and negative examples for case, diacritics, tatweel and approved letter variants; include deleted assets, partial numbers and no results.",
+      "details": "Create positive and negative examples for case, diacritics, tatweel and approved letter variants; include deleted assets, partial numbers and no results.",
+      "fr": "FR-19",
+      "ac": "AC-24 AC-25 AC-26 AC-41",
+      "dr": "DR-05",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sYaQ",
+        "number": 46,
+        "title": "[Task T-04-01-02] Verify a bilingual search example set",
+        "url": "https://github.com/Xsamii/geoassets/issues/46"
+      }
+    },
+    {
+      "id": "US-04-02",
+      "type": "User Story",
+      "title": "[Story US-04-02] Filter assets consistently across list and map",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": "E-04",
+      "goal": "As a viewer or administrator, I want to filter by category, condition and registration dates, so that the list and map describe the same result set.",
+      "fr": "FR-20 FR-21 FR-33",
+      "ac": "AC-27 AC-28 AC-41",
+      "dr": "DR-05 DR-06",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sZHQ",
+        "number": 47,
+        "title": "[Story US-04-02] Filter assets consistently across list and map",
+        "url": "https://github.com/Xsamii/geoassets/issues/47"
+      }
+    },
+    {
+      "id": "T-04-02-01",
+      "type": "Task",
+      "title": "[Task T-04-02-01] Deliver shared list/map filters and date semantics",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": "US-04-02",
+      "goal": "Support category, status and registration-date range with approved combination and inclusive/open-ended rules; default ordering remains a Product Design decision.",
+      "details": "Support category, status and registration-date range with approved combination and inclusive/open-ended rules; default ordering remains a Product Design decision.",
+      "fr": "FR-20 FR-21 FR-33",
+      "ac": "AC-27 AC-28 AC-41",
+      "dr": "DR-05 DR-06",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sZ0g",
+        "number": 48,
+        "title": "[Task T-04-02-01] Deliver shared list/map filters and date semantics",
+        "url": "https://github.com/Xsamii/geoassets/issues/48"
+      }
+    },
+    {
+      "id": "T-04-02-02",
+      "type": "Task",
+      "title": "[Task T-04-02-02] Verify combined filters and Riyadh date edges",
+      "feature": "F-04",
+      "phase": "After BA approval",
+      "parent": "US-04-02",
+      "goal": "Test combinations, reversed date ranges, local-day boundaries, no results and agreement between list and map results.",
+      "details": "Test combinations, reversed date ranges, local-day boundaries, no results and agreement between list and map results.",
+      "fr": "FR-20 FR-21 FR-33",
+      "ac": "AC-27 AC-28 AC-41",
+      "dr": "DR-05 DR-06",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sadA",
+        "number": 49,
+        "title": "[Task T-04-02-02] Verify combined filters and Riyadh date edges",
+        "url": "https://github.com/Xsamii/geoassets/issues/49"
+      }
+    },
+    {
+      "id": "US-05-01",
+      "type": "User Story",
+      "title": "[Story US-05-01] Choose an asset point inside Saudi Arabia",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": "E-05",
+      "goal": "As a administrator, I want to select a valid location on the map, so that every registered asset belongs to the intended geographic coverage.",
+      "fr": "FR-22 FR-23 FR-25",
+      "ac": "AC-12 AC-29 AC-42",
+      "dr": "DR-04 DR-09",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sbGA",
+        "number": 50,
+        "title": "[Story US-05-01] Choose an asset point inside Saudi Arabia",
+        "url": "https://github.com/Xsamii/geoassets/issues/50"
+      }
+    },
+    {
+      "id": "T-05-01-01",
+      "type": "Task",
+      "title": "[Task T-05-01-01] Review map and boundary options then deliver valid location selection",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": "US-05-01",
+      "goal": "After BA approval, assess coverage, boundary data, licenses, quality and costs before implementation; obtain explicit approval before any paid service. Deliver point selection and inside-country enforcement.",
+      "details": "After BA approval, assess coverage, boundary data, licenses, quality and costs before implementation; obtain explicit approval before any paid service. Deliver point selection and inside-country enforcement.",
+      "fr": "FR-22 FR-23 FR-25",
+      "ac": "AC-12 AC-29 AC-42",
+      "dr": "DR-04 DR-09",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sbvg",
+        "number": 51,
+        "title": "[Task T-05-01-01] Review map and boundary options then deliver valid location selection",
+        "url": "https://github.com/Xsamii/geoassets/issues/51"
+      }
+    },
+    {
+      "id": "T-05-01-02",
+      "type": "Task",
+      "title": "[Task T-05-01-02] Verify geographic boundaries and unavailable-map behaviour",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": "US-05-01",
+      "goal": "Test inside/outside/exact-boundary points using approved reference data, creation and edits, remote registration without GPS, and agreed failure behaviour.",
+      "details": "Test inside/outside/exact-boundary points using approved reference data, creation and edits, remote registration without GPS, and agreed failure behaviour.",
+      "fr": "FR-22 FR-23 FR-25",
+      "ac": "AC-12 AC-29 AC-42",
+      "dr": "DR-04 DR-09",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_scZQ",
+        "number": 52,
+        "title": "[Task T-05-01-02] Verify geographic boundaries and unavailable-map behaviour",
+        "url": "https://github.com/Xsamii/geoassets/issues/52"
+      }
+    },
+    {
+      "id": "US-05-02",
+      "type": "User Story",
+      "title": "[Story US-05-02] Explore assets on an interactive map",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": "E-05",
+      "goal": "As a viewer or administrator, I want to see assets by condition and select their details, so that I can understand the distribution and inspect nearby records.",
+      "fr": "FR-24 FR-21 FR-15",
+      "ac": "AC-02 AC-28 AC-42 AC-52",
+      "dr": "DR-04",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sc6w",
+        "number": 53,
+        "title": "[Story US-05-02] Explore assets on an interactive map",
+        "url": "https://github.com/Xsamii/geoassets/issues/53"
+      }
+    },
+    {
+      "id": "T-05-02-01",
+      "type": "Task",
+      "title": "[Task T-05-02-01] Deliver map browsing and asset detail selection",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": "US-05-02",
+      "goal": "Show active assets, clear condition distinctions and selected record details; support coincident points and shared search results without assuming a new viewport filter.",
+      "details": "Show active assets, clear condition distinctions and selected record details; support coincident points and shared search results without assuming a new viewport filter.",
+      "fr": "FR-24 FR-21 FR-15",
+      "ac": "AC-02 AC-28 AC-42 AC-52",
+      "dr": "DR-04",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sdfw",
+        "number": 54,
+        "title": "[Task T-05-02-01] Deliver map browsing and asset detail selection",
+        "url": "https://github.com/Xsamii/geoassets/issues/54"
+      }
+    },
+    {
+      "id": "T-05-02-02",
+      "type": "Task",
+      "title": "[Task T-05-02-02] Verify mobile map interaction and map/list fallback",
+      "feature": "F-05",
+      "phase": "After BA approval",
+      "parent": "US-05-02",
+      "goal": "Test correct details, multiple assets at one point, accessible condition meaning, current filters and approved behaviour when the basemap fails.",
+      "details": "Test correct details, multiple assets at one point, accessible condition meaning, current filters and approved behaviour when the basemap fails.",
+      "fr": "FR-24 FR-21 FR-15",
+      "ac": "AC-02 AC-28 AC-42 AC-52",
+      "dr": "DR-04",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_seNQ",
+        "number": 55,
+        "title": "[Task T-05-02-02] Verify mobile map interaction and map/list fallback",
+        "url": "https://github.com/Xsamii/geoassets/issues/55"
+      }
+    },
+    {
+      "id": "US-06-01",
+      "type": "User Story",
+      "title": "[Story US-06-01] Review nearby possible duplicates before saving",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": "E-06",
+      "goal": "As a administrator, I want to see nearby assets from the same category, so that I can avoid accidentally registering the same physical asset twice.",
+      "fr": "FR-26 FR-28",
+      "ac": "AC-30 AC-31 AC-33 AC-44",
+      "dr": "DR-01",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_seyA",
+        "number": 56,
+        "title": "[Story US-06-01] Review nearby possible duplicates before saving",
+        "url": "https://github.com/Xsamii/geoassets/issues/56"
+      }
+    },
+    {
+      "id": "T-06-01-01",
+      "type": "Task",
+      "title": "[Task T-06-01-01] Deliver the inclusive 10-metre warning and explicit continuation",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": "US-06-01",
+      "goal": "Compare active same-category assets within <=10 metres, exclude deleted assets and allow saving after warning review without a mandatory reason.",
+      "details": "Compare active same-category assets within <=10 metres, exclude deleted assets and allow saving after warning review without a mandatory reason.",
+      "fr": "FR-26 FR-28",
+      "ac": "AC-30 AC-31 AC-33 AC-44",
+      "dr": "DR-01",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sfiw",
+        "number": 57,
+        "title": "[Task T-06-01-01] Deliver the inclusive 10-metre warning and explicit continuation",
+        "url": "https://github.com/Xsamii/geoassets/issues/57"
+      }
+    },
+    {
+      "id": "T-06-01-02",
+      "type": "Task",
+      "title": "[Task T-06-01-02] Verify proximity threshold and inclusion rules",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": "US-06-01",
+      "goal": "Test below/at/above 10 metres, different categories, soft deletion, out-of-service active assets, and warning continuation.",
+      "details": "Test below/at/above 10 metres, different categories, soft deletion, out-of-service active assets, and warning continuation.",
+      "fr": "FR-26 FR-28",
+      "ac": "AC-30 AC-31 AC-33 AC-44",
+      "dr": "DR-01",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sgIg",
+        "number": 58,
+        "title": "[Task T-06-01-02] Verify proximity threshold and inclusion rules",
+        "url": "https://github.com/Xsamii/geoassets/issues/58"
+      }
+    },
+    {
+      "id": "US-06-02",
+      "type": "User Story",
+      "title": "[Story US-06-02] Recheck proximity when location or category changes",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": "E-06",
+      "goal": "As a administrator, I want to receive an updated warning after changing relevant asset details, so that the comparison uses the record I am actually saving.",
+      "fr": "FR-27 FR-28 FR-35",
+      "ac": "AC-32 AC-44",
+      "dr": "DR-01",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sguA",
+        "number": 59,
+        "title": "[Story US-06-02] Recheck proximity when location or category changes",
+        "url": "https://github.com/Xsamii/geoassets/issues/59"
+      }
+    },
+    {
+      "id": "T-06-02-01",
+      "type": "Task",
+      "title": "[Task T-06-02-01] Deliver edit-time rechecking and approved check-outage behaviour",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": "US-06-02",
+      "goal": "Recheck on location or category change, exclude the edited asset itself, and apply the approved outage policy without calling an unavailable check clear.",
+      "details": "Recheck on location or category change, exclude the edited asset itself, and apply the approved outage policy without calling an unavailable check clear.",
+      "fr": "FR-27 FR-28 FR-35",
+      "ac": "AC-32 AC-44",
+      "dr": "DR-01",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_shZQ",
+        "number": 60,
+        "title": "[Task T-06-02-01] Deliver edit-time rechecking and approved check-outage behaviour",
+        "url": "https://github.com/Xsamii/geoassets/issues/60"
+      }
+    },
+    {
+      "id": "T-06-02-02",
+      "type": "Task",
+      "title": "[Task T-06-02-02] Verify self-exclusion, changed categories and check failures",
+      "feature": "F-06",
+      "phase": "After BA approval",
+      "parent": "US-06-02",
+      "goal": "Test edits with no other nearby assets, movement between categories/locations and unavailable checks versus successful empty checks.",
+      "details": "Test edits with no other nearby assets, movement between categories/locations and unavailable checks versus successful empty checks.",
+      "fr": "FR-27 FR-28 FR-35",
+      "ac": "AC-32 AC-44",
+      "dr": "DR-01",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_siFA",
+        "number": 61,
+        "title": "[Task T-06-02-02] Verify self-exclusion, changed categories and check failures",
+        "url": "https://github.com/Xsamii/geoassets/issues/61"
+      }
+    },
+    {
+      "id": "US-07-01",
+      "type": "User Story",
+      "title": "[Story US-07-01] View the current asset overview",
+      "feature": "F-07",
+      "phase": "After BA approval",
+      "parent": "E-07",
+      "goal": "As a viewer or administrator, I want to see totals by condition and category, so that I can understand the current inventory without editing data.",
+      "fr": "FR-29 FR-30",
+      "ac": "AC-34 AC-35 AC-41",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_si1g",
+        "number": 62,
+        "title": "[Story US-07-01] View the current asset overview",
+        "url": "https://github.com/Xsamii/geoassets/issues/62"
+      }
+    },
+    {
+      "id": "T-07-01-01",
+      "type": "Task",
+      "title": "[Task T-07-01-01] Deliver global dashboard totals and distributions",
+      "feature": "F-07",
+      "phase": "After BA approval",
+      "parent": "US-07-01",
+      "goal": "Show all nondeleted assets, including out-of-service assets, at opening/refresh; no required drill-down, dashboard filters or live updates. Zero-category presentation is a Product Design decision.",
+      "details": "Show all nondeleted assets, including out-of-service assets, at opening/refresh; no required drill-down, dashboard filters or live updates. Zero-category presentation is a Product Design decision.",
+      "fr": "FR-29 FR-30",
+      "ac": "AC-34 AC-35 AC-41",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sjkw",
+        "number": 63,
+        "title": "[Task T-07-01-01] Deliver global dashboard totals and distributions",
+        "url": "https://github.com/Xsamii/geoassets/issues/63"
+      }
+    },
+    {
+      "id": "T-07-01-02",
+      "type": "Task",
+      "title": "[Task T-07-01-02] Verify totals after asset changes and with no records",
+      "feature": "F-07",
+      "phase": "After BA approval",
+      "parent": "US-07-01",
+      "goal": "Use known data to reconcile category/status sums, deletion exclusion, refresh outcomes, empty totals and independence from asset-list filters.",
+      "details": "Use known data to reconcile category/status sums, deletion exclusion, refresh outcomes, empty totals and independence from asset-list filters.",
+      "fr": "FR-29 FR-30",
+      "ac": "AC-34 AC-35 AC-41",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_skRw",
+        "number": 64,
+        "title": "[Task T-07-01-02] Verify totals after asset changes and with no records",
+        "url": "https://github.com/Xsamii/geoassets/issues/64"
+      }
+    },
+    {
+      "id": "US-08-01",
+      "type": "User Story",
+      "title": "[Story US-08-01] Use Arabic or English with the correct layout",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": "E-08",
+      "goal": "As a viewer or administrator, I want to switch the interface language and retain my choice on the device, so that I can use the system in my preferred language.",
+      "fr": "FR-31 FR-32",
+      "ac": "AC-36 AC-37 AC-38 AC-51",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_slhg",
+        "number": 65,
+        "title": "[Story US-08-01] Use Arabic or English with the correct layout",
+        "url": "https://github.com/Xsamii/geoassets/issues/65"
+      }
+    },
+    {
+      "id": "T-08-01-01",
+      "type": "Task",
+      "title": "[Task T-08-01-01] Deliver complete bilingual interface and local preference",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": "US-08-01",
+      "goal": "Default to Arabic, preserve device language choice, support RTL/LTR and bilingual category labels while leaving single-field asset names/notes unchanged.",
+      "details": "Default to Arabic, preserve device language choice, support RTL/LTR and bilingual category labels while leaving single-field asset names/notes unchanged.",
+      "fr": "FR-31 FR-32",
+      "ac": "AC-36 AC-37 AC-38 AC-51",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_smUg",
+        "number": 66,
+        "title": "[Task T-08-01-01] Deliver complete bilingual interface and local preference",
+        "url": "https://github.com/Xsamii/geoassets/issues/66"
+      }
+    },
+    {
+      "id": "T-08-01-02",
+      "type": "Task",
+      "title": "[Task T-08-01-02] Verify language coverage and retained choice",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": "US-08-01",
+      "goal": "Check messages and fixed labels in both languages, layout direction, reopening on the same device, raw text preservation and supported mobile layouts.",
+      "details": "Check messages and fixed labels in both languages, layout direction, reopening on the same device, raw text preservation and supported mobile layouts.",
+      "fr": "FR-31 FR-32",
+      "ac": "AC-36 AC-37 AC-38 AC-51",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sm6Q",
+        "number": 67,
+        "title": "[Task T-08-01-02] Verify language coverage and retained choice",
+        "url": "https://github.com/Xsamii/geoassets/issues/67"
+      }
+    },
+    {
+      "id": "US-08-02",
+      "type": "User Story",
+      "title": "[Story US-08-02] Read consistent Saudi registration dates",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": "E-08",
+      "goal": "As a viewer or administrator, I want to see immutable registration dates in the agreed local format, so that date information has one consistent business meaning.",
+      "fr": "FR-10 FR-33 FR-20",
+      "ac": "AC-11 AC-27 AC-39",
+      "dr": "DR-06",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sndw",
+        "number": 68,
+        "title": "[Story US-08-02] Read consistent Saudi registration dates",
+        "url": "https://github.com/Xsamii/geoassets/issues/68"
+      }
+    },
+    {
+      "id": "T-08-02-01",
+      "type": "Task",
+      "title": "[Task T-08-02-01] Deliver Gregorian Riyadh date presentation",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": "US-08-02",
+      "goal": "Display DD/MM/YYYY using Asia/Riyadh and preserve automatic registration date on edit; coordinate filter semantics with the approved date decision.",
+      "details": "Display DD/MM/YYYY using Asia/Riyadh and preserve automatic registration date on edit; coordinate filter semantics with the approved date decision.",
+      "fr": "FR-10 FR-33 FR-20",
+      "ac": "AC-11 AC-27 AC-39",
+      "dr": "DR-06",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_soGA",
+        "number": 69,
+        "title": "[Task T-08-02-01] Deliver Gregorian Riyadh date presentation",
+        "url": "https://github.com/Xsamii/geoassets/issues/69"
+      }
+    },
+    {
+      "id": "T-08-02-02",
+      "type": "Task",
+      "title": "[Task T-08-02-02] Verify local-midnight and immutable-date cases",
+      "feature": "F-08",
+      "phase": "After BA approval",
+      "parent": "US-08-02",
+      "goal": "Test registrations near Saudi midnight, language switching, date filtering and attempted modification of registration date.",
+      "details": "Test registrations near Saudi midnight, language switching, date filtering and attempted modification of registration date.",
+      "fr": "FR-10 FR-33 FR-20",
+      "ac": "AC-11 AC-27 AC-39",
+      "dr": "DR-06",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sopg",
+        "number": 70,
+        "title": "[Task T-08-02-02] Verify local-midnight and immutable-date cases",
+        "url": "https://github.com/Xsamii/geoassets/issues/70"
+      }
+    },
+    {
+      "id": "US-09-01",
+      "type": "User Story",
+      "title": "[Story US-09-01] Receive trustworthy save and conflict outcomes",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "E-09",
+      "goal": "As a administrator, I want to know whether my operation succeeded and avoid losing concurrent changes, so that the register remains reliable during retries and interruptions.",
+      "fr": "FR-34 FR-35",
+      "ac": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+      "dr": "DR-01 DR-02 DR-03 DR-04 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_spMA",
+        "number": 71,
+        "title": "[Story US-09-01] Receive trustworthy save and conflict outcomes",
+        "url": "https://github.com/Xsamii/geoassets/issues/71"
+      }
+    },
+    {
+      "id": "T-09-01-01",
+      "type": "Task",
+      "title": "[Task T-09-01-01] Deliver approved failure, retry and concurrent-edit behaviour",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "US-09-01",
+      "goal": "After business decisions and engineering review, implement clear known/unknown outcomes, repeat-operation protection and agreed stale-edit handling; do not add offline mode or persistent drafts implicitly.",
+      "details": "After business decisions and engineering review, implement clear known/unknown outcomes, repeat-operation protection and agreed stale-edit handling; do not add offline mode or persistent drafts implicitly.",
+      "fr": "FR-34 FR-35",
+      "ac": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+      "dr": "DR-01 DR-02 DR-03 DR-04 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sp3w",
+        "number": 72,
+        "title": "[Task T-09-01-01] Deliver approved failure, retry and concurrent-edit behaviour",
+        "url": "https://github.com/Xsamii/geoassets/issues/72"
+      }
+    },
+    {
+      "id": "T-09-01-02",
+      "type": "Task",
+      "title": "[Task T-09-01-02] Verify interruption and concurrency scenarios end to end",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "US-09-01",
+      "goal": "Simulate failure before/after commit, repeated submission, image failure, stale edits, changed permissions and deleted records; verify no silent overwrite, resurrection or misleading success under approved policies.",
+      "details": "Simulate failure before/after commit, repeated submission, image failure, stale edits, changed permissions and deleted records; verify no silent overwrite, resurrection or misleading success under approved policies.",
+      "fr": "FR-34 FR-35",
+      "ac": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+      "dr": "DR-01 DR-02 DR-03 DR-04 DR-10",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sqoA",
+        "number": 73,
+        "title": "[Task T-09-01-02] Verify interruption and concurrency scenarios end to end",
+        "url": "https://github.com/Xsamii/geoassets/issues/73"
+      }
+    },
+    {
+      "id": "US-09-02",
+      "type": "User Story",
+      "title": "[Story US-09-02] Validate performance, accessibility and operating readiness",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "E-09",
+      "goal": "As a Business Owner, I want to receive measurable evidence and practical operating guidance, so that the agreed scope can be accepted on realistic devices and data.",
+      "fr": "FR-36; NFR-01 through NFR-10",
+      "ac": "AC-49 AC-50 AC-51 AC-52 AC-53 AC-54",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_srbw",
+        "number": 74,
+        "title": "[Story US-09-02] Validate performance, accessibility and operating readiness",
+        "url": "https://github.com/Xsamii/geoassets/issues/74"
+      }
+    },
+    {
+      "id": "T-09-02-01",
+      "type": "Task",
+      "title": "[Task T-09-02-01] Define measurement conditions and operational/security recommendations",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "US-09-02",
+      "goal": "After BA approval, document realistic 50-account/10000-asset test data, concurrency/network/devices and timing definitions; recommend deployment, backup, restore, retention and appropriate security logs without inventing SLA/RPO/RTO or government production scope.",
+      "details": "After BA approval, document realistic 50-account/10000-asset test data, concurrency/network/devices and timing definitions; recommend deployment, backup, restore, retention and appropriate security logs without inventing SLA/RPO/RTO or government production scope.",
+      "fr": "FR-36; NFR-01 through NFR-10",
+      "ac": "AC-49 AC-50 AC-51 AC-52 AC-53 AC-54",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_sr-g",
+        "number": 75,
+        "title": "[Task T-09-02-01] Define measurement conditions and operational/security recommendations",
+        "url": "https://github.com/Xsamii/geoassets/issues/75"
+      }
+    },
+    {
+      "id": "T-09-02-02",
+      "type": "Task",
+      "title": "[Task T-09-02-02] Execute quality checks and capture acceptance evidence",
+      "feature": "F-09",
+      "phase": "After BA approval",
+      "parent": "US-09-02",
+      "goal": "Against approved conditions, verify <=3-second page loads and <=2-second search/filtering, supported browsers, bilingual mobile usage, basic accessibility and access controls. Distinguish future test execution from current document review.",
+      "details": "Against approved conditions, verify <=3-second page loads and <=2-second search/filtering, supported browsers, bilingual mobile usage, basic accessibility and access controls. Distinguish future test execution from current document review.",
+      "fr": "FR-36; NFR-01 through NFR-10",
+      "ac": "AC-49 AC-50 AC-51 AC-52 AC-53 AC-54",
+      "dr": "",
+      "issue": {
+        "id": "I_kwDOWRoH288AAAABn_stCQ",
+        "number": 76,
+        "title": "[Task T-09-02-02] Execute quality checks and capture acceptance evidence",
+        "url": "https://github.com/Xsamii/geoassets/issues/76"
+      }
+    }
+  ]
+}
