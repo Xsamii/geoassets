@@ -2,7 +2,9 @@
 
 ## Current stage
 
-Business Analysis v0.3 is a review draft. DR-01 through DR-10 are approved in the client review, but the BA phase itself is not approved. Read `docs/Approval-Checklist.md` and current session decisions before application work. Do not start Product Design or Implementation until Business Owner approval is actually recorded. Skill research, documentation and repository-tooling preparation are permitted current work; installing skills does not change approval state.
+BA v0.3 and its related outputs are approved in docs/sources/Client-Approval-BA-v0.3.md (SRC-04). Product Design is authorized. PD v0.1 is a review draft: do not start Engineering Planning & Solution Design until product-design approval; do not start Implementation before all required phases are approved. Read current approval records/session instructions rather than inferring permission from old draft labels.
+
+Static files under docs/product-design/prototype are a synthetic design prototype, not application implementation. Its checks are design-review evidence; all actual application acceptance criteria remain NOT RUN. Missing or failing mandatory checks cannot count as PASS or complete a mandatory requirement.
 
 ## Scope and traceability
 
@@ -22,3 +24,5 @@ The skills are guidance subordinate to user instructions and approved project re
 Use the existing approved stack and test commands when an app exists. Verify observable behaviour with appropriate checks, preserve existing work, and distinguish document/skill validation from application tests or Business Owner acceptance. Do not claim a missing runtime/test suite passed. Record meaningful evidence before marking a task done.
 
 Use docs/process/DELIVERY-LIFECYCLE.md for states, evidence, bugs/retesting and stage gates; docs/process/SKILL-EVALUATION.md for behavioural skill evaluation; and docs/process/TIME-TRACKING.md for measured versus unknown effort. The Business Backlog is not a detailed engineering plan.
+
+Keep generic workflow guidance separate from GeoAssets business facts: reusable process core in docs/process/LIFECYCLE-CORE.md; project bindings in approved BA, decision/approval records and Product Design. Reusable Skills should refer to those bindings instead of duplicating mutable business rules.

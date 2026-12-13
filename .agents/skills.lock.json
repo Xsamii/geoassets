@@ -72,11 +72,11 @@
       "upstreamSkillSha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
       "license": "MIT",
       "licenseFile": ".agents/skills/test-driven-development/LICENSE",
-      "adaptationNotes": "Entrypoint rewritten for meaningful scoped tests and preserving existing work. writing-good-tests.md retained with absent writing-skills plugin reference replaced. MIT license retained.",
+      "adaptationNotes": "Entrypoint rewritten for meaningful scoped tests and preserving existing work. writing-good-tests.md retained with absent writing-skills plugin reference replaced. MIT license retained. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings.",
       "directory": ".agents/skills/test-driven-development",
       "files": {
         ".agents/skills/test-driven-development/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
-        ".agents/skills/test-driven-development/SKILL.md": "bfdbf52b911e5d5e58d6dd6c0d5ca680419fc4a238e22ded429f3a7f81d46aa6",
+        ".agents/skills/test-driven-development/SKILL.md": "3d24b04814b75a19db8ed111a7896ded21f75b14a69f64e263c5ca4e1d3709a8",
         ".agents/skills/test-driven-development/writing-good-tests.md": "de9d172d21ef80d63cb4ee150caccbaf197a041f244e5d5d6c0b8f166ea15a15"
       }
     },
@@ -90,11 +90,11 @@
       "upstreamSkillSha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
       "license": "MIT",
       "licenseFile": ".agents/skills/systematic-debugging/LICENSE",
-      "adaptationNotes": "Self-contained adapted entrypoint. Optional upstream helpers/references omitted. Local skill links replace plugin names; no fixed-attempt escalation or mandatory delegation.",
+      "adaptationNotes": "Self-contained adapted entrypoint. Optional upstream helpers/references omitted. Local skill links replace plugin names; no fixed-attempt escalation or mandatory delegation. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings.",
       "directory": ".agents/skills/systematic-debugging",
       "files": {
         ".agents/skills/systematic-debugging/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
-        ".agents/skills/systematic-debugging/SKILL.md": "babc9e91a9042b497d7d1a757a3f13c597161d8d34ccfc3252acfcc8e8e1a4df"
+        ".agents/skills/systematic-debugging/SKILL.md": "eee102f5201eada7bfbe24269dad25b67223db6e3c00efe2d7a9f755e6b2cb50"
       }
     },
     {
@@ -121,10 +121,10 @@
       "commit": null,
       "sourceUrl": null,
       "license": "NOASSERTION",
-      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed.",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings.",
       "directory": ".agents/skills/geoassets-implementation",
       "files": {
-        ".agents/skills/geoassets-implementation/SKILL.md": "27ad25fcda2c9ac5fd0ba19511a3dd3300e48eafa597c9dca5f3dc4e658368c5"
+        ".agents/skills/geoassets-implementation/SKILL.md": "5ff0ed5587a528b3be53f4f416ec75c8df32fc5972df1468087de09c71843c1c"
       }
     },
     {
@@ -134,10 +134,10 @@
       "commit": null,
       "sourceUrl": null,
       "license": "NOASSERTION",
-      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed.",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings.",
       "directory": ".agents/skills/geoassets-acceptance-testing",
       "files": {
-        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "7cc5e466c97304feb60b74bafd6f2bee91cdbe93c3c094b88894edbdb608928d"
+        ".agents/skills/geoassets-acceptance-testing/SKILL.md": "c2fde1b531542f0df6006d7c8004ca1a3299192f82f9dac8a266436cc3e2db8e"
       }
     }
   ]

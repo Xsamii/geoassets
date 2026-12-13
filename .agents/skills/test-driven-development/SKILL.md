@@ -7,7 +7,7 @@ description: Implement or fix approved application behaviour with a meaningful f
 
 Adapted from `obra/superpowers`, MIT. See [LICENSE](LICENSE) and the repository's [skill catalogue](../../../docs/Skills-Catalog.md) for the pinned source and adaptation notes.
 
-Before application work, use the approved requirements and the current task scope. Installing this skill does not approve GeoAssets BA or select its technology.
+Before application work, use the approved requirements and the current task scope. Installing this skill does not approve a project phase or select its technology.
 
 1. Name the observable behaviour and FR/AC reference. Use an approved decision for any previously open DR; do not encode a recommendation as fact.
 2. Read [writing-good-tests.md](writing-good-tests.md) when creating tests or introducing doubles. Derive expected values independently of the implementation.
@@ -18,4 +18,4 @@ Before application work, use the approved requirements and the current task scop
 
 Preserve existing work. Do not delete or rewrite working code merely because it preceded a test. For a bug, add a regression test and fix its cause. Avoid tests that mirror implementation helpers, assert source wording, or verify trivial forwarding. Documentation/configuration-only work can use an appropriate validation check without inventing application tests or an additional approval round.
 
-For GeoAssets concurrency and spatial rules, use integration tests capable of exercising the real constraints; mocks alone cannot prove uniqueness, last-admin preservation, geographic distance or transaction outcomes.
+For concurrency and spatial rules, use integration tests capable of exercising the real constraints; mocks alone cannot prove uniqueness, last-admin preservation, geographic distance or transaction outcomes.

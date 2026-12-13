@@ -7,6 +7,14 @@ body:
     attributes:
       value: "Use for an observed defect. Distinguish product defects from test/environment failures. Do not include passwords, session files or private asset data."
   - type: dropdown
+    id: artifact-type
+    attributes:
+      label: Artifact type
+      description: A prototype or harness defect is not application acceptance evidence.
+      options: ["Product Design prototype", "Application implementation", "Review/test harness", "Environment/tooling", "Documentation/requirements"]
+    validations:
+      required: true
+  - type: dropdown
     id: features
     attributes:
       label: Affected Features

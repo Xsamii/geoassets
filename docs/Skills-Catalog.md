@@ -1,5 +1,9 @@
 # GeoAssets implementation and verification skills
 
+**Current stage:** BA v0.3 approved in SRC-04; Product Design v0.1 in review; engineering/implementation gated. [Actual bounded evaluation](product-design/Design-Review.md) records real failures, corrections, a 30-check final design run and an intentional mandatory NOT RUN case. It is self-review, not a blind comparison or proof of time/cost savings.
+
+Reusable principles are separated from project facts: [lifecycle core](process/LIFECYCLE-CORE.md) vs [GeoAssets profile](process/DELIVERY-LIFECYCLE.md); five general-purpose Skills plus two project adapters linking current BA/approvals instead of duplicating mutable business rules. The documented local adaptations/hashes changed; upstream sources and licenses remain pinned. No new stage-specific Skills were added. Historical pending-BA statements below describe earlier pack revisions.
+
 **Added:** 13 December 2026. These skills prepare future delivery; they do not approve BA, select the architecture, implement the app or demonstrate that its tests pass.
 
 Project-local, discoverable skill directories are in [`.agents/skills`](../.agents/skills). [AGENTS.md](../AGENTS.md) explains scope and routing. No global skill directory, plugin hooks, browser profile or application runtime was changed to install this pack.

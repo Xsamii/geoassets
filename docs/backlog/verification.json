@@ -1,60 +1,26 @@
 {
-  "checkedAt": "2026-12-13T11:30:00.212Z",
-  "baseline": "BA v0.3 draft; DR-01 to DR-10 approved; phase approval pending",
+  "checkedAt": "2026-12-13T14:14:54.987Z",
   "project": "https://github.com/users/Xsamii/projects/1",
-  "private": true,
-  "repositoryIssues": 85,
-  "projectItems": 85,
-  "epics": 10,
-  "userStories": 25,
-  "tasks": 50,
-  "parentChildLinks": 75,
-  "approvalBlockedEpics": 9,
-  "statusCounts": {
-    "In Review": 9,
-    "Blocked": 70,
-    "Done": 6
+  "baseline": "BA v0.3 approved in SRC-04; Product Design v0.1 In Review; Engineering/Implementation gated",
+  "issues": 102,
+  "projectItems": 102,
+  "types": {
+    "Epic": 12,
+    "User Story": 29,
+    "Task": 59,
+    "Bug": 2
   },
-  "statusOptions": [
-    "Backlog",
-    "In Progress",
-    "Done",
-    "Blocked",
-    "Ready",
-    "In Review"
-  ],
-  "views": [
-    {
-      "name": "All work",
-      "filter": "",
-      "layout": "TABLE_LAYOUT"
-    },
-    {
-      "name": "BA review",
-      "filter": "label:\"phase:business-analysis\"",
-      "layout": "TABLE_LAYOUT"
-    },
-    {
-      "name": "Epics",
-      "filter": "label:\"type:epic\"",
-      "layout": "TABLE_LAYOUT"
-    },
-    {
-      "name": "User stories",
-      "filter": "label:\"type:story\"",
-      "layout": "TABLE_LAYOUT"
-    },
-    {
-      "name": "Tasks",
-      "filter": "label:\"type:task\"",
-      "layout": "TABLE_LAYOUT"
-    },
-    {
-      "name": "Delivery board",
-      "filter": "",
-      "layout": "BOARD_LAYOUT"
-    }
-  ],
+  "states": {
+    "Done": 18,
+    "Blocked": 73,
+    "In Review": 11
+  },
+  "parentChildLinks": 90,
+  "gates": {
+    "ba": "https://github.com/Xsamii/geoassets/issues/19",
+    "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
+    "engineering": "https://github.com/Xsamii/geoassets/issues/100"
+  },
   "errors": [],
-  "scope": "Business Backlog reconciliation only. Done items represent client-approved decision reviews, not application features. BA sign-off and application work remain blocked."
+  "scope": "16 approved BA items and 2 retested design defects are Done. 11 Product Design items await review. 73 engineering/delivery items are Blocked. No application Feature or application AC is marked verified by these states."
 }

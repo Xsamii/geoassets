@@ -1,5 +1,14 @@
 # Change log
 
+## Product Design v0.1 — 13 December 2026 — In Review
+
+- Recorded explicit BA v0.3 approval in SRC-04 and advanced only to Product Design; engineering/implementation retain separate gates.
+- Prepared Arabic/English journeys, nine screen/state groups, eight proposed product decisions, a desktop/mobile synthetic interactive prototype and 57-row design bindings.
+- Executed actual browser/visual review: initial harness failure retained, two genuine presentation defects found after an initial automated green, failing regressions recorded, corrections retested, final 30 declared design checks passing. A mandatory check deliberately unable to run remains NOT RUN/nonzero, never PASS.
+- No application acceptance, persistence/security/geography/concurrency/performance verification or independent Skill benchmark is claimed. All 57 app AC remain NOT RUN; unknown effort/cost/token values remain unknown.
+- Separated portable lifecycle principles and Skill workflow from GeoAssets project bindings, preserving seven Skills and pinned licenses.
+- Reconciled 102 GitHub items with native hierarchy and actual gate chain: 16 BA items and 2 retested design defects Done, 11 Product Design items In Review, 73 future engineering/delivery items Blocked.
+
 ## BA v0.3 — 13 December 2026 — Phase approval pending
 
 - Incorporated client-approved DR-01–DR-10, preserving the exact review as SRC-03 and the earlier immutable baseline.

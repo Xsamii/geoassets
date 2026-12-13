@@ -1,6 +1,12 @@
 # GeoAssets — مصفوفة التتبع v0.3
 
-المصدر → Feature → متطلب → قاعدة أعمال → معيار قبول. SRC-03 هو مراجعة العميل المعتمدة للقرارات DR-01 إلى DR-10؛ اعتماد BA v0.3 نفسه معلق. معرفات هذا الإصدار ثابتة بعد الاعتماد، ولا يعاد استخدام معرف محذوف لمطلب آخر. أعمدة التصميم والتنفيذ والاختبار التفصيلي مؤجلة صراحة حتى اعتماد BA؛ لا توجد نتائج اختبار تطبيق حاليًا.
+## Product Design evidence
+
+BA v0.3 approved in SRC-04. [Design-Coverage](product-design/Design-Coverage.csv) binds all 57 AC to screens/states or explicit engineering-deferred items. DVC checks are prototype checks, not application AC PASS; application Test IDs/Runs/results remain unexecuted in their separate registers.
+
+PD-DEF-01 (date mask; AC-27/39) and PD-DEF-02 (Arabic file-control text; AC-36) link before screenshots → failing DVC-26/27 → fix commit 88f86e9 → passing design run. [Design Review](product-design/Design-Review.md) records the evidence and limitations. Product approval is pending; engineering and implementation cannot start from prototype results alone.
+
+المصدر → Feature → متطلب → قاعدة أعمال → معيار قبول. SRC-03 هو مراجعة العميل المعتمدة للقرارات DR-01 إلى DR-10؛ BA v0.3 معتمد في SRC-04؛ اعتماد التصميم والهندسة لاحق. معرفات هذا الإصدار ثابتة بعد الاعتماد، ولا يعاد استخدام معرف محذوف لمطلب آخر. أعمدة التصميم والتنفيذ والاختبار التفصيلي مؤجلة صراحة حتى اعتماد BA؛ لا توجد نتائج اختبار تطبيق حاليًا.
 
 ## 1. تتبع المتطلبات الوظيفية
 

@@ -15,4 +15,4 @@ Adapted from `obra/superpowers`, MIT. See [LICENSE](LICENSE) and [provenance](..
 
 If repeated attempts provide no new evidence, change the investigation strategy: reduce the reproduction, inspect another boundary, or document the missing information. Escalate a genuine business ambiguity or required architecture change with concrete evidence; do not impose an arbitrary number of attempts or request permission for routine reversible investigation.
 
-GeoAssets examples worth separating: basemap outage versus invalid asset point; failed save versus unknown save result; stale edit versus authorization revoked on the next request; duplicate submission versus intentional creation after a proximity warning. Do not weaken acceptance criteria merely to turn a failing test green.
+Examples worth separating: basemap outage versus invalid asset point; failed save versus unknown save result; stale edit versus authorization revoked on the next request; duplicate submission versus intentional creation after a proximity warning. Do not weaken acceptance criteria merely to turn a failing test green.

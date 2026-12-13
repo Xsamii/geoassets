@@ -1,95 +1,35 @@
-# منهجية دورة العمل والتسليم — v0.3 للمراجعة
+# GeoAssets lifecycle profile — Product Design review
 
-هذه منهجية مقترحة للمراجعة بناءً على طلب العميل، وليست بدءًا للمراحل اللاحقة أو Features إضافية في التطبيق. قرارات DR معتمدة؛ اعتماد BA v0.3 ما زال معلقًا.
+General stage/state/Ready/Done/defect/retest/change/release rules are in [LIFECYCLE-CORE](LIFECYCLE-CORE.md), reusable without GeoAssets business content. This profile binds them to this project.
 
-## 1. المراحل والبوابات
+## Current approvals and gates
 
-| المرحلة | المدخلات | المخرجات المطلوبة في وقتها | شرط الانتقال |
-|---|---|---|---|
-| Business Analysis — الحالية | Brief، إجابات ومراجعات العميل | نطاق وFeatures وFR/BR/AC/NFR وقرارات وتتبع وBusiness Backlog | اعتماد Business Owner لإصدار محدث محدد؛ لم يحدث بعد |
-| Product Design | BA معتمد | رحلات وشاشات وتفاعلات عربية/إنجليزية، حالات النجاح/الخطأ، سلوك الهاتف والإتاحة، قرارات PD-01 | مراجعة واعتماد مخرجات المنتج ذات الصلة قبل بنائها |
-| Engineering Planning | BA ومخرجات المنتج المعتمدة | تقييم بدائل وتقنيات، قرارات هندسية، خطة بيانات وأمان وتشغيل واختبار وقياس ونمو، تفصيل التنفيذ | مراجعة الخطة وتبعياتها وتقديرها قبل التنفيذ المعني؛ لا يفترض اعتماد Stack من مهارة مثبتة |
-| Implementation & Verification | خطة معتمدة وStory جاهزة | تغيير محدود وPR واختبارات ونتائج وأدلة مرتبطة بالمتطلبات | استيفاء Done للقصة مع معالجة العيوب المؤثرة |
-| Release & Delivery | Features مكتملة وأدلة الإصدار | نسخة معرفة، ملاحظات إصدار، دليل تشغيل وتسليم، نتائج قبول وخطة رجوع مناسبة | مراجعة جاهزية الإصدار وموافقة الجهة المخولة على التسليم/النشر المطلوب |
-
-أدوار Business Owner/مصمم/مهندس/مختبر/مراجع هنا مسؤوليات فريق العمل، وليست أدوار مستخدمي التطبيق. لا حاجة لإنشاء Skill لكل مرحلة: تستخدم قوالب الوثائق وGitHub، وتستدعى المهارات المتخصصة عندما تضيف قيمة فقط.
-
-## 2. Business Backlog مقابل خطة التنفيذ
-
-الموجود حاليًا Epic → Story → Task يمثل نطاق الأعمال والتغطية وخطوات مراجعة/تسليم أولية. المهام المسماة Deliver/Verify في المستقبل **عناصر تخطيط مبدئية**، وليست تصميمًا هندسيًا أو التزامًا تفصيليًا بالتقنية أو الزمن.
-
-بعد Engineering Planning فقط تفصل المهام إلى تغييرات واجهة/خدمة/بيانات/اختبارات حيث يفيد ذلك، وتوثق التبعيات والتقديرات والمسؤولين. تحافظ على روابط القصة الأصلية وFR/BR/AC؛ لا تضف طبقات مهام لمجرد زيادة العدد. لا تمنح قيمة Story Points أو موعدًا أو تكلفة قبل توفر أساس التقدير.
-
-## 3. الحالات ومعنى الانتقال
-
-تطبق الحالات نفسها على Epic وStory وTask، لكن معيار Done يختلف حسب المستوى.
-
-| الحالة | معناها | الخروج منها |
+| Stage | State | Evidence / gate |
 |---|---|---|
-| Backlog | عنصر مسجل لم يجهز بعد | يراجع النطاق والتبعيات والمخرجات |
-| Ready | متطلبات العنصر وحدوده وأدلته المتوقعة واضحة، وبواباته مستوفاة | يبدأ العمل المصرح به |
-| In Progress | عمل فعلي جارٍ؛ ليس مجرد وجود العنصر | يقدم مخرج للمراجعة أو يظهر مانع |
-| In Review | المخرج جاهز لمراجعته، دون ادعاء الاعتماد | قبول مع دليل → Done؛ تصحيح → In Progress؛ مانع → Blocked |
-| Blocked | مانع محدد وله رابط وسبب ومسؤول حسم | يثبت زوال المانع، ثم تراجع الجاهزية؛ لا بدء تلقائي |
-| Done | استيفاء تعريف الإنجاز للمستوى مع مرجع دليل | يعاد فتحه إذا بطل دليل الإنجاز أو ثبت عيب مؤثر |
+| BA v0.3 | Approved | [SRC-04](../sources/Client-Approval-BA-v0.3.md); BA sign-off #19 and reviewed analysis work close |
+| Product Design v0.1 | In Review | [Design package](../product-design/README.md); Business Owner approval pending |
+| Engineering Planning & Solution Design | Blocked | Requires Product Design approval, then review of its own outputs |
+| Implementation | Blocked | All necessary phases must be approved; no application implementation now |
+| Application acceptance/release | Not run / not ready | Application absent; prototype checks are not application acceptance |
 
-- GitHub Issue يبقى مفتوحًا في الحالات غير Done، ويغلق كـCompleted عند Done فقط. إلغاء عنصر يسجل Not planned وسببًا بدل ادعاء إنجازه.
-- المهمة رقم 19 لاعتماد BA تبقى Blocked ومفتوحة؛ Epics التسليم تعتمد عليها. اعتماد DR لا يزيلها.
-- Epic/Story لا يحسب Done إذا بقي طفل مطلوب أو معيار قبول مؤثر مفتوحًا. لا يكفي شريط تقدم عدد المهام.
-- لا يغير Roll-up حالة الوالد تلقائيًا دون مراجعة الدليل والتبعيات المشتركة. تحديث حالة الأطفال والوالد مسؤولية واضحة عند المراجعة.
+Do not retain a resolved BA gate as the reason for all future blockage. GitHub dependencies follow Product Design approval → Engineering approval → application readiness. Passing checks or issue labels cannot supply Business Owner approval.
 
-## 4. Definition of Ready / Done
+## Scope and completion
 
-**Ready للقصة التنفيذية:** BA والمنتج والخطة اللازمة معتمدة؛ FR/BR/AC معروفون؛ DR ذات الصلة محسومة؛ الحدود والاستثناءات والبيانات والاختبارات والتبعيات واضحة. قد تكون القصة واضحة تجاريًا لكنها Blocked بالبوابة، ولا تتحول Ready قبلها.
+There remain nine business Features F-01–F-09. Governance epics organize work and are not additional application Features. Maintenance, inventory and the other exclusions remain future scope. Existing delivery tasks are business-level placeholders; refinement/estimation follows authorized Engineering Planning.
 
-**Done لمهمة مراجعة أعمال:** المراجعة/القرار المطلوبان فعليان ومسجلان ومحدثان في الوثائق؛ موافقة DR ليست موافقة مرحلة. **Done لمهمة تنفيذ:** المخرج محدود وصحيح، مراجع، وله تحقق مناسب ودليل مرتبط؛ كتابة ملف اختبار وحدها لا تكفي.
+Apply the reusable core to each Feature's approved FR/BR/AC/NFR and shared dependencies. Hidden buttons do not prove backend authorization; schematic points do not prove boundaries/metres; in-memory results do not prove durable or concurrent save guarantees. Work-item Done must identify which kind of output actually completed.
 
-**Done للقصة:** المهام المطلوبة مكتملة، والتغيير مراجع ومتكامل، وكل AC ذات الصلة لها نتائج نهائية مقبولة تحت ظروفها، والعيوب المؤثرة عولجت/أعيد اختبارها، والاستثناءات المقبولة موثقة من المخول. لا تفهم Technical Done كقبول Business Owner تلقائي.
+## Records
 
-**اكتمال Feature/Epic:** قصصها الحالية المطلوبة مستوفاة، وتغطية FR/BR/AC وNFR المشتركة مع Features الأخرى مراجعة، والتكامل والصلاحيات والحالات الاستثنائية مجربة، ولا مانع إصدار مرتبط بها. مثال: انتهاء واجهة إضافة الأصل وحدها لا يكمل F-02 إذا الموقع أو التقارب أو حذف الصورة غير متحقق.
+- [Requirements and rules](../Traceability-Matrix.md), [Business Backlog](../Project-Backlog.md).
+- [Application coverage](../quality/Acceptance-Coverage.csv) / [runs](../quality/Test-Runs.csv): all application criteria remain NOT RUN.
+- [Product-design review](../product-design/README.md): separate DVC checks, design defects and before/red/green evidence.
+- [Skill evaluation](SKILL-EVALUATION.md), [practical results](../product-design/Design-Review.md), [time tracking](TIME-TRACKING.md).
+- [Bug form](../../.github/ISSUE_TEMPLATE/bug_report.yml): actual defects identify artifact type and affected work/criterion/run.
 
-## 5. سلسلة التتبع والأدلة
+## GeoAssets release conditions — later stage
 
-المصدر/قرار التغيير → Feature → Story → Task → FR/BR → AC → Test ID → Run ID → النتيجة/الدليل → Bug عند الحاجة → PR/Commit للإصلاح → Run إعادة الاختبار.
+Mandatory response targets: <=3-second pages and <=2-second search/filtering at 50 accounts/10,000 assets under approved measurement conditions. Growth to 250 accounts/50,000 assets needs justification without core redesign, measurement and documentation, not assumed concurrency or automatic transfer of the initial latency targets.
 
-- يسجل AC-to-test في [Acceptance-Coverage.csv](../quality/Acceptance-Coverage.csv). في الوقت الحالي كل AC بلا اختبار تطبيق منفذ؛ لا تحول خانات التتبع الفارغة إلى Passed.
-- يسجل كل تشغيل فعلي في [Test-Runs.csv](../quality/Test-Runs.csv): commit، البيئة، الاختبارات، نتائجها ودليلها. يحفظ التشغيل الفاشل ولا يستبدل بنتيجة أحدث تخفيه.
-- معرفات الاختبارات والبيئة والـrunner تحدد بعد الهندسة. معرف AC ليس Test ID، ونجاح اختبار لا يثبت تلقائيًا كل AC بالقصة.
-- تستخدم معرفات مستقرة، ويربط الـPR بالقصة/المهمة ومعايير القبول؛ لا حاجة لإنشاء Issue لكل AC ما لم توجد حاجة متابعة مستقلة.
-
-## 6. العيوب وإعادة الاختبار وإعادة الفتح
-
-1. يصنف الفشل: عيب منتج، خطأ اختبار/بيئة، أو تغيير متطلبات؛ لا تعدل المتوقع المعتمد لإخفاء عيب.
-2. ينشأ Bug بالقالب المرفق، مرتبطًا بالـFeature والقصة والمهمة وFR/BR/AC وTest/Run والـcommit والبيئة وخطوات الإعادة والمتوقع/الفعلي والدليل.
-3. تسجل شدة الأثر وأولوية المعالجة كل على حدة. فقد البيانات/تجاوز صلاحيات/كسر قواعد أساسية يمنع الإصدار؛ ما يقبل كاستثناء يحتاج أثرًا ومالك قبول وخطة واضحة.
-4. يربط الإصلاح بـPR/commit. يبقى Bug In Review بعد الإصلاح حتى إعادة نفس السيناريو على النسخة المصححة واختبارات الانحدار ذات الصلة.
-5. يغلق Bug بعد إعادة اختبار ناجحة موثقة، لا بعد كتابة الكود فقط. إن عاد الفشل يعاد فتح Bug ويضاف Run جديد. إذا السبب مختلف ينشأ Bug مرتبط بدل تغيير قصة العيب بصمت.
-6. إن بطل AC لقصة Done، تعاد القصة/المهمة المتأثرة إلى In Progress أو Blocked ويعاد تقييم Epic/Feature؛ لا يعاد فتح المشروع كله دون أثر مبرر.
-
-لا يوجد تطبيق الآن، لذلك لا تنشأ Bugs أو نتائج اختبار وهمية. [قالب Bug](../../.github/ISSUE_TEMPLATE/bug_report.yml) تجهيز للعملية فقط.
-
-## 7. قياس التقدم الحقيقي
-
-تعرض بصورة منفصلة: إنجاز مراجعات BA، جاهزية القصص، القصص المتحققة تقنيًا، التغطية المنفذة للـAC، العيوب المعاد اختبارها، والعناصر المحجوبة. لا تعرض إغلاق قرارات DR كنسبة تنفيذ للتطبيق.
-
-- **حاليًا:** توجد وثائق وSkills وBusiness Backlog؛ لا توجد Features تطبيق منفذة أو نتائج أداء تطبيق.
-- لاحقًا: قصص/Features المتحققة من النطاق الحالي ÷ إجمالي المطلوبة، مع عرض التغير في المقام عند تغيير النطاق.
-- تغطية AC المقبولة = عدد AC ذات الأدلة المقبولة ÷ AC المطلوبة، مع Failed/Blocked/Not run منفصلة. لا تستخدم عدد الاختبارات وحده كمؤشر جودة.
-- تظهر أعمار الموانع والعيوب المفتوحة، وأوقات العمل والمراجعات/التصحيح من سجل الوقت؛ لا تجمع مدد متوازية لإنتاج زمن دورة مضلل.
-
-## 8. تغيير البيزنس والمزامنة
-
-احفظ المصدر ومعرف تغيير → حلل أثره على FR/BR/AC/NFR والقرارات والمنتج والاختبارات والوقت → اعتماد المخول → حدث الوثائق والإصدار وStory/Tasks وحقول GitHub وفهرس العناصر → عدّل الاختبارات وخطة إعادة الاختبار عند وجود تنفيذ → سجل أثر التغيير والدليل.
-
-لا يعاد ترقيم معرف قديم لمعنى جديد. يحفظ رابط النسخة السابقة. يتبع إلغاء أو تعديل متطلب تمييز اختبارات قديمة كـSuperseded مع مرجع، بدل محو التشغيل التاريخي. يفحص الاتساق قبل التسليم؛ لا تعني مزامنة GitHub اعتماد المرحلة.
-
-## 9. جاهزية الإصدار — تطبق لاحقًا
-
-- نطاق وإصدار وموافقات محددة؛ Features المطلوبة مكتملة وليس عدد المهام فقط.
-- build وفحوص ذات صلة ناجحة، وتتبع AC إلى نتائج فعلية، واختبارات صلاحيات وتزامن وفشل ولغات/أجهزة.
-- نتائج <=3 ثوانٍ و<=ثانيتين على الحجم الابتدائي في الظروف المعتمدة؛ قياس وتوثيق 250 حسابًا/50,000 أصل ومبرر النمو دون إعادة تصميم أساسي.
-- لا عيوب مانعة مفتوحة؛ الاستثناءات موثقة ومقبولة من المخول مع أثرها.
-- تعليمات تشغيل وتسليم وتهيئة أول مدير واستعادة وصوله، وتوصيات نسخ/استعادة/احتفاظ مجربة بالقدر المتفق عليه؛ دون فرض Production حكومية أو SLA/RPO/RTO جديد.
-- ملاحظات إصدار وقيود معروفة ومرجع commit/artifacts وخطة رجوع مناسبة، وقبول الجهة المخولة للتسليم/النشر المحدد.
-
-هذه قائمة بوابة مستقبلية للمراجعة وليست ادعاء تنفيذ أي بند الآن. تفاصيل الخطة والتقنية والاختبار والتقدير تستكمل في مرحلتها.
+Actual application languages, supported browsers/devices, authorization/concurrency/failure behaviour and accessibility basics need evidence. No invented SLA/RPO/RTO, government Production requirement or full business audit history. Supply appropriate operating/recovery guidance and delivery authorization when that stage is reached; none is claimed complete now.
