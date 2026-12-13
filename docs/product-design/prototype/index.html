@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GeoAssets · Product Design</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <div id="design-root">
+    <header class="review-note"><strong>GeoAssets · Product Design v0.1</strong><span id="prototype-note"></span></header>
+    <details class="review-tools" id="review-tools">
+      <summary id="review-summary"></summary>
+      <div class="review-options">
+        <label><span id="scenario-label"></span><select id="review-scenario"></select></label>
+        <label><span id="demo-role-label"></span><select id="demo-role"><option value="admin">Administrator · مدير</option><option value="viewer">Viewer · مستعرض</option></select></label>
+        <button type="button" data-action="reset-demo" id="reset-demo"></button>
+      </div>
+      <p id="review-disclaimer"></p>
+    </details>
+    <div id="app"></div>
+    <div id="announcement" class="announcement" role="status" aria-live="polite"></div>
+    <dialog id="product-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  </div>
+</body>
+</html>

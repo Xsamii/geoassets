@@ -1,0 +1,23 @@
+{
+  "runId": "PD-RUN-20261213T134913653Z",
+  "scope": "Interrupted Product Design browser review; not application acceptance",
+  "recordedAfterInterruption": true,
+  "observedResults": [
+    {
+      "id": "DVC-01",
+      "result": "PASS",
+      "evidence": "login-ar-desktop.png"
+    },
+    {
+      "id": "DVC-02",
+      "result": "FAIL",
+      "error": "locator.selectOption: Timeout 30000ms exceeded: #demo-role is inside collapsed review details and not visible.",
+      "classification": "Review harness setup defect, not a product behaviour failure",
+      "evidence": "DVC-02-failure.png"
+    }
+  ],
+  "remainingChecks": "DVC-03 through DVC-25 have no completed result captured and are NOT VERIFIED; none count as PASS.",
+  "correction": "Open reviewer controls before selecting the synthetic role; keep normal product login unchanged. Reduce action timeout for the review harness.",
+  "applicationAcceptance": "NOT RUN",
+  "readyForDesignReview": false
+}
