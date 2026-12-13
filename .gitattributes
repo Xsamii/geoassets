@@ -1,0 +1,5 @@
+# Markdown uses intentional two-space line breaks.
+*.md text eol=lf whitespace=-blank-at-eol
+
+# Preserve the client attachment byte-for-byte, including CRLF.
+docs/sources/Client-Answers-Q01-Q22.txt -text whitespace=cr-at-eol

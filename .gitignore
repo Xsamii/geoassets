@@ -1,0 +1,12 @@
+# Generated handover archives; release assets are published separately.
+dist/
+*.zip
+
+# Local files and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.DS_Store
+Thumbs.db
