@@ -57,3 +57,7 @@ User requested a visible map dashboard and Taste design guidance. S-02 now combi
 ## 2026-12-13 — Engineering v0.1 review and Product Design v0.3
 
 SRC-05 permits concurrent engineering/visual review; removed obsolete #97 blockers and retained explicit engineering approval #100 before Implementation. Proposed alternatives, architecture/security/data/OpenAPI/operations/test/delivery specification,40 existing task estimates/dependencies and57 planned TC cases; no application execution. Map centrality refined, reusable design tokens/components documented and exercised on an unrelated RoomBook design specimen. Mandatory-failure exceptions cannot supply completion; intended two-Skill updates preserve pins/licenses. Actual review evidence/unknown costs and estimated effort remain distinct.
+
+## 2026-12-14 — Engineering v0.2: React direction (SRC-06)
+
+User confirms team React experience and prefers separate frontend/backend code for maintenance. React/TypeScript/Vite replaces proposed Razor Pages; ASP.NET Core Web API and domain/database/API behavior retained. Same-origin deployment and existing cookie/CSRF safeguards retained; routing/state/cache/Leaflet lifecycle and test implications documented. Existing estimates remain provisional without invented speed/cost savings; #100 approval still required before Implementation. Prior v0.1 release/evidence preserved.

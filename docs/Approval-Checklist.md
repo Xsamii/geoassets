@@ -45,8 +45,12 @@
 - BA v0.3 معتمد في SRC-04، ومهمته #19 مغلقة؛ متطلباته لم تتغير.
 - لا اعتراض جوهري مبدئي على PD-D01–PD-D08، لكن المراجعة البصرية النهائية ما زالت مفتوحة. Product Design v0.3 للمراجعة؛ #97 لا يحجب الهندسة.
 - [SRC-05](sources/Client-Engineering-Authorization.md) يسمح بـEngineering Planning بالتوازي مع المراجعة البصرية دون انتظار اعتماد التصميم.
-- [Engineering Planning & Technical Specification v0.1](engineering/README.md) مقدم للمراجعة، غير معتمد. #100 OPEN/In Review هو بوابة Implementation الإلزامية.
+- [Engineering Planning & Technical Specification v0.2](engineering/README.md) مقدم للمراجعة، غير معتمد. #100 OPEN/In Review هو بوابة Implementation الإلزامية.
 - لا Implementation حتى اعتماد Business Owner صراحة الإصدار الهندسي وملاحقه وتسوية القرارات اللازمة. قيم السياسات/التقديرات ومصدر الحدود والمزود مقترحة/مفتوحة كما في ED-01–ED-12.
 - لا يسجل استثناء كاجتياز متطلب إلزامي؛ تعديل النطاق الإلزامي يتطلب قرار BO وتحديث BA/AC والتتبع. نجاح الوثائق أو Prototype ليس قبول تطبيق أو موافقة بصرية.
 
 السجل السابق للبوابات محفوظ في releases/commits؛ SRC-05 يغير ترتيب الانتقال ولا يمنح موافقة هندسية أو موافقة نهائية بصرية.
+
+## SRC-06 — frontend direction
+
+14/12/2026: [SRC-06](sources/Client-React-Direction.md) يؤكد خبرة React وتفضيل فصل كود الواجهة والباك. اتُّخذ React/TypeScript اتجاهًا للفرونت في Engineering v0.2؛ لا يعني ذلك اعتماد .NET/DB/الاستضافة أو الدراسة كاملة. #100 ما زال مفتوحًا، وImplementation محجوب حتى الاعتماد الهندسي الصريح.

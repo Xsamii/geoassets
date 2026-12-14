@@ -4,7 +4,7 @@
 
 ## ابدأ المراجعة هنا
 
-1. [Engineering Planning & Technical Specification v0.1](docs/engineering/README.md): التوصية والبدائل، المعمارية، نموذج البيانات، OpenAPI، الأمان والتزامن، التقديرات والمسار الحرج وخطة الاختبارات والتسليم.
+1. [Engineering Planning & Technical Specification v0.2](docs/engineering/README.md): التوصية والبدائل، المعمارية، نموذج البيانات، OpenAPI، الأمان والتزامن، التقديرات والمسار الحرج وخطة الاختبارات والتسليم.
 2. [Product Design v0.3](docs/product-design/README.md): خريطة أكثر مركزية، استغلال الشاشة، و[Design System قابل للنقل](docs/product-design/Design-System.md).
 3. [النموذج التفاعلي](docs/product-design/prototype/index.html): افتحه محليًا دون build/server. بيانات ودخول وخريطة وحفظ تجريبية؛ لا تطبيق حقيقي أو مزود خرائط أو GPS/مسافات مثبتة.
 4. [التقييم والتشغيل الفعلي للتصميم](docs/product-design/Design-Review.md): 37 فحص GeoAssets وفحص specimen لمشروع مختلف، لا اختبارات قبول تطبيق. المراجعة البصرية النهائية مستقلة.
@@ -19,6 +19,6 @@
 
 ## الاعتماد التالي والحزمة
 
-المطلوب مراجعة Engineering v0.1 وقرارات ED-01–ED-12، خصوصًا ملاءمة الفريق/الاستضافة ومصدر حدود السعودية/مزود البلاطات وسياسات الأمان/الاحتفاظ وظروف الأداء. [#97](https://github.com/Xsamii/geoassets/issues/97) مراجعة بصرية مفتوحة لا تحجب الهندسة. [#100](https://github.com/Xsamii/geoassets/issues/100) بوابة الاعتماد الهندسي المفتوحة قبل Implementation. لا خدمات مدفوعة أو نشر تطبيق أو إنشاء قاعدة بيانات تم هنا.
+المطلوب مراجعة Engineering v0.2 وقرارات ED-01–ED-12، خصوصًا ملاءمة الفريق/الاستضافة ومصدر حدود السعودية/مزود البلاطات وسياسات الأمان/الاحتفاظ وظروف الأداء. [#97](https://github.com/Xsamii/geoassets/issues/97) مراجعة بصرية مفتوحة لا تحجب الهندسة. [#100](https://github.com/Xsamii/geoassets/issues/100) بوابة الاعتماد الهندسي المفتوحة قبل Implementation. لا خدمات مدفوعة أو نشر تطبيق أو إنشاء قاعدة بيانات تم هنا.
 
-حزمة المراجعة كاملة في Release engineering-v0.1-review بعد نشرها؛ releases السابقة snapshots تاريخية. المستودع خاص، ويمكن إرسال ZIP للعميل. افتح docs/engineering/README.md أولًا ثم Prototype للمراجعة البصرية. الموافقة على استثناء لا تحول إلزامًا فاشلًا/غير منفذ إلى مكتمل؛ تغيير الإلزام يحتاج قرار نطاق صريح وتحديث BA/AC والتتبع.
+حزمة المراجعة كاملة في Release engineering-v0.2-review بعد نشرها؛ releases السابقة snapshots تاريخية. المستودع خاص، ويمكن إرسال ZIP للعميل. افتح docs/engineering/README.md أولًا ثم Prototype للمراجعة البصرية. الموافقة على استثناء لا تحول إلزامًا فاشلًا/غير منفذ إلى مكتمل؛ تغيير الإلزام يحتاج قرار نطاق صريح وتحديث BA/AC والتتبع.

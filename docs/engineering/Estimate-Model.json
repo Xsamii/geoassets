@@ -1,5 +1,5 @@
 {
-  "scope": "40 existing application-delivery tasks; proposed estimates and dependencies, no implementation authorized",
+  "scope": "40 existing application-delivery tasks; React/API direction in SRC-06; numerical bounds retained provisionally pending staffing/refinement, not measured React productivity",
   "featureEstimates": {
     "F-01": {
       "tasks": 6,
@@ -285,5 +285,5 @@
       }
     }
   },
-  "assumptions": "Day=8h, week=5d; uninterrupted capacity; no holidays/external approval wait; serial work per role, dependencies enforced; heuristic schedule, not optimal or measured; buffer separate."
+  "assumptions": "Day=8h, week=5d; uninterrupted capacity; no holidays/external approval wait; serial work per role, dependencies enforced; heuristic schedule, not optimal or measured; buffer separate. SRC-06 confirms React experience only. Fullstack scenario assumes React and C# capability, not confirmed staffing; retained v0.1 bounds are provisional after the frontend change."
 }

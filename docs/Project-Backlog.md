@@ -118,3 +118,7 @@ SRC-05 allows engineering without Product Design approval. #97 remains visual re
 | Story | State | Tasks / defects |
 |---|---|---|
 | [US-ENG-01: Review the technical solution alongside visual design](https://github.com/Xsamii/geoassets/issues/98) | In Review | [T-ENG-01-01: Prepare Engineering Planning and Technical Specification](https://github.com/Xsamii/geoassets/issues/99) — In Review<br>[T-ENG-01-02: Approve engineering outputs before application implementation](https://github.com/Xsamii/geoassets/issues/100) — In Review |
+
+## SRC-06 — React direction, 14/12/2026
+
+The user confirms React experience and frontend preference. [Engineering v0.2](engineering/README.md) replaces the Razor Pages proposal with React/TypeScript/Vite + ASP.NET Core Web API. Existing40 application Tasks/57 planned cases and all parent-child IDs are preserved; estimates remain provisional pending staffing/refinement. No stage approval or state transition to Implementation was inferred. Source: [SRC-06](sources/Client-React-Direction.md).

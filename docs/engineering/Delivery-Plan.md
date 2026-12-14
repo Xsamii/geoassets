@@ -1,4 +1,4 @@
-# GeoAssets — Delivery, Quality & Estimate Plan v0.1
+# GeoAssets — Delivery, Quality & Estimate Plan v0.2
 
 **Plan only; Implementation BLOCKED by #100.** [SRC-05](../sources/Client-Engineering-Authorization.md) permits Engineering Planning concurrently with visual review, not application delivery. The same 40 application Tasks, 20 application Stories and nine business Epics remain; governance work is separate. No engineering/document check counts as an application test run.
 
@@ -39,7 +39,7 @@ The [estimate model](Estimate-Model.json) is calculated from the Task CSV: sums,
 
 T-09-02-01 → T-01-01-01 → T-03-01-01 → T-02-01-01 → T-05-01-01 → T-06-01-01 → T-06-02-01 → T-09-01-01 → T-09-01-02 → T-09-02-02.
 
-That is not a delivery promise: one engineer cannot work on every parallel branch simultaneously. Resource model for **one fullstack engineer + one QA available full time** gives37.5–59.5 working days before contingency (~7.5–11.9 weeks); a separate **proposed20% risk reserve** yields approximately9–15 weeks. **One fullstack + QA at50%** gives44.5–82 working days (~8.9–16.4 weeks), or11–20 weeks with the same proposed reserve. GIS data approval, hosting procurement, reviewer availability, learning a new stack and real-map performance can add external wait beyond both. Team experience and dates remain unknown.
+That is not a delivery promise: one engineer cannot work on every parallel branch simultaneously. Resource model for **one fullstack engineer + one QA available full time** gives37.5–59.5 working days before contingency (~7.5–11.9 weeks); a separate **proposed20% risk reserve** yields approximately9–15 weeks. **One fullstack + QA at50%** gives44.5–82 working days (~8.9–16.4 weeks), or11–20 weeks with the same proposed reserve. GIS data approval, hosting procurement, reviewer availability, learning a new stack and real-map performance can add external wait beyond both. React experience is confirmed in SRC-06; C# experience, staffing/capacity and dates remain unknown.
 
 For this small system, start with one experienced fullstack engineer and shared QA, increasing QA capacity during integration/acceptance if a shorter date is needed; add a second engineer only if the deadline or skill gap justifies the handoff cost. GIS/BO and operations participation is needed at specified gates; their unmeasured availability is not silently assumed. Approve a calendar after staff/capacity and ED-03 decisions; reestimate after first implemented/verified slice using actual throughput without claiming that AI reduces the estimates automatically.
 
@@ -84,3 +84,9 @@ Release gates after implementation: approved engineering baseline and any change
 Use AI to draft code/tests/migrations/contracts, compare diffs, explain actual failures and automate repeatable checks after approval. Human engineering review concentrates on auth/transactions/SQL spatial units/licensing/API changes and independent expected values. AI-generated SQL/tests must run against real constraints; a plausible explanation is not evidence. Keep generic Skills separated from project bindings; date-sensitive guidance checked against current official sources.
 
 Measure actual start/end intervals, correction counts, tool/runtime when available, review minutes if supplied, token/invoice/currency only from metered data. Estimates above are not actual effort; no savings, productivity multiplier or cost reduction claimed. The [cross-project exercise](../process/evaluations/RoomBook-Transfer-01.md) tests transfer on a different brief with self-review; it is not independent causal proof that Skills or AI save time.
+
+## SRC-06 frontend revision and estimate status
+
+React + TypeScript/Vite replaces Razor Pages in v0.2; backend remains ASP.NET Core Web API. Existing40 Task IDs and57 TC IDs remain. Feature work now includes React components/state/API adapters for frontend owners and services/auth/DB for backend owners, with contract/integration review shared. Fullstack in the estimate model is a hypothetical combined React+C# role, not confirmed staffing. The52.75–90 person-day bounds and9–15/11–20-week scenarios are retained provisional baseline estimates, not a measured React forecast or a claim of zero transition cost/savings. Re-estimate ownership, frontend setup, contract generation and integration after staffing and an approved first slice; approval #100 must review this change. No application or React build executed.
+
+Add component-state checks and client-route refresh/API-404 distinction to existing T-01-01-01/02 and T-09-02-02, filter request identity/cancellation to T-04-02-01/02, and React/Leaflet cleanup/overlap/keyboard cases to T-05-02-01/02. Keep E2E/security/spatial checks on real backend/DB.

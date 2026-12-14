@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GeoAssets Engineering Review Contract",
-    "version": "0.1.0",
-    "description": "Proposed technical specification only, not a running API. BA v0.3 unchanged; engineering approval #100 required before Implementation. All application acceptance NOT RUN. ED policies pending approval. API /api/v1; relative same-origin server. ISO dates/time in transport, DD/MM/YYYY Asia/Riyadh in UI. Input names have explicit canonical validation extensions: trim first then enforce lengths/patterns; these require server validation and are not guaranteed by generic schema validators."
+    "version": "0.2.0",
+    "description": "Proposed technical specification only, not a running API. BA v0.3 unchanged; engineering approval #100 required before Implementation. All application acceptance NOT RUN. ED policies pending approval. API /api/v1; relative same-origin server. ISO dates/time in transport, DD/MM/YYYY Asia/Riyadh in UI. Input names have explicit canonical validation extensions: trim first then enforce lengths/patterns; these require server validation and are not guaranteed by generic schema validators. SRC-06: React/TypeScript SPA consumes the same ASP.NET Core Web API on the same origin; cookie/CSRF/ETag/idempotency behavior unchanged. Version bump identifies engineering-document revision, not a breaking API change."
   },
   "servers": [
     {

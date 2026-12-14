@@ -1,7 +1,7 @@
 {
   "project": "https://github.com/users/Xsamii/projects/1",
   "repository": "https://github.com/Xsamii/geoassets",
-  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.1 In Review in parallel; Implementation gated by #100",
+  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.2 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "gates": {
     "ba": "https://github.com/Xsamii/geoassets/issues/19",
     "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
@@ -2107,7 +2107,7 @@
       "feature": "ENG",
       "phase": "Engineering Planning",
       "parent": "US-ENG-01",
-      "goal": "Review docs/engineering/README.md and linked solution, data model, OpenAPI, 40-task estimates/dependencies and 57 planned acceptance cases. Specifications only; company fit/data licensing and proposed policies identified.",
+      "goal": "Review Engineering v0.2: React/TypeScript frontend and ASP.NET Core Web API separation under SRC-06, with existing data/API behavior, provisional estimates and approval gate #100 retained.",
       "fr": "Approved BA v0.3",
       "ac": "Artifact-specific review; application acceptance remains NOT RUN",
       "dr": "SRC-05 supersedes prior PD-approval-before-engineering transition; BA/DR unchanged",
@@ -2267,6 +2267,8 @@
         "T-PD-03-03"
       ]
     },
-    "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required."
+    "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required.",
+    "technicalDirectionSource": "SRC-06",
+    "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval"
   }
 }

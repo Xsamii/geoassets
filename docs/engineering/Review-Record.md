@@ -1,4 +1,4 @@
-# Engineering v0.1 — review evidence and limits
+# Engineering v0.2 — review evidence and limits
 
 **In Review, not approved.** Study authorized by SRC-05; no app code, migrations, real DB, basemap service, load test or deployment started. Engineering review does not finish any mandatory application criterion.
 
@@ -43,10 +43,18 @@ Measured intervals and missing resource data are in [Time Log](../tracking/Time-
 
 **Owner review still needed:** engineering baseline and ED decisions, final visual review, and later real application verification/acceptance. An approved exception cannot complete a mandatory failed/unrun requirement; explicit BO scope decision with updated specifications/criteria/traceability is required to change scope.
 
-## Current recorded runs
+## v0.1 historical recorded runs
 
 - [Full eight-check artifact review](evidence/ENG-REVIEW-20261213T165114435283Z/report.json):8PASS /0FAIL /0NOT RUN.
 - [Intentional missing-validator report](evidence/ENG-REVIEW-20261213T164919176790Z/report.json):0PASS /0FAIL /1NOT RUN; [observed exit1](evidence/ENG-REVIEW-20261213T164919176790Z/observed-process-outcome.json).
 - [Current real GitHub verification](../backlog/verification.json): inventory/hierarchy/declared source-driven gate rules, not stage acceptance.
 
 For future runs, the harness writes a new timestamped report and preserves previous outcomes. No report overwrites a failed or unrun result as PASS.
+
+## v0.2 change review — SRC-06
+
+React experience and frontend preference are now confirmed by the user. Earlier team-unknown findings above describe v0.1; C# experience, staffing and hosting remain unknown. Updated frontend direction, code/build ownership, same-origin SPA/API routing and cookie/CSRF policy, React state/cache/conflict/Leaflet lifecycle, test subcases and provisional estimate caveats. API paths/components and DB model remain unchanged; only OpenAPI info version/description identify the new review baseline. Earlier reports/source hashes remain historical, not renamed. Prototype/Skill sources were unchanged, so valid existing UI/packaging evidence is reused; no React build or application acceptance run exists.
+
+### v0.2 actual verification
+
+[Current eight-check specification review](evidence/ENG-REVIEW-20261214T073447009981Z/report.json): 8 PASS / 0 FAIL / 0 NOT RUN. This validates revised documents and declarations; no React build, API runtime or app security test executed. Comparing v0.1 and v0.2 OpenAPI paths/components confirms no API behavior/schema change, only info metadata. Existing prototype evidence remains valid for the unchanged HTML/JS sources and does not test React.

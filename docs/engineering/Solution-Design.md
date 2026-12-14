@@ -1,4 +1,4 @@
-# GeoAssets — Solution Design v0.1
+# GeoAssets — Solution Design v0.2
 
 **Proposed / In Review.** تفويض [SRC-05](../sources/Client-Engineering-Authorization.md) يسمح بالدراسة بالتوازي مع التصميم؛ اعتماد #100 إلزامي قبل التنفيذ. مرجع الأعمال [BA v0.3](../../GeoAssets-Business-Analysis-v0.3.md)، [DR](../Decision-Register.md)، [AC](../Acceptance-Criteria.md). اختبارات التطبيق لم تنفذ.
 
@@ -8,11 +8,11 @@
 
 | المجال | البديل | الملاءمة/الكلفة النسبية والسبب |
 |---|---|---|
-| Backend | ASP.NET Core 10 LTS — موصى به | Identity/EF/DI وسياسات وصول واختبارات موحدة؛ مناسب لخدمة نماذج وJSON من host واحد. يلزم فريق قادر على C#؛ لا نعرف خبرته فعليًا |
+| Backend | ASP.NET Core 10 Web API — موصى به | Identity/EF/DI وسياسات وصول ومعاملات وJSON API؛ واجهة React تستهلك العقد دون منطق عرض Razor في الباك. يلزم فريق قادر على C#؛ لم تؤكد خبرته بعد |
 | Backend | NestJS على Node LTS | بديل قوي إذا الفريق TypeScript؛ توحيد لغة العميل والخادم، مع تصميم مماثل للجلسات/المعاملات. خبرة الفريق قد تجعل كلفته أقل من .NET؛ ليس أقل أمانًا تلقائيًا |
 | Backend | Django | مناسب إذا الفريق Python؛ إدارة جاهزة، لكن Admin الافتراضي يجب تقييده لقواعد GeoAssets ولا يستبدل واجهة عربية/خريطة مصممة |
-| Frontend | Razor Pages + TypeScript — موصى به | shell/نماذج من الخادم، تفاعل خريطة وfetch محلي؛ نشر واحد دون state/router مستقلين. endpoints الكتابة منفصلة بصلاحيات فعلية؛ لا حماية على handler غير مدعومة |
-| Frontend | React/Vue SPA + API | مناسب لفريق front متخصص وتجربة تفاعلية أوسع؛ يحتاج عقد حالة/تحميل/أخطاء ورحلة build مستقلة. يظل نشره same-origin ممكنًا؛ لا حاجة لجعله خدمتين |
+| Frontend | Razor Pages + TypeScript — البديل السابق | مناسب للنماذج وhost واحد، لكن خبرة React المؤكدة وتفضيل فصل الكود في SRC-06 يرجحان React هنا؛ سجل v0.1 محفوظ |
+| Frontend | React + TypeScript SPA + ASP.NET Core Web API — الاتجاه الحالي | خبرة الفريق في React مؤكدة؛ فصل UI/components/state عن خدمات C# وعقد API واضح؛ Vite build مستقل ونشر same-origin ممكن. Vue يبقى بديلًا غير مختار |
 | Frontend | Blazor | فريق C# قد يستفيد، لكن Interactive Server يزيد اعتماد الاتصال، وWASM يزيد payload وJS interop للخرائط. لا ميزة مؤكدة هنا تعوض ذلك |
 | Frontend | Next.js SSR | مفيد لتطبيق عام يحتاج SEO/SSR JavaScript؛ لا طلب SEO في نظام داخلي محمي؛ تكلفة runtime إضافي دون قيمة لازمة |
 | DB | PostgreSQL + PostGIS — موصى به | معاملات وفهارس مكانية وبحث وحدود بالمتر داخل DB؛ مفتوح المصدر مع مسؤولية تشغيل/نسخ |
@@ -27,7 +27,7 @@
 | المعرف | الاقتراح | البديل/سبب إعادة النظر | الحالة |
 |---|---|---|---|
 | ED-01 | .NET/ASP.NET/EF Core 10، Npgsql 10 متوافق، Node 24 LTS لأدوات البناء فقط | .NET 11 مستقر حاليًا، لكن 10 LTS أكثر نضجًا؛ كليهما ينتهي دعمه وفق السياسة الحالية في 14/11/2028. لا نعامل 11 كـpreview رغم مهارة مارس القديمة | Proposed |
-| ED-02 | Razor Pages + TS وJSON endpoints من host واحد؛ modular monolith | React/Vue أو Nest إذا مهارات الشركة تبرر التغيير؛ لا اختيار نهائي من عدد المستخدمين وحده | Proposed; team fit unknown |
+| ED-02 | React + TypeScript/Vite للفرونت، وASP.NET Core Web API للباك؛ builds وحدود كود منفصلة ونشر same-origin أولًا | يحل محل توصية Razor Pages وفق SRC-06؛ لا SSR/Node runtime في التشغيل مطلوب، وخبرة backend/تفرغ الفريق تحتاج تحققًا | React direction confirmed in SRC-06; full engineering approval pending |
 | ED-03 | Leaflet 1.9.4 المستقر وPostGIS؛ boundary منفصل معتمد؛ basemap من خدمة الجهة المرخصة أولًا | Leaflet 2 prerelease لا نختاره الآن؛ GEOSA جهة مرشحة للتحقق من المصدر لا ملفًا مرخصًا حصلنا عليه؛ المصدر والترخيص ما زالا مفتوحين | Required decision |
 | ED-04 | صورة واحدة في جدول bytea منفصل مع الأصل في نفس PostgreSQL transaction | private object/file storage يقلل تضخم النسخ لكنه يحتاج اتساق DB/blob وcleanup. راجع تحليل السعة قبل اعتماد DB storage | Proposed; capacity decision |
 | ED-05 | bigint version وETag + معاملات + مفاتيح idempotency + FK/unique | لا auto-merge أو distributed locks أو event sourcing؛ التفاصيل في Data Model وOpenAPI | Proposed |
@@ -45,7 +45,8 @@
 
 ```mermaid
 flowchart LR
-  Browser[Browser: Arabic/English UI + TS map] -->|HTTPS same-origin| Web[ASP.NET Core host: Razor + JSON API]
+  Browser[Browser: React + TypeScript + Leaflet] -->|JSON over HTTPS same-origin| Web[ASP.NET Core Web API: modular backend]
+  Static[React production static build] -->|served by host or reverse proxy| Browser
   Browser -->|Tiles only; no asset records| Tiles[Approved basemap service]
   Web --> Auth[Access: Identity + live session checks]
   Web --> Assets[Assets / categories / query / geography]
@@ -56,7 +57,7 @@ flowchart LR
   DB --> Backup[Encrypted backups + restore exercise]
 ```
 
-وحدات Access / AssetRegister / Geography / Queries / Operations داخل عملية واحدة، services واضحة وDbContext واحد ابتدائيًا. أفعال JSON للكتابة تطبق السياسات في endpoint/service، لا الاعتماد على Razor handler attributes أو hidden controls. لا generic repository فوق EF بلا داعٍ؛ المجال والقواعد في خدمات use-case ذات اختبارات. endpoints لا يقبلون ORM entities مباشرة؛ DTO allowlists تمنع تعديل رقم الأصل وتاريخ التسجيل وحقول الدور غير المصرح بها.
+وحدات Access / AssetRegister / Geography / Queries / Operations داخل عملية واحدة، services واضحة وDbContext واحد ابتدائيًا. أفعال JSON للكتابة تطبق السياسات في endpoint/service؛ client route guards وإخفاء الأزرار في React لإدارة تجربة الاستخدام فقط، وليسا ضمان صلاحية. لا generic repository فوق EF بلا داعٍ؛ المجال والقواعد في خدمات use-case ذات اختبارات. endpoints لا يقبلون ORM entities مباشرة؛ DTO allowlists تمنع تعديل رقم الأصل وتاريخ التسجيل وحقول الدور غير المصرح بها.
 
 SQL وboundary data وpolicy كلها على الخادم. خرائط الطرف الثالث تتلقى طلبات البلاطات/الـIP/النطاق المرئي بحسب المزود؛ لا ترسل أسماء الأصول أو صورها أو ملاحظاتها أو credentials؛ يراجع استخدام المواقع/الـIP وشروط الجهة ضمن اختيار المزود. لا remote geocoding مطلوب. الـtenant غير موجود في النموذج؛ أي بيع لجهات مستقلة تغيير نطاق وأمن وتسعير منفصل.
 
@@ -100,8 +101,26 @@ API filtered match set واحد للقائمة والخريطة، ولا يحو�
 هذه مصادر توصيف قدرات وسياسات، لا إثبات تنفيذ GeoAssets أو قبول قانوني/تشغيلي:
 
 - [Microsoft .NET support](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core): 10 LTS/11 STS مستقران؛ لا نعتمد وصف المهارة القديم لـ11 preview.
-- [Razor Pages](https://learn.microsoft.com/en-us/aspnet/core/razor-pages/?view=aspnetcore-10.0)، [cookie validation](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-10.0)، [CSRF](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0).
+- [React SPA guidance](https://react.dev/learn/build-a-react-app-from-scratch)، [Vite](https://vite.dev/guide/)، [cookie validation](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-10.0)، [CSRF](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0).
 - [PostgreSQL support](https://www.postgresql.org/support/versioning/)، [PostGIS install prerequisites](https://postgis.net/2025/09/PostGIS-3.6.0/)، [Npgsql 10](https://www.npgsql.org/efcore/release-notes/10.0.html)، [spatial mappings](https://www.npgsql.org/efcore/mapping/nts.html).
 - [ST_DWithin geography/metres](https://postgis.net/docs/ST_DWithin.html)، [ST_Covers including boundary](https://postgis.net/docs/ST_Covers.html).
 - [Leaflet stable installation](https://leafletjs.com/download.html)، [MapLibre](https://maplibre.org/maplibre-gl-js/docs/)، [Google pricing model](https://developers.google.com/maps/billing-and-pricing/overview)، [OSMF tiles policy](https://operations.osmfoundation.org/policies/tiles/).
 - [OWASP file upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)، [Node LTS status](https://nodejs.org/en/about/previous-releases)، [GEOSA data services](https://www.geosa.gov.sa/en/Pages/nationalgeospatialplatform.aspx).
+
+## 9. React/frontend–backend separation — SRC-06 revision
+
+خبرة React مؤكدة من المستخدم؛ لا نعامل خبرة C# أو عدد المطورين أو التفرغ كأنها معلومة. الاتجاه React + TypeScript مع Vite، وReact Router للتنقل وTanStack Query للـserver state، بإصدارات مستقرة متوافقة تثبت بعد الاعتماد. لا إنشاء مشروع أو install أو React build الآن. اختيار client SPA يخدم نظامًا داخليًا محميًا بلا متطلبات SEO/SSR؛ يوثق احتياج routing/data fetching الذي لا يوفره build tool وحده.
+
+**حدود الكود المقترحة، وليست مجلدات تطبيق منشأة:** frontend/ لمكونات React والشاشات وAPI client وRTL/LTR؛ backend/ لخدمات C# والتفويض والمعاملات والجغرافيا؛ contracts/ أو نسخة OpenAPI واحدة مصدرًا مشتركًا؛ tests/ بمستويات مناسبة. لا business rules أو أسرار أو SQL داخل مكونات UI. مراجعات frontend/backend مستقلة، وأي تغيير كاسر للعقد يحتاج تحديثًا منسقًا واختبار توافق؛ فصل الكود لا يلغي التكامل.
+
+**النشر:** يبنى React إلى ملفات static ويمكن للـASP.NET host أو reverse proxy تقديمها على نفس HTTPS origin، مع توجيه /api/v1 إلى API؛ لا runtime Node مطلوب للإنتاج لهذا الاختيار. إعادة فتح deep link يجب أن تعيد SPA shell للمسار المعروف، لكن /api/* والأخطاء 401/403/404 تظل JSON ولا تتحول إلى index.html. يمكن لاحقًا فصل pipeline/artifact/host عند وجود حاجة، دون فرض ذلك الآن أو طلب نقل إلى repo ثانٍ.
+
+**التطوير والجلسات:** Vite HTTPS dev proxy إلى API مع إعدادات host/proxy معروفة، دون تعطيل Secure/HttpOnly أو فتح CORS لكل origins. secure cookie والجلسة الحية وCSRF من /auth/csrf ثم X-CSRF-Token تبقى كما في ED-06؛ لا JWT/localStorage token لمجرد استخدام React. كل /api mutation يتحقق على الخادم. 401 يوقف العرض المحمي ويعيد الدخول، و403 يزيل الأفعال غير المخولة؛ يمسح query cache عند الخروج/تبديل الحساب أو فقد الجلسة، ولا يثبت استمرار صلاحية بيانات cached.
+
+**حالة الواجهة والكتابة:** React Router يملك التنقل والسياق المرئي، وTanStack Query يملك responses/loading/error/cache؛ filters المطبقة مصدر واحد للقائمة والخريطة، والمؤشرات global query منفصلة. لا تكرار لنفس server state في مخازن عامة متعددة. mutations بلا automatic retry أو optimistic success؛ تبقى نتيجة unknown حتى التحقق أو replay بنفس Idempotency-Key، و412 يحتفظ بالتعديلات داخل الجلسة ويعرض الأحدث دون auto-merge. query refetch لا يستبدل form draft مفتوحًا، وعمليات append/map chunks تستخدم snapshot واحدًا ولا تخلط نتائج فلتر قديم بالجديد؛ cancel/ignore stale responses حسب query identity. لا persisted query/draft cache أو offline queue جديدة.
+
+**الخريطة:** مكوّن React يعزل Leaflet وlifecycle وتنظيف listeners/layers عند unmount، ولا يعيد بناء كل العلامات مع كل keystroke أو ينقل pointer movement كاملًا إلى state عام. تظل شروط اكتشاف الأصول المتراكبة واكتمال مجموعة النتائج والإتاحة والأداء إلزامية وتحتاج اختبار التطبيق الحقيقي. التصميم الحالي لم يرحّل إلى React؛ إعادة استخدام tokens والقواعد البصرية مقترحة دون ادعاء component library منفذة.
+
+**الاختبارات والتقدير:** فصل checks/build/lint/typecheck للواجهة والباك، وReact component tests لحالات loading/error/form/conflict، ثم contract tests وintegration الحقيقية وPlaywright على التطبيق الكامل؛ لا mocks تثبت صلاحيات DB أو أمتار. أضف deep-link refresh وAPI fallback، stale request cancellation، cache clearing، CSRF وsame-origin cookie، cleanup خريطة React/Leaflet ضمن subcases للـTC الموجودة دون مضاعفة Stories/Tasks. السيناريو السابق Fullstack يفترض شخصًا يستطيع React وC#؛ خبرة React وحدها لا تثبت هذا الافتراض أو تخفض مدة الخطة تلقائيًا.
+
+المصادر المقروءة14/12/2026: [React SPA trade-offs](https://react.dev/learn/build-a-react-app-from-scratch)، [Vite](https://vite.dev/guide/)، [React Router](https://reactrouter.com/start/declarative/installation)، [TanStack Query mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations). لا ننسخ أوامر scaffold الواردة فيها أثناء مرحلة الدراسة.
