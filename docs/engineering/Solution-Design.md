@@ -1,4 +1,4 @@
-# GeoAssets — Solution Design v0.2
+# GeoAssets — Solution Design v0.2.1
 
 **Proposed / In Review.** تفويض [SRC-05](../sources/Client-Engineering-Authorization.md) يسمح بالدراسة بالتوازي مع التصميم؛ اعتماد #100 إلزامي قبل التنفيذ. مرجع الأعمال [BA v0.3](../../GeoAssets-Business-Analysis-v0.3.md)، [DR](../Decision-Register.md)، [AC](../Acceptance-Criteria.md). اختبارات التطبيق لم تنفذ.
 
@@ -15,12 +15,13 @@
 | Frontend | React + TypeScript SPA + ASP.NET Core Web API — الاتجاه الحالي | خبرة الفريق في React مؤكدة؛ فصل UI/components/state عن خدمات C# وعقد API واضح؛ Vite build مستقل ونشر same-origin ممكن. Vue يبقى بديلًا غير مختار |
 | Frontend | Blazor | فريق C# قد يستفيد، لكن Interactive Server يزيد اعتماد الاتصال، وWASM يزيد payload وJS interop للخرائط. لا ميزة مؤكدة هنا تعوض ذلك |
 | Frontend | Next.js SSR | مفيد لتطبيق عام يحتاج SEO/SSR JavaScript؛ لا طلب SEO في نظام داخلي محمي؛ تكلفة runtime إضافي دون قيمة لازمة |
-| DB | PostgreSQL + PostGIS — موصى به | معاملات وفهارس مكانية وبحث وحدود بالمتر داخل DB؛ مفتوح المصدر مع مسؤولية تشغيل/نسخ |
+| DB | PostgreSQL + PostGIS — موصى به | بيانات الأصل وموقعه في مصدر واحد ومعاملة واحدة؛ فحص الحدود والتقارب داخل DB ويقدمه API، دون GIS Server إضافي للنطاق الحالي. مسؤولية التشغيل والنسخ والخريطة الأساسية تبقى قائمة |
 | DB | SQL Server Spatial | بديل جيد إذا هو معيار الشركة وخبرتها؛ تراجع الرخصة وأدوات النشر والدوال المكانية؛ لا اختيار تلقائي بسبب .NET |
 | DB | SQLite / مستندات | ممتاز لاستخدامات أخرى؛ ليس الخيار المفضل لضمانات متعددة الكتّاب، روابط التصنيفات والفحص المكاني المركزي بهذه الدراسة |
 | Maps | Leaflet 1.9.4 — موصى به | نقاط وpopups وtile layers؛ حجم وتعقيد مناسب، مع clustering/Canvas بعد قياس وتحقق التداخل. المكتبة ليست basemap أو ترخيص بيانات |
 | Maps | MapLibre GL JS | WebGL/vector tiles وclustering على طبقة واحدة؛ بديل إذا احتجنا أنماطًا/أعدادًا كثيفة أو استضافة vector جاهزة؛ يلزم فحص خط عربي وأجهزة ضعيفة |
-| Maps | ArcGIS/Google Maps | يدرسان إذا للجهة عقد وخدمات قائمة؛ تكلفة/حصص/شروط منفصلة؛ لا مفتاح مدفوع أو تسجيل billing دون موافقة |
+| GIS platform | Esri ArcGIS Enterprise | منصة خدمات GIS أوسع من امتداد DB؛ تستطيع reference registered data دون نسخها. تدرس قيمتها عند الحاجة إلى خدمات نشر/تحليل/تكامل مؤسسي، مع الرخص والتشغيل؛ لا نفترض تكرار البيانات كعيب ملازم |
+| Basemap service | Google Maps أو خدمة مرخصة أخرى | اختيار مصدر عرض وتغطية وشروط/حصص منفصل عن محرك PostGIS؛ لا مفتاح مدفوع أو تسجيل billing دون موافقة |
 
 ## 2. سجل القرارات الهندسية المقترحة
 
@@ -32,7 +33,7 @@
 | ED-04 | صورة واحدة في جدول bytea منفصل مع الأصل في نفس PostgreSQL transaction | private object/file storage يقلل تضخم النسخ لكنه يحتاج اتساق DB/blob وcleanup. راجع تحليل السعة قبل اعتماد DB storage | Proposed; capacity decision |
 | ED-05 | bigint version وETag + معاملات + مفاتيح idempotency + FK/unique | لا auto-merge أو distributed locks أو event sourcing؛ التفاصيل في Data Model وOpenAPI | Proposed |
 | ED-06 | Identity password hashing وcookie+server ticket store؛ تحقق حساب حي لكل طلب محمي | JWT ذات صلاحيات قديمة لا يحقق FR-06 دون lookup؛ لا SSO/MFA/email/reset self-service مضافة | Proposed security policy |
-| ED-07 | PostgreSQL 18 محدث، PostGIS 3.6.x متوافق في package الاستضافة، GiST وpg_trgm | PostgreSQL 19 أحدث لا يلزم اعتماده قبل توافق الامتدادات/مزود الاستضافة؛ 18 مدعوم حتى نوفمبر2030 | Proposed; install compatibility must be verified |
+| ED-07 | PostgreSQL 18 محدث، PostGIS 3.6.x متوافق في package الاستضافة، GiST وpg_trgm؛ توحيد بيانات الأصل والموقع وتنفيذ المطلوب داخل DB وفق توضيح SRC-07 | لا GIS Server إضافي مطلوب للنطاق الحالي، ولا مقارنة تدعي أن ArcGIS يفرض نسخ البيانات؛ مصدر البلاطات والترخيص ومسؤولية DB وقابلية نقل SQL تبقى مطلوبة. توافق package ما زال يحتاج تحققًا | Proposed; rationale clarified, full G3 approval pending |
 | ED-08 | تشغيل أولي app واحد + DB خاصة + HTTPS reverse proxy + نسخ خارج الجهاز | اختيار VM/managed DB/Windows IIS/Linux وفق الشركة؛ لا نشر أو شراء الآن | Proposed |
 | ED-09 | baseline أداء معلن وقياس end-to-end يتضمن الخريطة؛ لا إسقاط slow samples | يعتمد QA/BO الظروف المقترحة أدناه قبل قياس قبول فعلي | Proposed measurement contract |
 | ED-10 | نسخ يومي مع اقتراح RPO24h/RTO4h وتجربة استعادة، سجلات30يوم | لا SLA أو RPO/RTO معتمدين في BA؛ قد تغيرها الجهة وتكاليفها | Proposed operational targets |
@@ -60,6 +61,27 @@ flowchart LR
 وحدات Access / AssetRegister / Geography / Queries / Operations داخل عملية واحدة، services واضحة وDbContext واحد ابتدائيًا. أفعال JSON للكتابة تطبق السياسات في endpoint/service؛ client route guards وإخفاء الأزرار في React لإدارة تجربة الاستخدام فقط، وليسا ضمان صلاحية. لا generic repository فوق EF بلا داعٍ؛ المجال والقواعد في خدمات use-case ذات اختبارات. endpoints لا يقبلون ORM entities مباشرة؛ DTO allowlists تمنع تعديل رقم الأصل وتاريخ التسجيل وحقول الدور غير المصرح بها.
 
 SQL وboundary data وpolicy كلها على الخادم. خرائط الطرف الثالث تتلقى طلبات البلاطات/الـIP/النطاق المرئي بحسب المزود؛ لا ترسل أسماء الأصول أو صورها أو ملاحظاتها أو credentials؛ يراجع استخدام المواقع/الـIP وشروط الجهة ضمن اختيار المزود. لا remote geocoding مطلوب. الـtenant غير موجود في النموذج؛ أي بيع لجهات مستقلة تغيير نطاق وأمن وتسعير منفصل.
+
+### 3.1 مبرر PostGIS وحدود عدم الحاجة إلى GIS Server — SRC-07
+
+**التوصية للنطاق الحالي:** PostGIS يتيح توحيد بيانات الأعمال والبيانات الجغرافية في مصدر واحد، وتنفيذ العمليات المكانية المطلوبة داخل قاعدة البيانات، مما يقلل الحاجة إلى مكوّن GIS Server إضافي وآليات مزامنة بيانات منفصلة في GeoAssets.
+
+المقصود عمليًا: جدول ASSET يملك بيانات الأصل وعمود الموقع، وتعمل FK/النسخة والمعاملة على نفس السجل. ينفذ الخادم فحص الحدود والتقارب عبر PostGIS، ويرسل API النتائج المصرح بها إلى React/Leaflet. لا نحتاج نسخة مستقلة للأصول في مخزن GIS آخر أو خدمة GIS Server بين API وDB لتنفيذ هذه الوظائف المحددة. امتداد PostGIS يضيف أنواعًا واستعلامات مكانية إلى PostgreSQL. [مرجع OSGeo](https://www.osgeo.org/projects/postgis/)
+
+| النقطة | المعنى الدقيق في الدراسة |
+|---|---|
+| تقليل مكونات GIS التشغيلية | لا نشر لخادم GIS خدمات إضافي ضمن المعمارية المقترحة للحصر بالنقاط وفحص الحدود والقرب. هذا لا يلغي API أو DB، ولا يشترط جمع التطبيق وDB في جهاز واحد؛ التوزيع يقرر وفق الأمن والأداء والتشغيل |
+| مصدر موحد للأصل وموقعه | لا نسخة أعمال جغرافية مستقلة تحتاج مزامنة مع سجل الأصول؛ التعديل يطبق في معاملة DB واحدة. لا نعني انعدام كل نسخ البيانات |
+| النسخ والمشتقات | backup/replica/cache والفهارس وحقول البحث المشتقة، وQuery Snapshots المقترحة سابقًا، تظل استهلاكًا ونسخًا تقنية لها مبررات وسياسات. عبارة «لا تكرار» لا تعتمدها تلقائيًا أو تحسم مراجعتها |
+| حدود المقارنة مع Esri | ArcGIS Enterprise يستطيع تقديم طبقات تشير إلى مصدر البيانات المسجل دون نسخه؛ النشر بنمط copy/hosted مختلف. تكلفة التكرار تعتمد نمط النشر والمعمارية، وليست عيبًا حتميًا في ArcGIS |
+| مصدر خريطة الأساس | PostGIS ليس بمفرده خدمة خريطة أساسية جاهزة أو عقد بلاطات/ترخيص بيانات. اختيار المصدر والتغطية والتسمية العربية وشروط الاستخدام ما زال في ED-03؛ لا نحتاج شراء خدمة تلقائيًا |
+| نمو احتياجات GIS | إذا ظهرت حاجة فعلية إلى نشر خدمات GIS قياسية أو إدارة طبقات وتكاملات/تحليلات مؤسسية إضافية، نقيّم GIS Server/ArcGIS/أداة أخرى مقابل الحاجة. لا نعد أن PostGIS وحده بديل كامل لكل منصة GIS مستقبلية |
+
+**المقارنة العادلة:** PostGIS امتداد قاعدة بيانات مكانية، وArcGIS Enterprise منصة خدمات أوسع؛ نقارن طبقة تخزين/استعلام البيانات منفصلة عن طبقة نشر الخدمات ومصدر البلاطات. في نمط reference registered data تبقى البيانات في مصدرها وتنعكس التعديلات عليه، وفق [توثيق Esri](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/understanding-reference-registered-data-and-copy-all-data.html). لذلك يرجح اختيارنا الحالي **بساطة المكونات وملاءمتها للنطاق**، دون افتراض نسخ بيانات إلزامي لدى البديل أو ادعاء توفير مالي/أداء لم نقسه.
+
+**حد قابلية النقل:** المصدر الموحد لا يجعل تبديل DB Provider شفافًا؛ geography وST_DWithin/ST_Covers وGiST وpg_trgm وأوامر البحث/الهجرة تحتاج بدائل ومقارنة دقة وسلوك وفهارس وأداء في المزود الجديد. نعزل استعلامات الجغرافيا والبحث داخل خدمات البيانات القائمة، ونبقي DTO/API وقواعد الأعمال مستقلة عن أسماء دوال المزود. لا ننفذ أكثر من provider أو نفترض أن EF يحول كل SQL تلقائيًا. أي نقل لاحق يحتاج migration وتحقق الحدود و10m وتطبيع البحث والتزامن والأداء على DB الحقيقية قبل قبول التكافؤ.
+
+التوضيح موثق في [SRC-07](../sources/Client-PostGIS-Rationale.md). هذا سبب هندسي مقترح ومقيد بالنطاق، وليس اختبار أداء أو اعتمادًا لـG3 أو تعديلًا للبيزنس.
 
 ## 4. الأمان والجلسات (FR-01–08؛ AC-01–09،57)
 

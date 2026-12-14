@@ -2,7 +2,7 @@
 
 ## Current stage
 
-BA v0.3 is approved in SRC-04. SRC-05 (docs/sources/Client-Engineering-Authorization.md) authorizes Engineering Planning & Solution Design in parallel with final visual Product Design review; no Product Design approval prerequisite for engineering. Engineering Planning & Technical Specification v0.2 is proposed/In Review. Implementation remains blocked until explicit Business Owner approval of that technical baseline (#100). Read current source/approval records; do not infer visual approval or implementation authorization.
+BA v0.3 is approved in SRC-04. SRC-05 (docs/sources/Client-Engineering-Authorization.md) authorizes Engineering Planning & Solution Design in parallel with final visual Product Design review; no Product Design approval prerequisite for engineering. Engineering Planning & Technical Specification v0.2.1 is proposed/In Review. Implementation remains blocked until explicit Business Owner approval of that technical baseline (#100). Read current source/approval records; do not infer visual approval or implementation authorization.
 
 Static files under docs/product-design/prototype are a synthetic design prototype, not application implementation. Its checks are design-review evidence; all actual application acceptance criteria remain NOT RUN. Missing or failing mandatory checks cannot count as PASS or complete a mandatory requirement. An approved exception cannot change that; mandatory scope changes require explicit Business Owner decision plus updated specifications/AC/traceability.
 

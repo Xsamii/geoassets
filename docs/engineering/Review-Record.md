@@ -1,4 +1,4 @@
-# Engineering v0.2 — review evidence and limits
+# Engineering v0.2.1 — review evidence and limits
 
 **In Review, not approved.** Study authorized by SRC-05; no app code, migrations, real DB, basemap service, load test or deployment started. Engineering review does not finish any mandatory application criterion.
 
@@ -58,3 +58,9 @@ React experience and frontend preference are now confirmed by the user. Earlier 
 ### v0.2 actual verification
 
 [Current eight-check specification review](evidence/ENG-REVIEW-20261214T073447009981Z/report.json): 8 PASS / 0 FAIL / 0 NOT RUN. This validates revised documents and declarations; no React build, API runtime or app security test executed. Comparing v0.1 and v0.2 OpenAPI paths/components confirms no API behavior/schema change, only info metadata. Existing prototype evidence remains valid for the unchanged HTML/JS sources and does not test React.
+
+## v0.2.1 — scoped PostGIS rationale clarification
+
+SRC-07 updates the architecture rationale and comparison: shared authoritative asset/location data and current spatial functions inside PostgreSQL/PostGIS avoid an additional GIS service-server component here. ArcGIS Enterprise can reference registered source data without copying. Basemap supply/licensing, backup/replicas/caches and provider-specific SQL/migration are explicitly distinct. Sources are OSGeo and official Esri documentation linked in Solution Design. This is a document clarification, not an executed topology/performance proof or a completed full ArcGIS/Oracle product evaluation. DB schema/API payloads and behavior, approved BA definitions, Task IDs/estimates and stage approvals remain unchanged. Reuse unchanged earlier contract/prototype/Skill evidence; validate the changed document links and tracking separately.
+
+[Scoped v0.2.1 document check](evidence/ENG-REVIEW-20261214T094004938503Z/report.json): ENG-C03/C05/C07 =3PASS /0FAIL /0NOT RUN. This selected run checks planned traceability, unchanged approved definitions and links; it does not claim execution of the other five checks, app tests or GIS service benchmarks.

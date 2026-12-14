@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-14T07:36:22.181Z",
+  "checkedAt": "2026-12-14T09:40:55.038Z",
   "project": "https://github.com/users/Xsamii/projects/1",
-  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.2 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
+  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.2.1 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "issues": 103,
   "projectItems": 103,
   "types": {
@@ -69,7 +69,8 @@
     },
     "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required.",
     "technicalDirectionSource": "SRC-06",
-    "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval"
+    "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval",
+    "databaseRationaleSource": "SRC-07"
   },
   "errors": [],
   "scope": "Verifies actual GitHub fields/hierarchy/declared blockers and gate states only; does not approve stages or execute application tests. All application acceptance remains NOT RUN."

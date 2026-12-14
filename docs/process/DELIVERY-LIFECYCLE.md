@@ -6,7 +6,7 @@ Reusable rules: [LIFECYCLE-CORE](LIFECYCLE-CORE.md). Project bindings here follo
 |---|---|---|
 | BA v0.3 | Approved | SRC-04; #19 closed; unchanged FR/BR/AC |
 | Product Design v0.3 | In Review | Final visual review #97 remains open and separate from automated DVC checks |
-| Engineering Planning & Technical Specification v0.2 | In Review | SRC-05 authorizes it concurrently; [package](../engineering/README.md), decisions awaiting review |
+| Engineering Planning & Technical Specification v0.2.1 | In Review | SRC-05 authorizes it concurrently; [package](../engineering/README.md), decisions awaiting review |
 | Implementation | Blocked | Requires explicit approval of engineering baseline at #100; no application code/migrations executed |
 | Application acceptance/release | NOT RUN / not ready | All57 mandatory AC remain NOT RUN; design/spec checks do not satisfy them |
 

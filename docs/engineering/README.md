@@ -1,4 +1,4 @@
-# GeoAssets — Engineering Planning & Technical Specification v0.2
+# GeoAssets — Engineering Planning & Technical Specification v0.2.1
 
 **الحالة: In Review، غير معتمد للتنفيذ.** الدراسة مصرح بها في [SRC-05](../sources/Client-Engineering-Authorization.md) بالتوازي مع المراجعة البصرية. BA v0.3 ومتطلبات DR-01–DR-10 ثابتة؛ لا Implementation أو تطبيق/قاعدة بيانات منشأة بهذا التسليم.
 
@@ -35,3 +35,7 @@
 لا أسعار مزود أو فواتير أو وفورات AI أو مدد بشرية مقاسة مختلقة. التقديرات مفصولة عن [الفترات المرصودة](../tracking/Time-Log.csv). المخرجات السابقة محفوظة في commits/releases؛ هذا الإصدار لا يعيد تسمية نجاح Prototype كقبول تطبيق.
 
 **أثر v0.2:** اختيار React لا يغير سلوك الـAPI أو نموذج DB أو BA. التقديرات الرقمية السابقة محفوظة كحدود أولية للمراجعة، وليست قياسًا لسرعة فريق React أو تأكيدًا أن التغيير بلا كلفة. يعاد توزيع/تقدير العمل بعد تحديد فريق frontend/backend والتحقق من أول شريحة تنفيذ مصرح بها. النموذج البصري الحالي ما زال HTML/JS اصطناعيًا، ولم يحوّل إلى تطبيق React.
+
+## توضيح مبرر PostGIS — v0.2.1 / SRC-07
+
+مصدر موحد لبيانات الأصل وموقعه، وعمليات الحدود والتقارب داخل DB يقدمها API، دون GIS Server إضافي للنطاق الحالي. لا نفترض أن ArcGIS Enterprise ينسخ البيانات بالضرورة؛ يمكنه reference registered data. مصدر خريطة الأساس والترخيص يبقى مستقلًا، وbackup/cache/snapshots ليست ملغاة بهذا المبرر. تغيير DB Provider يحتاج مراجعة خصائص PostGIS/pg_trgm وترحيلًا واختبار تكافؤ؛ لا دعم عدة مزودين الآن. التفاصيل والمصادر في [Solution Design](Solution-Design.md) و[قرار التوضيح SRC-07](../sources/Client-PostGIS-Rationale.md). لم تتغير DB/API أو المتطلبات أو التقديرات أو حالة اعتماد G3 بهذا التحديث.

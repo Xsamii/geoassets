@@ -1,0 +1,37 @@
+{
+  "runId": "ENG-REVIEW-20261214T094004938503Z",
+  "started": "2026-12-14T09:40:04.938503+00:00",
+  "finished": "2026-12-14T09:40:05.056776+00:00",
+  "scope": "Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "openapiValidator": "0.7.2",
+  "checks": [
+    {
+      "id": "ENG-C03",
+      "title": "40 existing task/57 planned-case links and no app PASS",
+      "result": "PASS",
+      "elapsedSeconds": 0.0006
+    },
+    {
+      "id": "ENG-C05",
+      "title": "Approved FR/BR/NFR/AC definitions unchanged",
+      "result": "PASS",
+      "elapsedSeconds": 0.0774
+    },
+    {
+      "id": "ENG-C07",
+      "title": "Review-package local links resolve",
+      "result": "PASS",
+      "elapsedSeconds": 0.0298
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "notRun": 0
+  },
+  "applicationAcceptance": "NOT RUN",
+  "engineeringApproval": "PENDING",
+  "visualApproval": "PENDING",
+  "specSha256": "036f5b8eb9a4aa92851ac62bdfddb03ffda3843c1d075c5126665acaafdcf0fb"
+}

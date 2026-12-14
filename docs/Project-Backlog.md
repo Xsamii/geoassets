@@ -122,3 +122,7 @@ SRC-05 allows engineering without Product Design approval. #97 remains visual re
 ## SRC-06 — React direction, 14/12/2026
 
 The user confirms React experience and frontend preference. [Engineering v0.2](engineering/README.md) replaces the Razor Pages proposal with React/TypeScript/Vite + ASP.NET Core Web API. Existing40 application Tasks/57 planned cases and all parent-child IDs are preserved; estimates remain provisional pending staffing/refinement. No stage approval or state transition to Implementation was inferred. Source: [SRC-06](sources/Client-React-Direction.md).
+
+## SRC-07 — PostGIS architecture rationale
+
+[Engineering v0.2.1](engineering/README.md) clarifies one authoritative asset/location source and no extra GIS service-server component for current functions. ArcGIS referenced-data deployment need not copy data. Basemap selection, backup/cache costs and provider-specific migration work remain separate. [Source](sources/Client-PostGIS-Rationale.md). No Task/state/hierarchy or business-scope change; G3/#100 remains open and Implementation blocked.

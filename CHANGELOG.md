@@ -61,3 +61,7 @@ SRC-05 permits concurrent engineering/visual review; removed obsolete #97 blocke
 ## 2026-12-14 — Engineering v0.2: React direction (SRC-06)
 
 User confirms team React experience and prefers separate frontend/backend code for maintenance. React/TypeScript/Vite replaces proposed Razor Pages; ASP.NET Core Web API and domain/database/API behavior retained. Same-origin deployment and existing cookie/CSRF safeguards retained; routing/state/cache/Leaflet lifecycle and test implications documented. Existing estimates remain provisional without invented speed/cost savings; #100 approval still required before Implementation. Prior v0.1 release/evidence preserved.
+
+## 2026-12-14 — Engineering v0.2.1: PostGIS rationale (SRC-07)
+
+Clarify one authoritative asset/location source and in-database spatial operations without an extra GIS service-server for current scope. ArcGIS Enterprise reference-registered-data can avoid copying, so redundancy is not a mandatory disadvantage. Distinguish basemap/licensing, technical copies and physical deployment; note provider-specific migration/testing effort without implementing multiple providers. No DB/API/business scope or approval change.

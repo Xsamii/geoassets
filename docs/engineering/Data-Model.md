@@ -4,6 +4,8 @@
 
 ## 1. العلاقات
 
+**توضيح المصدر الموحد (SRC-07):** ASSET يحفظ بيانات الأصل وموقعه في نفس قاعدة PostgreSQL/PostGIS، وتطبق المعاملة عليهما دون مخزن أصول جغرافي مستقل يحتاج مزامنة. لا يعني ذلك حظر النسخ الاحتياطية أو النسخ المتماثلة أو المشتقات/cache. المقارنة وحدود GIS Server وArcGIS وتغيير DB Provider موضحة في [Solution Design](Solution-Design.md#31-مبرر-postgis-وحدود-عدم-الحاجة-إلى-gis-server--src-07). لا تغيير لحقول/قيود/علاقات هذه المواصفة أو API بهذا التوضيح.
+
 ```mermaid
 erDiagram
     USER ||--o{ AUTH_SESSION : has

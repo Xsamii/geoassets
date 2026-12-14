@@ -1,7 +1,7 @@
 {
   "project": "https://github.com/users/Xsamii/projects/1",
   "repository": "https://github.com/Xsamii/geoassets",
-  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.2 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
+  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.2.1 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "gates": {
     "ba": "https://github.com/Xsamii/geoassets/issues/19",
     "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
@@ -2269,6 +2269,7 @@
     },
     "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required.",
     "technicalDirectionSource": "SRC-06",
-    "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval"
+    "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval",
+    "databaseRationaleSource": "SRC-07"
   }
 }
