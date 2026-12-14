@@ -1,0 +1,42 @@
+{
+  "scope": "Offline deterministic fixture serialization byte counts only; repeated names compress unusually well. Not measured API/DB/browser/memory/network latency or production payload distribution.",
+  "observedAt": "2026-12-14T11:58:26.744286+00:00",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "method": "JSON Schema validated entire fixture against current AssetSearchResult/$defs; UTF8 minified JSON ensure_ascii=False; gzip default level9 mtime0; repeated names",
+  "specSha256": "b62eb437e8bb8787a9f51bb85f581916cae0a13f625068499e337843e4435b43",
+  "measurements": [
+    {
+      "assets": 10000,
+      "fixture": "illustrative-bilingual",
+      "nameUnicodeScalars": 25,
+      "jsonBytes": 2313279,
+      "gzipBytes": 96112,
+      "allItemsContractValidation": "PASS (schema/fixture only)"
+    },
+    {
+      "assets": 10000,
+      "fixture": "maximum-UTF8-name",
+      "nameUnicodeScalars": 100,
+      "jsonBytes": 5973279,
+      "gzipBytes": 130070,
+      "allItemsContractValidation": "PASS (schema/fixture only)"
+    },
+    {
+      "assets": 50000,
+      "fixture": "illustrative-bilingual",
+      "nameUnicodeScalars": 25,
+      "jsonBytes": 11652250,
+      "gzipBytes": 480104,
+      "allItemsContractValidation": "PASS (schema/fixture only)"
+    },
+    {
+      "assets": 50000,
+      "fixture": "maximum-UTF8-name",
+      "nameUnicodeScalars": 100,
+      "jsonBytes": 29952250,
+      "gzipBytes": 651012,
+      "allItemsContractValidation": "PASS (schema/fixture only)"
+    }
+  ],
+  "applicationAcceptance": "NOT RUN"
+}

@@ -1,0 +1,2784 @@
+{
+  "version": "0.3",
+  "status": "Proposed; no app implemented",
+  "method": "../process/TASK-TECHNICAL-SPEC.md",
+  "tasks": [
+    {
+      "taskId": "T-01-01-01",
+      "story": "US-01-01",
+      "feature": "F-01",
+      "issue": "https://github.com/Xsamii/geoassets/issues/21",
+      "work": "Deliver local sign-in and access-denial behaviour",
+      "requirementRefs": "FR-01 FR-04 FR-07 FR-08",
+      "acceptanceRefs": [
+        "AC-01",
+        "AC-07",
+        "AC-09",
+        "AC-56"
+      ],
+      "method": "After G3 create the frontend/backend/test foundation, then Identity login/session/logout and the first integrated sign-in route. Slices: foundation, server access, React route/error handling.",
+      "components": [
+        "Access/Identity",
+        "Live session store",
+        "React sign-in/route guards",
+        "HTTPS proxy/CI"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_auth_csrf",
+        "post__api_v1_auth_login",
+        "get__api_v1_auth_session",
+        "post__api_v1_auth_logout"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Match ASCII usernames without case sensitivity and passwords with case sensitivity. Use Secure/HttpOnly cookies, CSRF and live account checks. No signup, default seed credentials or browser token storage.",
+      "errorsConcurrencyTransaction": "Fail closed on DB outage; rotate ticket on login and revoke on logout. Clear protected client data on401. Keep API401/403/404 as JSON; deep-link refresh may return SPA shell only for known UI routes.",
+      "dependencies": [
+        "T-09-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [
+        "T-01-01-01.a foundation/data or setup",
+        "T-01-01-01.b service/security or checks",
+        "T-01-01-01.c UI/integration/evidence"
+      ],
+      "independentTestExamples": "Changed-case username succeeds; changed-case password fails; stopped user fails; direct viewer write denied; missing CSRF rejected; inspect actual cookies/storage, logout, route refresh and API404.",
+      "plannedCases": [
+        "TC-01",
+        "TC-07",
+        "TC-09",
+        "TC-56"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 3,
+          "high": 7
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-01-01-02",
+      "story": "US-01-01",
+      "feature": "F-01",
+      "issue": "https://github.com/Xsamii/geoassets/issues/22",
+      "work": "Verify credential matching and unauthenticated access",
+      "requirementRefs": "FR-01 FR-04 FR-07 FR-08",
+      "acceptanceRefs": [
+        "AC-01",
+        "AC-07",
+        "AC-09",
+        "AC-56"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Changed-case username succeeds; changed-case password fails; stopped user fails; direct viewer write denied; missing CSRF rejected; inspect actual cookies/storage, logout, route refresh and API404.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Access/Identity",
+        "Live session store",
+        "React sign-in/route guards",
+        "HTTPS proxy/CI"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_auth_csrf",
+        "post__api_v1_auth_login",
+        "get__api_v1_auth_session",
+        "post__api_v1_auth_logout"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Match ASCII usernames without case sensitivity and passwords with case sensitivity. Use Secure/HttpOnly cookies, CSRF and live account checks. No signup, default seed credentials or browser token storage.",
+      "errorsConcurrencyTransaction": "Fail closed on DB outage; rotate ticket on login and revoke on logout. Clear protected client data on401. Keep API401/403/404 as JSON; deep-link refresh may return SPA shell only for known UI routes.",
+      "dependencies": [
+        "T-01-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [
+        "T-01-01-02.a foundation/data or setup",
+        "T-01-01-02.b service/security or checks",
+        "T-01-01-02.c UI/integration/evidence"
+      ],
+      "independentTestExamples": "Changed-case username succeeds; changed-case password fails; stopped user fails; direct viewer write denied; missing CSRF rejected; inspect actual cookies/storage, logout, route refresh and API404.",
+      "plannedCases": [
+        "TC-01",
+        "TC-07",
+        "TC-09",
+        "TC-56"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-01-02-01",
+      "story": "US-01-02",
+      "feature": "F-01",
+      "issue": "https://github.com/Xsamii/geoassets/issues/24",
+      "work": "Deliver account lifecycle and reset workflow",
+      "requirementRefs": "FR-02 FR-03 FR-04",
+      "acceptanceRefs": [
+        "AC-03",
+        "AC-04",
+        "AC-06",
+        "AC-07",
+        "AC-56",
+        "AC-57"
+      ],
+      "method": "Implement allowlisted user create/update/reset DTOs, Identity hashing and React account forms. Preserve immutable username; let an administrator manage other users/passwords.",
+      "components": [
+        "User administration",
+        "Identity hasher",
+        "React users/forms",
+        "Operation outcomes"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_users",
+        "post__api_v1_users",
+        "get__api_v1_users__userId_",
+        "put__api_v1_users__userId_",
+        "post__api_v1_users__userId__password"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Username3–30 allowed ASCII, unique including inactive users; trimmed Full Name1–100 scalars. No DELETE/email/self-service or forced first-login change; reset of self is denied.",
+      "errorsConcurrencyTransaction": "Unique index handles races as409. If-Match rejects stale update/reset as412. Reset increments security version and revokes target sessions atomically with outcome; password-related outcome digest uses keyed HMAC, never plaintext.",
+      "dependencies": [
+        "T-01-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Username2/3/30/31 and forbidden characters; Full Name99/100/101; two case-equivalent concurrent creates yield one; reset old/new passwords and live sessions, including another administrator; inspect sanitized logs.",
+      "plannedCases": [
+        "TC-03",
+        "TC-04",
+        "TC-06",
+        "TC-07",
+        "TC-56",
+        "TC-57"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2,
+          "high": 5
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-01-02-02",
+      "story": "US-01-02",
+      "feature": "F-01",
+      "issue": "https://github.com/Xsamii/geoassets/issues/25",
+      "work": "Verify uniqueness and lifecycle rules",
+      "requirementRefs": "FR-02 FR-03 FR-04",
+      "acceptanceRefs": [
+        "AC-03",
+        "AC-04",
+        "AC-06",
+        "AC-07",
+        "AC-56",
+        "AC-57"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Username2/3/30/31 and forbidden characters; Full Name99/100/101; two case-equivalent concurrent creates yield one; reset old/new passwords and live sessions, including another administrator; inspect sanitized logs.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "User administration",
+        "Identity hasher",
+        "React users/forms",
+        "Operation outcomes"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_users",
+        "post__api_v1_users",
+        "get__api_v1_users__userId_",
+        "put__api_v1_users__userId_",
+        "post__api_v1_users__userId__password"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Username3–30 allowed ASCII, unique including inactive users; trimmed Full Name1–100 scalars. No DELETE/email/self-service or forced first-login change; reset of self is denied.",
+      "errorsConcurrencyTransaction": "Unique index handles races as409. If-Match rejects stale update/reset as412. Reset increments security version and revokes target sessions atomically with outcome; password-related outcome digest uses keyed HMAC, never plaintext.",
+      "dependencies": [
+        "T-01-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Username2/3/30/31 and forbidden characters; Full Name99/100/101; two case-equivalent concurrent creates yield one; reset old/new passwords and live sessions, including another administrator; inspect sanitized logs.",
+      "plannedCases": [
+        "TC-03",
+        "TC-04",
+        "TC-06",
+        "TC-07",
+        "TC-56",
+        "TC-57"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-01-03-01",
+      "story": "US-01-03",
+      "feature": "F-01",
+      "issue": "https://github.com/Xsamii/geoassets/issues/27",
+      "work": "Deliver administrator safeguards and next-request permissions",
+      "requirementRefs": "FR-05 FR-06 FR-07",
+      "acceptanceRefs": [
+        "AC-02",
+        "AC-05",
+        "AC-08",
+        "AC-09"
+      ],
+      "method": "Serialize role/active changes through ADMIN_GUARD, then lock actor/target in fixed UUID order. Reauthorize protected requests and writes against current DB state.",
+      "components": [
+        "Access policies",
+        "Administrator safeguard service",
+        "Account/session locks"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_users__userId_",
+        "put__api_v1_users__userId_",
+        "post__api_v1_users__userId__password",
+        "get__api_v1_auth_session"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Always reject self role/active changes. Keep at least one active administrator. Apply role/disabled changes on the next protected request; UI hiding is not authorization.",
+      "errorsConcurrencyTransaction": "Guard/count/update share one transaction. Writes and revocations use the same actor locks, defining their commit order. Roll back with LAST_ADMIN_REQUIRED or SELF_ACCOUNT_CHANGE_FORBIDDEN; never repair a zero-admin state after commit.",
+      "dependencies": [
+        "T-01-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Two connections/barriers attempt reciprocal administrator deactivation; self changes fail even with other admins; verify next-request demotion/disabled access and a write racing revocation.",
+      "plannedCases": [
+        "TC-02",
+        "TC-05",
+        "TC-08",
+        "TC-09"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2,
+          "high": 5
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1.25
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-01-03-02",
+      "story": "US-01-03",
+      "feature": "F-01",
+      "issue": "https://github.com/Xsamii/geoassets/issues/28",
+      "work": "Verify concurrent administrator changes and active sessions",
+      "requirementRefs": "FR-05 FR-06 FR-07",
+      "acceptanceRefs": [
+        "AC-02",
+        "AC-05",
+        "AC-08",
+        "AC-09"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Two connections/barriers attempt reciprocal administrator deactivation; self changes fail even with other admins; verify next-request demotion/disabled access and a write racing revocation.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Access policies",
+        "Administrator safeguard service",
+        "Account/session locks"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_users__userId_",
+        "put__api_v1_users__userId_",
+        "post__api_v1_users__userId__password",
+        "get__api_v1_auth_session"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Always reject self role/active changes. Keep at least one active administrator. Apply role/disabled changes on the next protected request; UI hiding is not authorization.",
+      "errorsConcurrencyTransaction": "Guard/count/update share one transaction. Writes and revocations use the same actor locks, defining their commit order. Roll back with LAST_ADMIN_REQUIRED or SELF_ACCOUNT_CHANGE_FORBIDDEN; never repair a zero-admin state after commit.",
+      "dependencies": [
+        "T-01-03-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Two connections/barriers attempt reciprocal administrator deactivation; self changes fail even with other admins; verify next-request demotion/disabled access and a write racing revocation.",
+      "plannedCases": [
+        "TC-02",
+        "TC-05",
+        "TC-08",
+        "TC-09"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-02-01-01",
+      "story": "US-02-01",
+      "feature": "F-02",
+      "issue": "https://github.com/Xsamii/geoassets/issues/30",
+      "work": "Deliver asset registration and immutable identifiers",
+      "requirementRefs": "FR-09 FR-10 FR-18 FR-22",
+      "acceptanceRefs": [
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-14"
+      ],
+      "method": "Create an asset use case with server-generated sequence number/UTC registration time, category reference and optional photo. Compose geography checks and DB PhotoStore; invalidate views only after confirmed commit.",
+      "components": [
+        "Asset create service",
+        "React asset form",
+        "ID/time generation",
+        "Geography/PhotoStore/outcome"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_assets",
+        "post__api_v1_nearby_preview",
+        "get__api_v1_operations__key_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Trim name1–100; notes≤1000. Require valid category, one of three conditions and WGS84 point. Photo/notes optional. Reject client writes to number/date/version. Administrator and CSRF required.",
+      "errorsConcurrencyTransaction": "Claim stable idempotency key, category key-share and boundary version; commit asset/photo/outcome atomically. Required proximity failure503 is not an empty result. Persist successful create keys for duplicate prevention. F06 completes proximity composition before the full asset Feature is Done.",
+      "dependencies": [
+        "T-03-01-01",
+        "T-05-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Minimal valid create without photo/notes; duplicate names allowed; scalar boundaries; invalid category/status/point; parallel unique numbers; lost-response replay returns one asset with immutable number/date.",
+      "plannedCases": [
+        "TC-10",
+        "TC-11",
+        "TC-12",
+        "TC-13",
+        "TC-14"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 3,
+          "high": 7
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-02-01-02",
+      "story": "US-02-01",
+      "feature": "F-02",
+      "issue": "https://github.com/Xsamii/geoassets/issues/31",
+      "work": "Verify asset validation and identifier integrity",
+      "requirementRefs": "FR-09 FR-10 FR-18 FR-22",
+      "acceptanceRefs": [
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-14"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Minimal valid create without photo/notes; duplicate names allowed; scalar boundaries; invalid category/status/point; parallel unique numbers; lost-response replay returns one asset with immutable number/date.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Asset create service",
+        "React asset form",
+        "ID/time generation",
+        "Geography/PhotoStore/outcome"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_assets",
+        "post__api_v1_nearby_preview",
+        "get__api_v1_operations__key_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Trim name1–100; notes≤1000. Require valid category, one of three conditions and WGS84 point. Photo/notes optional. Reject client writes to number/date/version. Administrator and CSRF required.",
+      "errorsConcurrencyTransaction": "Claim stable idempotency key, category key-share and boundary version; commit asset/photo/outcome atomically. Required proximity failure503 is not an empty result. Persist successful create keys for duplicate prevention. F06 completes proximity composition before the full asset Feature is Done.",
+      "dependencies": [
+        "T-02-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Minimal valid create without photo/notes; duplicate names allowed; scalar boundaries; invalid category/status/point; parallel unique numbers; lost-response replay returns one asset with immutable number/date.",
+      "plannedCases": [
+        "TC-10",
+        "TC-11",
+        "TC-12",
+        "TC-13",
+        "TC-14"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-02-02-01",
+      "story": "US-02-02",
+      "feature": "F-02",
+      "issue": "https://github.com/Xsamii/geoassets/issues/33",
+      "work": "Deliver asset editing and optional single-photo lifecycle",
+      "requirementRefs": "FR-11 FR-12 FR-15",
+      "acceptanceRefs": [
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-40",
+        "AC-43",
+        "AC-45"
+      ],
+      "method": "Use three reviewable slices under this task: metadata edit; codec/DB PhotoStore lifecycle; explicit React photo choices. PUT carries If-Match and keep/replace/remove; a local preview is not upload success.",
+      "components": [
+        "Asset edit service",
+        "DB PhotoStore adapter",
+        "SkiaSharp validation",
+        "React AssetEditor"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "get__api_v1_assets__assetId__photo",
+        "get__api_v1_operations__key_",
+        "post__api_v1_nearby_preview"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#7-الصورة-والاتساق",
+        "Data-Model.md#8-photo-storage-boundary--ed-04--v03"
+      ],
+      "rulesAndSecurity": "One optional decoded JPEG/PNG up to5,000,000bytes inclusive; reject MIME/signature mismatch. Protected photo reads. Number/date immutable. A condition change creates no maintenance workflow.",
+      "errorsConcurrencyTransaction": "Lock/version-check asset and commit bytes/metadata/outcome together. Failed replacement preserves old bytes.412 retains in-memory edits and requires latest-state review; no merge. Decode/resource failure offers explicit keep/retry/remove; unknown transport outcome cannot be called success.",
+      "dependencies": [
+        "T-01-01-01",
+        "T-03-01-01",
+        "T-02-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [
+        "T-02-02-01.a foundation/data or setup",
+        "T-02-02-01.b service/security or checks",
+        "T-02-02-01.c UI/integration/evidence"
+      ],
+      "independentTestExamples": "Valid JPEG/PNG at4,999,999/5,000,000/5,000,001bytes; spoofed content; failed replacement retains old photo; explicit remove; competing edits412; nonspatial edit during tile outage; changed condition only affects asset/views.",
+      "plannedCases": [
+        "TC-14",
+        "TC-15",
+        "TC-16",
+        "TC-17",
+        "TC-40",
+        "TC-43",
+        "TC-45"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 3,
+          "high": 7
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-02-02-02",
+      "story": "US-02-02",
+      "feature": "F-02",
+      "issue": "https://github.com/Xsamii/geoassets/issues/34",
+      "work": "Verify edit, photo and condition exceptions",
+      "requirementRefs": "FR-11 FR-12 FR-15",
+      "acceptanceRefs": [
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-40",
+        "AC-43",
+        "AC-45"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Valid JPEG/PNG at4,999,999/5,000,000/5,000,001bytes; spoofed content; failed replacement retains old photo; explicit remove; competing edits412; nonspatial edit during tile outage; changed condition only affects asset/views.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Asset edit service",
+        "DB PhotoStore adapter",
+        "SkiaSharp validation",
+        "React AssetEditor"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "get__api_v1_assets__assetId__photo",
+        "get__api_v1_operations__key_",
+        "post__api_v1_nearby_preview"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#7-الصورة-والاتساق",
+        "Data-Model.md#8-photo-storage-boundary--ed-04--v03"
+      ],
+      "rulesAndSecurity": "One optional decoded JPEG/PNG up to5,000,000bytes inclusive; reject MIME/signature mismatch. Protected photo reads. Number/date immutable. A condition change creates no maintenance workflow.",
+      "errorsConcurrencyTransaction": "Lock/version-check asset and commit bytes/metadata/outcome together. Failed replacement preserves old bytes.412 retains in-memory edits and requires latest-state review; no merge. Decode/resource failure offers explicit keep/retry/remove; unknown transport outcome cannot be called success.",
+      "dependencies": [
+        "T-02-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [
+        "T-02-02-02.a foundation/data or setup",
+        "T-02-02-02.b service/security or checks",
+        "T-02-02-02.c UI/integration/evidence"
+      ],
+      "independentTestExamples": "Valid JPEG/PNG at4,999,999/5,000,000/5,000,001bytes; spoofed content; failed replacement retains old photo; explicit remove; competing edits412; nonspatial edit during tile outage; changed condition only affects asset/views.",
+      "plannedCases": [
+        "TC-14",
+        "TC-15",
+        "TC-16",
+        "TC-17",
+        "TC-40",
+        "TC-43",
+        "TC-45"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-02-03-01",
+      "story": "US-02-03",
+      "feature": "F-02",
+      "issue": "https://github.com/Xsamii/geoassets/issues/36",
+      "work": "Deliver confirmed soft deletion and consistent exclusion",
+      "requirementRefs": "FR-13 FR-14",
+      "acceptanceRefs": [
+        "AC-18",
+        "AC-19",
+        "AC-31",
+        "AC-34",
+        "AC-48"
+      ],
+      "method": "Implement confirmed DELETE as soft deletion/version increment; apply active-row predicates to list/search/map/detail/photo/dashboard/proximity. Retain the number/category link; no restore UI.",
+      "components": [
+        "Asset deletion service",
+        "React confirmation",
+        "Active read predicates"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "get__api_v1_assets__assetId__photo",
+        "post__api_v1_asset_queries",
+        "get__api_v1_dashboard",
+        "post__api_v1_nearby_preview",
+        "get__api_v1_operations__key_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Administrator only; no mandatory deletion reason. Cancelling confirmation sends no write. Out-of-service remains active. Deleted assets still prevent category deletion.",
+      "errorsConcurrencyTransaction": "If-Match/row lock/outcome are atomic.412/404 cannot resurrect a row. Lost delete response is recovered via operation outcome. Invalidate clients only after confirmed success.",
+      "dependencies": [
+        "T-01-01-01",
+        "T-03-01-01",
+        "T-02-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Cancel versus confirm; absence from every active read; category linked only to deleted asset still blocked; old PUT after delete rejected; repeated same delete key has one effect.",
+      "plannedCases": [
+        "TC-18",
+        "TC-19",
+        "TC-31",
+        "TC-34",
+        "TC-48"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-02-03-02",
+      "story": "US-02-03",
+      "feature": "F-02",
+      "issue": "https://github.com/Xsamii/geoassets/issues/37",
+      "work": "Verify deletion across views and stale requests",
+      "requirementRefs": "FR-13 FR-14",
+      "acceptanceRefs": [
+        "AC-18",
+        "AC-19",
+        "AC-31",
+        "AC-34",
+        "AC-48"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Cancel versus confirm; absence from every active read; category linked only to deleted asset still blocked; old PUT after delete rejected; repeated same delete key has one effect.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Asset deletion service",
+        "React confirmation",
+        "Active read predicates"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "get__api_v1_assets__assetId__photo",
+        "post__api_v1_asset_queries",
+        "get__api_v1_dashboard",
+        "post__api_v1_nearby_preview",
+        "get__api_v1_operations__key_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Administrator only; no mandatory deletion reason. Cancelling confirmation sends no write. Out-of-service remains active. Deleted assets still prevent category deletion.",
+      "errorsConcurrencyTransaction": "If-Match/row lock/outcome are atomic.412/404 cannot resurrect a row. Lost delete response is recovered via operation outcome. Invalidate clients only after confirmed success.",
+      "dependencies": [
+        "T-02-03-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Cancel versus confirm; absence from every active read; category linked only to deleted asset still blocked; old PUT after delete rejected; repeated same delete key has one effect.",
+      "plannedCases": [
+        "TC-18",
+        "TC-19",
+        "TC-31",
+        "TC-34",
+        "TC-48"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-03-01-01",
+      "story": "US-03-01",
+      "feature": "F-03",
+      "issue": "https://github.com/Xsamii/geoassets/issues/39",
+      "work": "Deliver bilingual category creation and editing",
+      "requirementRefs": "FR-16 FR-18 FR-32",
+      "acceptanceRefs": [
+        "AC-20",
+        "AC-21",
+        "AC-38",
+        "AC-56"
+      ],
+      "method": "Implement flat bilingual category create/edit and a shared current catalogue used by selectors. Store ordinal C-collated unique names per language; assets retain category IDs on rename.",
+      "components": [
+        "Category service",
+        "React category forms/catalogue",
+        "Category FK"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_categories",
+        "post__api_v1_categories",
+        "get__api_v1_categories__categoryId_",
+        "put__api_v1_categories__categoryId_",
+        "delete__api_v1_categories__categoryId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Both names trimmed1–50scalars; no forced character language, search normalization or hierarchy. Administrator writes, authenticated reads.",
+      "errorsConcurrencyTransaction": "Unique constraints arbitrate concurrent names as409; If-Match guards edits as412; data/outcome share transaction. Rename does not copy names into asset records; refresh catalogue after commit.",
+      "dependencies": [
+        "T-01-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "49/50/51scalars, missing/blank and exact duplicates; concurrent inserts; Arabic ة/ه and case differences follow ordinal uniqueness, not search equivalence; referenced assets keep IDs after rename.",
+      "plannedCases": [
+        "TC-20",
+        "TC-21",
+        "TC-38",
+        "TC-56"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 3.5
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-03-01-02",
+      "story": "US-03-01",
+      "feature": "F-03",
+      "issue": "https://github.com/Xsamii/geoassets/issues/40",
+      "work": "Verify names and existing asset references",
+      "requirementRefs": "FR-16 FR-18 FR-32",
+      "acceptanceRefs": [
+        "AC-20",
+        "AC-21",
+        "AC-38",
+        "AC-56"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: 49/50/51scalars, missing/blank and exact duplicates; concurrent inserts; Arabic ة/ه and case differences follow ordinal uniqueness, not search equivalence; referenced assets keep IDs after rename.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Category service",
+        "React category forms/catalogue",
+        "Category FK"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_categories",
+        "post__api_v1_categories",
+        "get__api_v1_categories__categoryId_",
+        "put__api_v1_categories__categoryId_",
+        "delete__api_v1_categories__categoryId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Both names trimmed1–50scalars; no forced character language, search normalization or hierarchy. Administrator writes, authenticated reads.",
+      "errorsConcurrencyTransaction": "Unique constraints arbitrate concurrent names as409; If-Match guards edits as412; data/outcome share transaction. Rename does not copy names into asset records; refresh catalogue after commit.",
+      "dependencies": [
+        "T-03-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "49/50/51scalars, missing/blank and exact duplicates; concurrent inserts; Arabic ة/ه and case differences follow ordinal uniqueness, not search equivalence; referenced assets keep IDs after rename.",
+      "plannedCases": [
+        "TC-20",
+        "TC-21",
+        "TC-38",
+        "TC-56"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-03-02-01",
+      "story": "US-03-02",
+      "feature": "F-03",
+      "issue": "https://github.com/Xsamii/geoassets/issues/42",
+      "work": "Deliver category deletion eligibility and clear rejection",
+      "requirementRefs": "FR-17 FR-18",
+      "acceptanceRefs": [
+        "AC-22",
+        "AC-23"
+      ],
+      "method": "Delete categories through authoritative FK RESTRICT, not a UI count. Map linked-reference failures clearly without auto-moving assets.",
+      "components": [
+        "Category deletion service",
+        "FK exception mapping",
+        "React delete feedback"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_categories__categoryId_",
+        "put__api_v1_categories__categoryId_",
+        "delete__api_v1_categories__categoryId_",
+        "post__api_v1_assets"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Only an entirely unreferenced category can be deleted; active and soft-deleted references both block. Administrator/CSRF/If-Match required.",
+      "errorsConcurrencyTransaction": "Delete row lock and asset-insert FK/key-share serialize through commit. FK conflict409 and stale412 leave consistent links; no dangling category or automatic reassignment.",
+      "dependencies": [
+        "T-01-01-01",
+        "T-03-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Unlinked deletion succeeds; active/deleted-only references reject; two-connection delete versus asset-create race must leave either a referenced category or a rejected asset, never an orphan.",
+      "plannedCases": [
+        "TC-22",
+        "TC-23"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-03-02-02",
+      "story": "US-03-02",
+      "feature": "F-03",
+      "issue": "https://github.com/Xsamii/geoassets/issues/43",
+      "work": "Verify historical references and deletion races",
+      "requirementRefs": "FR-17 FR-18",
+      "acceptanceRefs": [
+        "AC-22",
+        "AC-23"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Unlinked deletion succeeds; active/deleted-only references reject; two-connection delete versus asset-create race must leave either a referenced category or a rejected asset, never an orphan.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Category deletion service",
+        "FK exception mapping",
+        "React delete feedback"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_categories__categoryId_",
+        "put__api_v1_categories__categoryId_",
+        "delete__api_v1_categories__categoryId_",
+        "post__api_v1_assets"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Only an entirely unreferenced category can be deleted; active and soft-deleted references both block. Administrator/CSRF/If-Match required.",
+      "errorsConcurrencyTransaction": "Delete row lock and asset-insert FK/key-share serialize through commit. FK conflict409 and stale412 leave consistent links; no dangling category or automatic reassignment.",
+      "dependencies": [
+        "T-03-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Unlinked deletion succeeds; active/deleted-only references reject; two-connection delete versus asset-create race must leave either a referenced category or a rejected asset, never an orphan.",
+      "plannedCases": [
+        "TC-22",
+        "TC-23"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-04-01-01",
+      "story": "US-04-01",
+      "feature": "F-04",
+      "issue": "https://github.com/Xsamii/geoassets/issues/45",
+      "work": "Deliver approved partial and normalized search",
+      "requirementRefs": "FR-19",
+      "acceptanceRefs": [
+        "AC-24",
+        "AC-25",
+        "AC-26",
+        "AC-41"
+      ],
+      "method": "Implement the documented search-only normalization, transactional derived fields and parameterized literal substring matching. Review pg_trgm index/query plans on the real DB later.",
+      "components": [
+        "Normalization",
+        "Asset query projection",
+        "Derived columns/GIN",
+        "React search"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Name OR number, then AND other filters. English case, approved Arabic groups/diacritics/tatweel only. Escape literal%/_/backslash; preserve source names; exclude deleted rows; authenticated CSRF-protected read POST.",
+      "errorsConcurrencyTransaction": "One statement-consistent SELECT; invalid filter422, dependency failure503, genuine zero results200. Source/derived values update in one transaction. Latest queryId protects client state.",
+      "dependencies": [
+        "T-02-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Independent examples for each Arabic group; Pole/POLE/pole; literal wildcard characters; partial number; deleted/zero results; confirm category uniqueness unchanged; EXPLAIN at10k/50k without assuming an index is used.",
+      "plannedCases": [
+        "TC-24",
+        "TC-25",
+        "TC-26",
+        "TC-41"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-04-01-02",
+      "story": "US-04-01",
+      "feature": "F-04",
+      "issue": "https://github.com/Xsamii/geoassets/issues/46",
+      "work": "Verify a bilingual search example set",
+      "requirementRefs": "FR-19",
+      "acceptanceRefs": [
+        "AC-24",
+        "AC-25",
+        "AC-26",
+        "AC-41"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Independent examples for each Arabic group; Pole/POLE/pole; literal wildcard characters; partial number; deleted/zero results; confirm category uniqueness unchanged; EXPLAIN at10k/50k without assuming an index is used.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Normalization",
+        "Asset query projection",
+        "Derived columns/GIN",
+        "React search"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Name OR number, then AND other filters. English case, approved Arabic groups/diacritics/tatweel only. Escape literal%/_/backslash; preserve source names; exclude deleted rows; authenticated CSRF-protected read POST.",
+      "errorsConcurrencyTransaction": "One statement-consistent SELECT; invalid filter422, dependency failure503, genuine zero results200. Source/derived values update in one transaction. Latest queryId protects client state.",
+      "dependencies": [
+        "T-04-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Independent examples for each Arabic group; Pole/POLE/pole; literal wildcard characters; partial number; deleted/zero results; confirm category uniqueness unchanged; EXPLAIN at10k/50k without assuming an index is used.",
+      "plannedCases": [
+        "TC-24",
+        "TC-25",
+        "TC-26",
+        "TC-41"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-04-02-01",
+      "story": "US-04-02",
+      "feature": "F-04",
+      "issue": "https://github.com/Xsamii/geoassets/issues/48",
+      "work": "Deliver shared list/map filters and date semantics",
+      "requirementRefs": "FR-20 FR-21 FR-33",
+      "acceptanceRefs": [
+        "AC-27",
+        "AC-28",
+        "AC-41"
+      ],
+      "method": "Use one applied-filter state and one complete AssetSearchResult. Convert Riyadh dates to a half-open UTC range; client list pages and map consume the same items/queryId after full response parsing.",
+      "components": [
+        "Query service",
+        "React filter/query state",
+        "List/map dataset adapter",
+        "Riyadh date conversion"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "AND category/status/date/search; inclusive local date endpoints, one-sided ranges allowed, reversed range422. No viewport filtering, silent result cap or stored query snapshot.",
+      "errorsConcurrencyTransaction": "Cancel prior fetch and ignore any old queryId response even if cancellation fails. Incomplete JSON/count mismatch preserves the previous labelled-old dataset. Details are live and can differ from an earlier asOf observation.",
+      "dependencies": [
+        "T-04-01-01",
+        "T-08-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Riyadh midnight/end-of-day; one-sided/reversed ranges; delayed A after B; truncated response; exact map/list ID equality with co-located and zero/all10k matches; complete50k payload with no business cap.",
+      "plannedCases": [
+        "TC-27",
+        "TC-28",
+        "TC-41"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2,
+          "high": 5
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1.25
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-04-02-02",
+      "story": "US-04-02",
+      "feature": "F-04",
+      "issue": "https://github.com/Xsamii/geoassets/issues/49",
+      "work": "Verify combined filters and Riyadh date edges",
+      "requirementRefs": "FR-20 FR-21 FR-33",
+      "acceptanceRefs": [
+        "AC-27",
+        "AC-28",
+        "AC-41"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Riyadh midnight/end-of-day; one-sided/reversed ranges; delayed A after B; truncated response; exact map/list ID equality with co-located and zero/all10k matches; complete50k payload with no business cap.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Query service",
+        "React filter/query state",
+        "List/map dataset adapter",
+        "Riyadh date conversion"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "AND category/status/date/search; inclusive local date endpoints, one-sided ranges allowed, reversed range422. No viewport filtering, silent result cap or stored query snapshot.",
+      "errorsConcurrencyTransaction": "Cancel prior fetch and ignore any old queryId response even if cancellation fails. Incomplete JSON/count mismatch preserves the previous labelled-old dataset. Details are live and can differ from an earlier asOf observation.",
+      "dependencies": [
+        "T-04-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Riyadh midnight/end-of-day; one-sided/reversed ranges; delayed A after B; truncated response; exact map/list ID equality with co-located and zero/all10k matches; complete50k payload with no business cap.",
+      "plannedCases": [
+        "TC-27",
+        "TC-28",
+        "TC-41"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-05-01-01",
+      "story": "US-05-01",
+      "feature": "F-05",
+      "issue": "https://github.com/Xsamii/geoassets/issues/51",
+      "work": "Review map and boundary options then deliver valid location selection",
+      "requirementRefs": "FR-22 FR-23 FR-25",
+      "acceptanceRefs": [
+        "AC-12",
+        "AC-29",
+        "AC-42"
+      ],
+      "method": "Load the pinned reviewed Saudi reference boundary into BOUNDARY_VERSION after G3; implement server ST_Covers and coordinate validation. Add Leaflet point selection and licensed OSM raster configuration; validation does not depend on tiles.",
+      "components": [
+        "Geography service",
+        "Boundary loader/version metadata",
+        "React location picker",
+        "Basemap configuration"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_assets",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "post__api_v1_nearby_preview"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Finite lon/lat in WGS84 with explicit axis order; inside/on reference boundary accepted, outside rejected without buffer. No GPS/user-distance requirement. Keep attribution visible.",
+      "errorsConcurrencyTransaction": "Missing/invalid boundary fails closed503. Capture active boundary version during write. Tile failure keeps search/list/detail available; no create without valid point, but eligible nonspatial edit can continue.",
+      "dependencies": [
+        "T-01-01-01",
+        "T-03-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Real PostGIS inside/on/outside mainland/coast/Farasan fixtures with checksum; swapped axes/NaN rejected; tile failure versus boundary failure distinguished; no paid key. Offline source inspection is not this application test.",
+      "plannedCases": [
+        "TC-12",
+        "TC-29",
+        "TC-42"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2.5,
+          "high": 6
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-05-01-02",
+      "story": "US-05-01",
+      "feature": "F-05",
+      "issue": "https://github.com/Xsamii/geoassets/issues/52",
+      "work": "Verify geographic boundaries and unavailable-map behaviour",
+      "requirementRefs": "FR-22 FR-23 FR-25",
+      "acceptanceRefs": [
+        "AC-12",
+        "AC-29",
+        "AC-42"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Real PostGIS inside/on/outside mainland/coast/Farasan fixtures with checksum; swapped axes/NaN rejected; tile failure versus boundary failure distinguished; no paid key. Offline source inspection is not this application test.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Geography service",
+        "Boundary loader/version metadata",
+        "React location picker",
+        "Basemap configuration"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_assets",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "post__api_v1_nearby_preview"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Finite lon/lat in WGS84 with explicit axis order; inside/on reference boundary accepted, outside rejected without buffer. No GPS/user-distance requirement. Keep attribution visible.",
+      "errorsConcurrencyTransaction": "Missing/invalid boundary fails closed503. Capture active boundary version during write. Tile failure keeps search/list/detail available; no create without valid point, but eligible nonspatial edit can continue.",
+      "dependencies": [
+        "T-05-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Real PostGIS inside/on/outside mainland/coast/Farasan fixtures with checksum; swapped axes/NaN rejected; tile failure versus boundary failure distinguished; no paid key. Offline source inspection is not this application test.",
+      "plannedCases": [
+        "TC-12",
+        "TC-29",
+        "TC-42"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-05-02-01",
+      "story": "US-05-02",
+      "feature": "F-05",
+      "issue": "https://github.com/Xsamii/geoassets/issues/54",
+      "work": "Deliver map browsing and asset detail selection",
+      "requirementRefs": "FR-24 FR-21 FR-15",
+      "acceptanceRefs": [
+        "AC-02",
+        "AC-28",
+        "AC-42",
+        "AC-52"
+      ],
+      "method": "Render complete query items as Canvas markers with status legend, accessible result drawer and explicit member selection for identical points. Fetch live details by asset ID; clean Leaflet listeners/layers on React unmount.",
+      "components": [
+        "React map/results/detail drawer",
+        "Leaflet lifecycle/Canvas",
+        "Shared query adapter"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "get__api_v1_assets__assetId__photo"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Authenticated browse for both roles; status text/icon beyond color; every matched asset reachable, including exact co-location. Global indicators are separate from filters.",
+      "errorsConcurrencyTransaction": "Use latest queryId atomically with list; tiles failing do not erase results. Live detail404 refreshes stale selection; escape popup text. Avoid50k DOM nodes; no silent viewport or first-page substitution.",
+      "dependencies": [
+        "T-02-01-01",
+        "T-05-01-01",
+        "T-04-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Select every co-located member; exact list/map ID set; phone pan/tap versus page scroll; keyboard focus; unmount/remount listener cleanup; tile outage fallback; real visual/device review remains separate.",
+      "plannedCases": [
+        "TC-02",
+        "TC-28",
+        "TC-42",
+        "TC-52"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2.5,
+          "high": 6
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-05-02-02",
+      "story": "US-05-02",
+      "feature": "F-05",
+      "issue": "https://github.com/Xsamii/geoassets/issues/55",
+      "work": "Verify mobile map interaction and map/list fallback",
+      "requirementRefs": "FR-24 FR-21 FR-15",
+      "acceptanceRefs": [
+        "AC-02",
+        "AC-28",
+        "AC-42",
+        "AC-52"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Select every co-located member; exact list/map ID set; phone pan/tap versus page scroll; keyboard focus; unmount/remount listener cleanup; tile outage fallback; real visual/device review remains separate.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "React map/results/detail drawer",
+        "Leaflet lifecycle/Canvas",
+        "Shared query adapter"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "get__api_v1_assets__assetId__photo"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Authenticated browse for both roles; status text/icon beyond color; every matched asset reachable, including exact co-location. Global indicators are separate from filters.",
+      "errorsConcurrencyTransaction": "Use latest queryId atomically with list; tiles failing do not erase results. Live detail404 refreshes stale selection; escape popup text. Avoid50k DOM nodes; no silent viewport or first-page substitution.",
+      "dependencies": [
+        "T-05-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Select every co-located member; exact list/map ID set; phone pan/tap versus page scroll; keyboard focus; unmount/remount listener cleanup; tile outage fallback; real visual/device review remains separate.",
+      "plannedCases": [
+        "TC-02",
+        "TC-28",
+        "TC-42",
+        "TC-52"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-06-01-01",
+      "story": "US-06-01",
+      "feature": "F-06",
+      "issue": "https://github.com/Xsamii/geoassets/issues/57",
+      "work": "Deliver the inclusive 10-metre warning and explicit continuation",
+      "requirementRefs": "FR-26 FR-28",
+      "acceptanceRefs": [
+        "AC-30",
+        "AC-31",
+        "AC-33",
+        "AC-44"
+      ],
+      "method": "Implement parameterized geography ST_DWithin with10.0metres inclusive; preview plus authoritative write-time check. Return candidates and signed payload/actor/version-bound confirmation; explicit continue permits the intended separate asset.",
+      "components": [
+        "Proximity query/service",
+        "Confirmation signing",
+        "Asset save composition",
+        "React warning"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_nearby_preview",
+        "post__api_v1_assets"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Same category/nondeleted only, including out_of_service. Do not require override reason or convert warning into uniqueness prohibition. No integer/degree rounding.",
+      "errorsConcurrencyTransaction": "Recheck in write transaction. Changed candidates/payload or expired token reissues409 warning; unavailable check503 prevents write. Valid confirmed write commits with operation key; no write on warning.",
+      "dependencies": [
+        "T-02-01-01",
+        "T-05-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Independent geodesic9.9/10/10.1m fixtures; different category/deleted excluded, out_of_service included; continue succeeds without reason; token tampering/changed candidates rewarn; check outage not empty200.",
+      "plannedCases": [
+        "TC-30",
+        "TC-31",
+        "TC-33",
+        "TC-44"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2.5,
+          "high": 6
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-06-01-02",
+      "story": "US-06-01",
+      "feature": "F-06",
+      "issue": "https://github.com/Xsamii/geoassets/issues/58",
+      "work": "Verify proximity threshold and inclusion rules",
+      "requirementRefs": "FR-26 FR-28",
+      "acceptanceRefs": [
+        "AC-30",
+        "AC-31",
+        "AC-33",
+        "AC-44"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Independent geodesic9.9/10/10.1m fixtures; different category/deleted excluded, out_of_service included; continue succeeds without reason; token tampering/changed candidates rewarn; check outage not empty200.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Proximity query/service",
+        "Confirmation signing",
+        "Asset save composition",
+        "React warning"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_nearby_preview",
+        "post__api_v1_assets"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Same category/nondeleted only, including out_of_service. Do not require override reason or convert warning into uniqueness prohibition. No integer/degree rounding.",
+      "errorsConcurrencyTransaction": "Recheck in write transaction. Changed candidates/payload or expired token reissues409 warning; unavailable check503 prevents write. Valid confirmed write commits with operation key; no write on warning.",
+      "dependencies": [
+        "T-06-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Independent geodesic9.9/10/10.1m fixtures; different category/deleted excluded, out_of_service included; continue succeeds without reason; token tampering/changed candidates rewarn; check outage not empty200.",
+      "plannedCases": [
+        "TC-30",
+        "TC-31",
+        "TC-33",
+        "TC-44"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-06-02-01",
+      "story": "US-06-02",
+      "feature": "F-06",
+      "issue": "https://github.com/Xsamii/geoassets/issues/60",
+      "work": "Deliver edit-time rechecking and approved check-outage behaviour",
+      "requirementRefs": "FR-27 FR-28 FR-35",
+      "acceptanceRefs": [
+        "AC-32",
+        "AC-44"
+      ],
+      "method": "Compose proximity for edits when point/category changes; exclude the current ID. Preserve allowed nonspatial edit path when saved location remains valid and no required check is unavailable.",
+      "components": [
+        "Edit/proximity orchestration",
+        "React save warning states",
+        "Boundary/current-row validator"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_nearby_preview",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "New category/point drives comparison; exclude self. An unavailable required check blocks save temporarily, preserving inputs; no duplicate reason field.",
+      "errorsConcurrencyTransaction": "Row/version/category locks and authoritative recheck follow Data Model ordering. Candidate change invalidates confirmation, stale edit412 needs explicit latest-state review. Tile outage alone is not proximity outage.",
+      "dependencies": [
+        "T-02-01-01",
+        "T-05-01-01",
+        "T-06-01-01",
+        "T-02-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Self-only yields no warning; changed category picks new peers; changed point rechecks; nonspatial edit during tile failure; failed required check prevents write with retry and no lost input.",
+      "plannedCases": [
+        "TC-32",
+        "TC-44"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2,
+          "high": 5
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1.25
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-06-02-02",
+      "story": "US-06-02",
+      "feature": "F-06",
+      "issue": "https://github.com/Xsamii/geoassets/issues/61",
+      "work": "Verify self-exclusion, changed categories and check failures",
+      "requirementRefs": "FR-27 FR-28 FR-35",
+      "acceptanceRefs": [
+        "AC-32",
+        "AC-44"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Self-only yields no warning; changed category picks new peers; changed point rechecks; nonspatial edit during tile failure; failed required check prevents write with retry and no lost input.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Edit/proximity orchestration",
+        "React save warning states",
+        "Boundary/current-row validator"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_nearby_preview",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "New category/point drives comparison; exclude self. An unavailable required check blocks save temporarily, preserving inputs; no duplicate reason field.",
+      "errorsConcurrencyTransaction": "Row/version/category locks and authoritative recheck follow Data Model ordering. Candidate change invalidates confirmation, stale edit412 needs explicit latest-state review. Tile outage alone is not proximity outage.",
+      "dependencies": [
+        "T-06-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Self-only yields no warning; changed category picks new peers; changed point rechecks; nonspatial edit during tile failure; failed required check prevents write with retry and no lost input.",
+      "plannedCases": [
+        "TC-32",
+        "TC-44"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-07-01-01",
+      "story": "US-07-01",
+      "feature": "F-07",
+      "issue": "https://github.com/Xsamii/geoassets/issues/63",
+      "work": "Deliver global dashboard totals and distributions",
+      "requirementRefs": "FR-29 FR-30",
+      "acceptanceRefs": [
+        "AC-34",
+        "AC-35",
+        "AC-41"
+      ],
+      "method": "Build a global nondeleted aggregation for total/category/condition, returning consistent counts from one SQL statement. Render zero states and existing category labels from the current catalogue.",
+      "components": [
+        "Dashboard query",
+        "React indicator cards/category/status summaries"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_dashboard"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Include all three conditions, exclude soft-deleted assets; both roles read. List filters never alter global totals; no live push/drill-down requirement.",
+      "errorsConcurrencyTransaction": "Single statement/MVCC observation prevents mixed totals; errors503 are not zeros. Refresh on page open/manual refresh or confirmed mutation invalidation, not optimistic writes.",
+      "dependencies": [
+        "T-02-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Known independent counts; category/status sums equal total; zero assets/categories with no active assets; out_of_service included; change/delete then refresh; applied list filter leaves dashboard global.",
+      "plannedCases": [
+        "TC-34",
+        "TC-35",
+        "TC-41"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-07-01-02",
+      "story": "US-07-01",
+      "feature": "F-07",
+      "issue": "https://github.com/Xsamii/geoassets/issues/64",
+      "work": "Verify totals after asset changes and with no records",
+      "requirementRefs": "FR-29 FR-30",
+      "acceptanceRefs": [
+        "AC-34",
+        "AC-35",
+        "AC-41"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Known independent counts; category/status sums equal total; zero assets/categories with no active assets; out_of_service included; change/delete then refresh; applied list filter leaves dashboard global.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Dashboard query",
+        "React indicator cards/category/status summaries"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_dashboard"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Include all three conditions, exclude soft-deleted assets; both roles read. List filters never alter global totals; no live push/drill-down requirement.",
+      "errorsConcurrencyTransaction": "Single statement/MVCC observation prevents mixed totals; errors503 are not zeros. Refresh on page open/manual refresh or confirmed mutation invalidation, not optimistic writes.",
+      "dependencies": [
+        "T-07-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Known independent counts; category/status sums equal total; zero assets/categories with no active assets; out_of_service included; change/delete then refresh; applied list filter leaves dashboard global.",
+      "plannedCases": [
+        "TC-34",
+        "TC-35",
+        "TC-41"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-08-01-01",
+      "story": "US-08-01",
+      "feature": "F-08",
+      "issue": "https://github.com/Xsamii/geoassets/issues/66",
+      "work": "Deliver complete bilingual interface and local preference",
+      "requirementRefs": "FR-31 FR-32",
+      "acceptanceRefs": [
+        "AC-36",
+        "AC-37",
+        "AC-38",
+        "AC-51"
+      ],
+      "method": "Introduce Arabic-default i18n resources and RTL/LTR direction from the first UI slice; store language-only local preference. Bind category label to current locale without translating user-entered name/notes.",
+      "components": [
+        "React i18n/layout",
+        "Reusable design tokens/components",
+        "Category label adapter"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_categories",
+        "post__api_v1_categories",
+        "post__api_v1_asset_queries",
+        "get__api_v1_dashboard"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Translate controls/errors/conditions and accessible names; no account-locale synchronization or content translation. No credentials/protected cache in language storage.",
+      "errorsConcurrencyTransaction": "Invalid/missing preference falls back to Arabic. Locale change must not submit forms or reset applied filters/drafts; API errors use stable codes for localized messages.",
+      "dependencies": [
+        "T-01-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Fresh browser Arabic; English retained on reopen; all major pages/errors in both directions; category changes language but asset name/notes remain exact; keyboard/touch and visible attribution survive RTL.",
+      "plannedCases": [
+        "TC-36",
+        "TC-37",
+        "TC-38",
+        "TC-51"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-08-01-02",
+      "story": "US-08-01",
+      "feature": "F-08",
+      "issue": "https://github.com/Xsamii/geoassets/issues/67",
+      "work": "Verify language coverage and retained choice",
+      "requirementRefs": "FR-31 FR-32",
+      "acceptanceRefs": [
+        "AC-36",
+        "AC-37",
+        "AC-38",
+        "AC-51"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Fresh browser Arabic; English retained on reopen; all major pages/errors in both directions; category changes language but asset name/notes remain exact; keyboard/touch and visible attribution survive RTL.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "React i18n/layout",
+        "Reusable design tokens/components",
+        "Category label adapter"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_categories",
+        "post__api_v1_categories",
+        "post__api_v1_asset_queries",
+        "get__api_v1_dashboard"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Translate controls/errors/conditions and accessible names; no account-locale synchronization or content translation. No credentials/protected cache in language storage.",
+      "errorsConcurrencyTransaction": "Invalid/missing preference falls back to Arabic. Locale change must not submit forms or reset applied filters/drafts; API errors use stable codes for localized messages.",
+      "dependencies": [
+        "T-08-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Fresh browser Arabic; English retained on reopen; all major pages/errors in both directions; category changes language but asset name/notes remain exact; keyboard/touch and visible attribution survive RTL.",
+      "plannedCases": [
+        "TC-36",
+        "TC-37",
+        "TC-38",
+        "TC-51"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-08-02-01",
+      "story": "US-08-02",
+      "feature": "F-08",
+      "issue": "https://github.com/Xsamii/geoassets/issues/69",
+      "work": "Deliver Gregorian Riyadh date presentation",
+      "requirementRefs": "FR-10 FR-33 FR-20",
+      "acceptanceRefs": [
+        "AC-11",
+        "AC-27",
+        "AC-39"
+      ],
+      "method": "Format immutable registeredAt using Gregorian DD/MM/YYYY and Asia/Riyadh, independent of browser timezone. Reuse the filter conversion boundary without string-comparing displayed dates.",
+      "components": [
+        "Date formatter/converter",
+        "React asset detail/list/date inputs"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Registration UTC comes only from server; edit cannot change it. Gregorian format, not browser-locale calendar; one-sided/inclusive filters remain supported.",
+      "errorsConcurrencyTransaction": "Reject invalid date/range as422 field errors rather than normalizing silently. Formatter failure cannot overwrite server timestamps. No client clock used for registration.",
+      "dependencies": [
+        "T-01-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "UTC21:00 Riyadh next-day boundary, month/year transition; browsers in different timezones show same date; edit preserves registeredAt; from/to inclusivity agrees with displayed day.",
+      "plannedCases": [
+        "TC-11",
+        "TC-27",
+        "TC-39"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-08-02-02",
+      "story": "US-08-02",
+      "feature": "F-08",
+      "issue": "https://github.com/Xsamii/geoassets/issues/70",
+      "work": "Verify local-midnight and immutable-date cases",
+      "requirementRefs": "FR-10 FR-33 FR-20",
+      "acceptanceRefs": [
+        "AC-11",
+        "AC-27",
+        "AC-39"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: UTC21:00 Riyadh next-day boundary, month/year transition; browsers in different timezones show same date; edit preserves registeredAt; from/to inclusivity agrees with displayed day.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Date formatter/converter",
+        "React asset detail/list/date inputs"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Registration UTC comes only from server; edit cannot change it. Gregorian format, not browser-locale calendar; one-sided/inclusive filters remain supported.",
+      "errorsConcurrencyTransaction": "Reject invalid date/range as422 field errors rather than normalizing silently. Formatter failure cannot overwrite server timestamps. No client clock used for registration.",
+      "dependencies": [
+        "T-08-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "UTC21:00 Riyadh next-day boundary, month/year transition; browsers in different timezones show same date; edit preserves registeredAt; from/to inclusivity agrees with displayed day.",
+      "plannedCases": [
+        "TC-11",
+        "TC-27",
+        "TC-39"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1,
+          "high": 3
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-09-01-01",
+      "story": "US-09-01",
+      "feature": "F-09",
+      "issue": "https://github.com/Xsamii/geoassets/issues/72",
+      "work": "Deliver approved failure, retry and concurrent-edit behaviour",
+      "requirementRefs": "FR-34 FR-35",
+      "acceptanceRefs": [
+        "AC-17",
+        "AC-42",
+        "AC-43",
+        "AC-44",
+        "AC-45",
+        "AC-46",
+        "AC-47",
+        "AC-48"
+      ],
+      "method": "Complete the common mutation state machine: pending, confirmed, rejected-no-write, unknown; operation lookup/replay, explicit photo choices and stale/latest review. Do not auto-retry with fresh keys or display optimistic success.",
+      "components": [
+        "React command controller",
+        "Outcome API/service",
+        "Asset/photo/conflict workflows"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_operations__key_",
+        "post__api_v1_assets",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "post__api_v1_nearby_preview"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Timeout after send is unknown, not failure. Keep original key/payload; no silent photo removal, auto-merge, resurrection or permission bypass. Clear protected state on lost session.",
+      "errorsConcurrencyTransaction": "Ledger and business write commit together; replay reauthorizes live. Same key/different payload409; missing outcome202unknown may still be in-flight. Distinguish rejected422/409 from lost transport; canonical hash excludes transient confirmation token.",
+      "dependencies": [
+        "T-02-02-01",
+        "T-06-02-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Fault injection before commit and after commit/before response; delayed retry creates one; tampered reused key rejected;412 retains draft; delete/revoke while editor open; image failure plus text changes needs explicit decision.",
+      "plannedCases": [
+        "TC-17",
+        "TC-42",
+        "TC-43",
+        "TC-44",
+        "TC-45",
+        "TC-46",
+        "TC-47",
+        "TC-48"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 2.5,
+          "high": 6
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-09-01-02",
+      "story": "US-09-01",
+      "feature": "F-09",
+      "issue": "https://github.com/Xsamii/geoassets/issues/73",
+      "work": "Verify interruption and concurrency scenarios end to end",
+      "requirementRefs": "FR-34 FR-35",
+      "acceptanceRefs": [
+        "AC-17",
+        "AC-42",
+        "AC-43",
+        "AC-44",
+        "AC-45",
+        "AC-46",
+        "AC-47",
+        "AC-48"
+      ],
+      "method": "Author independent expected fixtures and executable checks for the linked implementation task; inspect persistence/API/browser outcomes, not only helper calls. Reproduce: Fault injection before commit and after commit/before response; delayed retry creates one; tampered reused key rejected;412 retains draft; delete/revoke while editor open; image failure plus text changes needs explicit decision.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "React command controller",
+        "Outcome API/service",
+        "Asset/photo/conflict workflows"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_operations__key_",
+        "post__api_v1_assets",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_",
+        "post__api_v1_nearby_preview"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Timeout after send is unknown, not failure. Keep original key/payload; no silent photo removal, auto-merge, resurrection or permission bypass. Clear protected state on lost session.",
+      "errorsConcurrencyTransaction": "Ledger and business write commit together; replay reauthorizes live. Same key/different payload409; missing outcome202unknown may still be in-flight. Distinguish rejected422/409 from lost transport; canonical hash excludes transient confirmation token.",
+      "dependencies": [
+        "T-09-01-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Fault injection before commit and after commit/before response; delayed retry creates one; tampered reused key rejected;412 retains draft; delete/revoke while editor open; image failure plus text changes needs explicit decision.",
+      "plannedCases": [
+        "TC-17",
+        "TC-42",
+        "TC-43",
+        "TC-44",
+        "TC-45",
+        "TC-46",
+        "TC-47",
+        "TC-48"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.25,
+          "high": 0.75
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-09-02-01",
+      "story": "US-09-02",
+      "feature": "F-09",
+      "issue": "https://github.com/Xsamii/geoassets/issues/75",
+      "work": "Define measurement conditions and operational/security recommendations",
+      "requirementRefs": "FR-36; NFR-01 through NFR-10",
+      "acceptanceRefs": [
+        "AC-49",
+        "AC-50",
+        "AC-51",
+        "AC-52",
+        "AC-53",
+        "AC-54"
+      ],
+      "method": "After G3 establish reproducible build/CI, sanitized logs, HTTPS/session settings and runnable-delivery runbook. Slices: test environment, security/configuration, evidence/release wiring; no infrastructure procurement.",
+      "components": [
+        "Build/CI configuration",
+        "Technical/security logs",
+        "Runnable package/runbook",
+        "Quality ledger"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_auth_session",
+        "get__api_v1_auth_csrf",
+        "get__api_v1_operations__key_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Keep secret/credential/photo/notes data out of logs; least-privilege DB and protected session/CSRF. AC53 requires bounded recommendations, not a new production SLA or purge job.",
+      "errorsConcurrencyTransaction": "Missing mandatory environment/check reports NOT RUN/nonzero; never PASS from absent tools. Preserve failed evidence, link bug/fix/retest and reopen affected readiness. Backup instructions distinguish actual restore result from a runbook.",
+      "dependencies": [],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [
+        "T-09-02-01.a foundation/data or setup",
+        "T-09-02-01.b service/security or checks",
+        "T-09-02-01.c UI/integration/evidence"
+      ],
+      "independentTestExamples": "Check artifact/config/first-admin recovery guidance, actual access/log security, compatibility and accessibility matrix; no mandatory test skipped as PASS. Current engineering scripts cannot replace application tests.",
+      "plannedCases": [
+        "TC-49",
+        "TC-50",
+        "TC-51",
+        "TC-52",
+        "TC-53",
+        "TC-54"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 3,
+          "high": 7
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-09-02-02",
+      "story": "US-09-02",
+      "feature": "F-09",
+      "issue": "https://github.com/Xsamii/geoassets/issues/76",
+      "work": "Execute quality checks and capture acceptance evidence",
+      "requirementRefs": "FR-36; NFR-01 through NFR-10",
+      "acceptanceRefs": [
+        "AC-49",
+        "AC-50",
+        "AC-51",
+        "AC-52",
+        "AC-53",
+        "AC-54"
+      ],
+      "method": "Aggregate every mandatory executed subcase and perform cross-feature security/browser/accessibility/runnable-delivery review. Slices: security/access matrix; browser/device/visual; acceptance evidence and release gate. Automated results cannot supply human visual/UAT approval.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Build/CI configuration",
+        "Technical/security logs",
+        "Runnable package/runbook",
+        "Quality ledger"
+      ],
+      "apiOperationIds": [
+        "get__api_v1_auth_session",
+        "get__api_v1_auth_csrf",
+        "get__api_v1_operations__key_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن"
+      ],
+      "rulesAndSecurity": "Keep secret/credential/photo/notes data out of logs; least-privilege DB and protected session/CSRF. AC53 requires bounded recommendations, not a new production SLA or purge job.",
+      "errorsConcurrencyTransaction": "Missing mandatory environment/check reports NOT RUN/nonzero; never PASS from absent tools. Preserve failed evidence, link bug/fix/retest and reopen affected readiness. Backup instructions distinguish actual restore result from a runbook.",
+      "dependencies": [
+        "T-01-01-02",
+        "T-01-02-02",
+        "T-01-03-02",
+        "T-02-01-02",
+        "T-02-02-02",
+        "T-02-03-02",
+        "T-03-01-02",
+        "T-03-02-02",
+        "T-04-01-02",
+        "T-04-02-02",
+        "T-05-01-02",
+        "T-05-02-02",
+        "T-06-01-02",
+        "T-06-02-02",
+        "T-07-01-02",
+        "T-08-01-02",
+        "T-08-02-02",
+        "T-09-01-02",
+        "T-09-03-02"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [
+        "T-09-02-02.a foundation/data or setup",
+        "T-09-02-02.b service/security or checks",
+        "T-09-02-02.c UI/integration/evidence"
+      ],
+      "independentTestExamples": "Check artifact/config/first-admin recovery guidance, actual access/log security, compatibility and accessibility matrix; no mandatory test skipped as PASS. Current engineering scripts cannot replace application tests.",
+      "plannedCases": [
+        "TC-49",
+        "TC-50",
+        "TC-51",
+        "TC-52",
+        "TC-53",
+        "TC-54"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-09-03-01",
+      "story": "US-09-03",
+      "feature": "F-09",
+      "issue": "https://github.com/Xsamii/geoassets/issues/84",
+      "work": "Document growth rationale and the two measurement scenarios",
+      "requirementRefs": "NFR-03 NFR-11",
+      "acceptanceRefs": [
+        "AC-49",
+        "AC-50",
+        "AC-55"
+      ],
+      "method": "Prepare deterministic50accounts/10kassets and250/50k fixtures, indexes/payload/Canvas profiling and growth rationale. Measure complete page/search later with exact environment/raw samples; no synthetic serialization-to-latency inference.",
+      "components": [
+        "Load fixtures/measurement harness",
+        "Query/index/payload/render profiling",
+        "Growth report"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries",
+        "get__api_v1_dashboard",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Baseline≤3s pages/≤2s search remains. Account count is not simultaneous load. Growth has measurement/documentation, not automatically the baseline threshold or a50k business limit.",
+      "errorsConcurrencyTransaction": "Use local licensed tile fixture for repeatable load tests; no bulk load on OSM. Separate normal real-map timing samples including tiles. Any baseline failure is a linked defect/fix/retest, no cap or waived slow sample.",
+      "dependencies": [],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Cold/warm, zero/few/all matches, Arabic/date filters, co-located points and photo-heavy sensitivity; proposed10active initial/25growth plus sensitivity, exact raw timings/errors/versions; report third-party time and full result readiness.",
+      "plannedCases": [
+        "TC-49",
+        "TC-50",
+        "TC-55"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.5,
+          "high": 1
+        },
+        "machineCheckHours": {
+          "low": 0.25,
+          "high": 1
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    },
+    {
+      "taskId": "T-09-03-02",
+      "story": "US-09-03",
+      "feature": "F-09",
+      "issue": "https://github.com/Xsamii/geoassets/issues/85",
+      "work": "Measure and document initial and larger-size performance",
+      "requirementRefs": "NFR-03 NFR-11",
+      "acceptanceRefs": [
+        "AC-49",
+        "AC-50",
+        "AC-55"
+      ],
+      "method": "Execute the two real-app size scenarios after integrated queries/map are available; save raw latency/payload/memory/error samples, profile failures, fix and retest without relaxing targets. Offline source/payload checks are not load-test evidence.",
+      "components": [
+        "Real PostgreSQL/PostGIS integration fixtures",
+        "API/browser checks",
+        "Acceptance/defect evidence",
+        "Load fixtures/measurement harness",
+        "Query/index/payload/render profiling",
+        "Growth report"
+      ],
+      "apiOperationIds": [
+        "post__api_v1_asset_queries",
+        "get__api_v1_dashboard",
+        "get__api_v1_assets__assetId_",
+        "put__api_v1_assets__assetId_",
+        "delete__api_v1_assets__assetId_"
+      ],
+      "dataReferences": [
+        "Data-Model.md#2-الحقول-والقيود-والفهارس",
+        "Data-Model.md#5-معاملات-الكتابة-والتزامن",
+        "Data-Model.md#3-القراءة-والتاريخ-والبحث",
+        "Data-Model.md#4-الموقع-والتقارب"
+      ],
+      "rulesAndSecurity": "Baseline≤3s pages/≤2s search remains. Account count is not simultaneous load. Growth has measurement/documentation, not automatically the baseline threshold or a50k business limit.",
+      "errorsConcurrencyTransaction": "Use local licensed tile fixture for repeatable load tests; no bulk load on OSM. Separate normal real-map timing samples including tiles. Any baseline failure is a linked defect/fix/retest, no cap or waived slow sample.",
+      "dependencies": [
+        "T-04-02-02",
+        "T-05-02-02",
+        "T-09-03-01"
+      ],
+      "order": "After G3 and all listed predecessor delivery evidence; shared integration blocks Feature completion even if a local slice passes.",
+      "technicalSlices": [],
+      "independentTestExamples": "Cold/warm, zero/few/all matches, Arabic/date filters, co-located points and photo-heavy sensitivity; proposed10active initial/25growth plus sensitivity, exact raw timings/errors/versions; report third-party time and full result readiness.",
+      "plannedCases": [
+        "TC-49",
+        "TC-50",
+        "TC-55"
+      ],
+      "definitionOfDone": "Reviewed change/checks for this task; all task-owned subcases listed in independentTestExamples executed with observed evidence in the real relevant environment (TC IDs are parent references, not full AC ownership); bugs fixed and retested; FR/AC/TC/run/commit links updated. Unrun/failed mandatory scope stays unmet. Parent Feature waits for all integration dependencies and acceptance.",
+      "aiResponsibility": "Draft/review changes and meaningful checks; run authorized automation, inspect failures, fix/retest and update traceability. No approval or PASS invented.",
+      "humanResponsibility": "Approve G3 before coding; review security/transactions/migrations/licenses and independent expectations; perform available physical-device/visual/UAT decisions. Review time is not assumed already spent.",
+      "estimate": {
+        "kind": "AI-assisted forecast; not actual effort",
+        "aiElapsedHours": {
+          "low": 1.5,
+          "high": 4
+        },
+        "humanActiveHours": {
+          "low": 0.75,
+          "high": 1.5
+        },
+        "machineCheckHours": {
+          "low": 0.5,
+          "high": 2
+        },
+        "waiting": "Unknown; approvals/CI capacity/physical devices excluded",
+        "assumptions": "One authoring/review cycle and one bounded fix/retest included; runnable tool access and sequential agent by default; recalibrate first3–5 verified tasks."
+      },
+      "state": "Blocked by G3 #100"
+    }
+  ]
+}

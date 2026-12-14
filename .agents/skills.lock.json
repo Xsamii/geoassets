@@ -121,10 +121,10 @@
       "commit": null,
       "sourceUrl": null,
       "license": "NOASSERTION",
-      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings.",
+      "adaptationNotes": "Original GeoAssets-specific guidance authored for this repository. Does not add a blanket license grant over client materials or change BA approval. Updated for client-approved DR decisions and BA v0.3; phase approval still pending. No upstream files changed. Product Design stage: reusable workflow separated from project business facts; use current external approval/context bindings. SRC-08: references reusable task-spec authoring/review method before authorized implementation; no new scope, gate bypass or extra Skill.",
       "directory": ".agents/skills/geoassets-implementation",
       "files": {
-        ".agents/skills/geoassets-implementation/SKILL.md": "5ff0ed5587a528b3be53f4f416ec75c8df32fc5972df1468087de09c71843c1c"
+        ".agents/skills/geoassets-implementation/SKILL.md": "8330ef25828c8e947552eb79cdb99c604e6a2d10ef39af858f27677d4dba01a8"
       }
     },
     {

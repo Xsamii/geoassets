@@ -16,6 +16,7 @@ for(const i of items){const actual=issues.find(a=>a.id===i.issue.id),pi=projectI
  if(actual.subIssuesSummary.total!==items.filter(x=>x.parent===i.id).length)errors.push('Wrong child count '+i.id);
  if(actual.state!==(i.desiredStatus==='Done'?'CLOSED':'OPEN'))errors.push('Wrong issue state '+i.id);
  if(actual.title!==i.title)errors.push('Wrong current title '+i.id);
+ if(i.technicalSpecification&&!actual.body.includes(i.technicalSpecification))errors.push('Missing current technical specification link '+i.id);
  const values=Object.fromEntries(pi.fieldValues.nodes.filter(x=>x.field?.name).map(x=>[x.field.name,x.name]));
  for(const [field,expected]of Object.entries({'Work item type':i.type,'Feature':i.feature,'Phase':i.phase,'Status':i.desiredStatus}))if(values[field]!==expected)errors.push(`${i.id}: ${field} expected ${expected}, got ${values[field]}`);
  types[i.type]=(types[i.type]||0)+1;states[i.desiredStatus]=(states[i.desiredStatus]||0)+1;

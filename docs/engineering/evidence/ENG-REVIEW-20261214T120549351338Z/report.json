@@ -1,0 +1,95 @@
+{
+  "runId": "ENG-REVIEW-20261214T120549351338Z",
+  "started": "2026-12-14T12:05:49.351338+00:00",
+  "finished": "2026-12-14T12:05:50.279349+00:00",
+  "scope": "Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "openapiValidator": "0.7.2",
+  "checks": [
+    {
+      "id": "ENG-C01",
+      "title": "OpenAPI 3.1 document schema validation, not API execution",
+      "result": "PASS",
+      "elapsedSeconds": 0.527
+    },
+    {
+      "id": "ENG-C02",
+      "title": "Auth/precondition/DTO contract declarations, not security enforcement",
+      "result": "PASS",
+      "elapsedSeconds": 0.0001
+    },
+    {
+      "id": "ENG-C03",
+      "title": "40 existing task/57 planned-case links and no app PASS",
+      "result": "PASS",
+      "elapsedSeconds": 0.0007
+    },
+    {
+      "id": "ENG-C04",
+      "title": "Estimate sums, graph and critical-path arithmetic",
+      "result": "PASS",
+      "elapsedSeconds": 0.0005
+    },
+    {
+      "id": "ENG-C05",
+      "title": "Approved FR/BR/NFR/AC definitions unchanged",
+      "result": "PASS",
+      "elapsedSeconds": 0.0815
+    },
+    {
+      "id": "ENG-C06",
+      "title": "Actual design-review source hashes match current prototypes",
+      "result": "PASS",
+      "elapsedSeconds": 0.0015
+    },
+    {
+      "id": "ENG-C07",
+      "title": "Review-package local links resolve",
+      "result": "PASS",
+      "elapsedSeconds": 0.0182
+    },
+    {
+      "id": "ENG-C08",
+      "title": "Skill inventory and five verifier regressions execute",
+      "result": "PASS",
+      "elapsedSeconds": 0.2803
+    },
+    {
+      "id": "ENG-C09",
+      "title": "All task technical dimensions/references plus missing-dimension negative control",
+      "result": "PASS",
+      "elapsedSeconds": 0.0103
+    },
+    {
+      "id": "ENG-C10",
+      "title": "Pinned boundary/comparison artifact integrity, not application spatial/quality proof",
+      "result": "PASS",
+      "elapsedSeconds": 0.004
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "notRun": 0
+  },
+  "applicationAcceptance": "NOT RUN",
+  "engineeringApproval": "PENDING",
+  "visualApproval": "PENDING",
+  "specSha256": "b62eb437e8bb8787a9f51bb85f581916cae0a13f625068499e337843e4435b43",
+  "reviewSet": "full",
+  "requiredSelectedChecks": 10,
+  "inputSha256": {
+    "scripts/review-engineering-package.py": "3815c26cd38d1b20d4c9ecb53d82a22e42e4e1c38fb42141743f61a5c9b79fef",
+    "docs/engineering/Solution-Design.md": "af6d2bbb270197a51e6cbdb4345c8d112921e182c9e55b005ce0d59e3d6d8699",
+    "docs/engineering/Data-Model.md": "96e34d37a602cdaabc3305e5eba8691c966160cda8728549e0b8e4954c21308b",
+    "docs/engineering/openapi.json": "b62eb437e8bb8787a9f51bb85f581916cae0a13f625068499e337843e4435b43",
+    "docs/engineering/Task-Plan.csv": "39255d3d70c61b713afbe158c2dfb150146aaaff7716a27fd7562d3e5ba904a6",
+    "docs/engineering/Task-Specifications.json": "4d30398df00231292a9a4378372ed04af79627119349008c655d111451719ea5",
+    "docs/engineering/Task-Specifications.md": "7d910311e2c88a3524ec5eb294a4d9fdcd60d51e8082d8d2639fd551a841ec36",
+    "docs/engineering/Estimate-Model.json": "3ac487c909ad37ac0bee3e280e8e94f4e42b2e70bd52d57064a3dd5a23d69b4a",
+    "docs/engineering/Delivery-Plan.md": "d5e878ea4611be5c6e51aa19b9fe464e143114582a9a9a92eb6cd8bdf651605d",
+    "docs/engineering/Geography-and-Storage.md": "36b02aed15b3c9c8ce5e16e112006bdcfc6894af8f1f6dc0cd7ae4a5af03a045",
+    "docs/process/TASK-TECHNICAL-SPEC.md": "e81fcfcc461da7532eb677a47a69faade23e5316746038bb0ecc95b635587dc2",
+    ".agents/skills.lock.json": "a7a915a55ce4788437ea3d838098c6f2f4800a074cdb271a874e30826cd80bff"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Offline fixture/contract defect and retest only, not application failure or acceptance",
+  "observedAt": "2026-12-14T12:06:13.012437+00:00",
+  "initialReport": "query-payload-analysis-initial-invalid.json",
+  "initialStatus": "INVALID as API contract evidence; retained unchanged",
+  "initialPoint": {
+    "longitude": 46.6753,
+    "latitude": 24.7136
+  },
+  "observedSchemaErrors": [
+    "Additional properties are not allowed ('latitude', 'longitude' were unexpected)",
+    "'type' is a required property",
+    "'coordinates' is a required property"
+  ],
+  "correctedPoint": {
+    "type": "Point",
+    "coordinates": [
+      46.6753,
+      24.7136
+    ]
+  },
+  "correctedSchemaValidation": "PASS (fixture only)",
+  "correctedFullDatasetRun": "query-payload-analysis.json",
+  "applicationAcceptance": "NOT RUN"
+}

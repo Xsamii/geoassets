@@ -1,0 +1,8 @@
+{
+  "scope": "Document harness negative invocation; not app test",
+  "command": "review-engineering-package.py --only MISSING_CHECK",
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "Invalid/unknown required check selection; no checks claimed PASS\n",
+  "claim": "Unknown requested check rejected; zero checks claimed PASS"
+}

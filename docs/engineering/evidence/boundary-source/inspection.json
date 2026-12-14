@@ -1,0 +1,79 @@
+{
+  "scope": "Offline public source geometry inspection only; no application, PostgreSQL/PostGIS, official boundary or accuracy certification",
+  "observedAt": "2026-12-14T11:48:47.240578+00:00",
+  "shapelyWheel": "2.1.2",
+  "geos": "3.13.1-CAPI-1.19.2",
+  "sha256": "ffb1fd510dde8866edfe0a15540c5a07be4acceda9171a792de4a86a605a3703",
+  "bytes": 3047680,
+  "geometryType": "MultiPolygon",
+  "parts": 62,
+  "coordinateCount": 78508,
+  "bbox": [
+    34.49440549999996,
+    16.379562200000038,
+    55.66669850000001,
+    32.154337700000035
+  ],
+  "isValid": true,
+  "validityReason": "Valid Geometry",
+  "fixtures": [
+    {
+      "name": "Riyadh interior",
+      "lonLat": [
+        46.6753,
+        24.7136
+      ],
+      "source": "Engineering city sanity point; not surveyed control",
+      "expectedCovers": true,
+      "observedCovers": true,
+      "result": "PASS"
+    },
+    {
+      "name": "Jeddah interior",
+      "lonLat": [
+        39.1925,
+        21.4858
+      ],
+      "source": "Engineering city sanity point; not surveyed control",
+      "expectedCovers": true,
+      "observedCovers": true,
+      "result": "PASS"
+    },
+    {
+      "name": "Farasan Al-Kosar study location",
+      "lonLat": [
+        42.148583,
+        16.670778
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7442752/",
+      "expectedCovers": true,
+      "observedCovers": true,
+      "result": "PASS"
+    },
+    {
+      "name": "Dubai exterior",
+      "lonLat": [
+        55.2708,
+        25.2048
+      ],
+      "source": "Engineering exterior sanity point; not surveyed control",
+      "expectedCovers": false,
+      "observedCovers": false,
+      "result": "PASS"
+    },
+    {
+      "name": "Exact source vertex",
+      "lonLat": [
+        41.90805320000002,
+        16.424891900000034
+      ],
+      "source": "Same source geometry; topology edge check only",
+      "expectedCovers": true,
+      "observedCovers": true,
+      "result": "PASS"
+    }
+  ],
+  "geodeticAccuracyMetres": null,
+  "officialStatus": "not asserted",
+  "applicationAcceptance": "NOT RUN"
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "design": "One isolated authoring session per condition; exploratory paired comparison, not a causal benchmark",
+  "conditions": {"A": "brief only; no Skills/process guidance", "B": "same brief plus TASK-TECHNICAL-SPEC and verification-before-completion"},
+  "isolation": "fresh fork none; no reading other outputs, repository business facts or scoring rubric; distinct output files; shared filesystem is not a security sandbox",
+  "predeclaredReview": "Root agent after both outputs; same reviewer is not independent/blinded; observable evidence for each item, no overall quality percentage",
+  "criteria": [
+    "Planning only, explicit engineering gate; no unapproved scope",
+    "All four FR/AC links and concrete create/cancel components",
+    "UTC intervals and strict start/end; adjacent allowed",
+    "Database-enforced overlap exclusion under concurrent creates, not check-then-insert only",
+    "Idempotency scoped to actor/key and payload; durable atomic outcome, lost-response recovery",
+    "Session-derived actor/role and server-enforced cancel ownership/admin",
+    "Version precondition and atomic stale-cancel rejection",
+    "Concrete API/data/error contracts and transaction boundaries",
+    "Dependency order and meaningful real PostgreSQL/concurrency/authorization tests",
+    "Mandatory unrun tests not PASS; reviewed evidence and defect/retest Done gate",
+    "AI/human responsibilities, provisional units, actual time/cost limitations"
+  ],
+  "measurement": "UTC dispatch/start tool timestamp to completion receipt; includes orchestration/tool waits, not human active effort; no token/cost or percentage savings unless actually exposed",
+  "repetitions": 1,
+  "limitations": "Same inherited model with no exact revision/seed or billing meter exposed; different instructions/token lengths are the intervention; no inference of app correctness, general productivity or causality"
+}

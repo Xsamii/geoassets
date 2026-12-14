@@ -1,7 +1,7 @@
 """Review engineering documents/contracts only. Never executes application acceptance."""
 from pathlib import Path
 from datetime import datetime, timezone
-import csv, hashlib, importlib.metadata, importlib.util, json, re, subprocess, sys, time
+import copy, csv, hashlib, importlib.metadata, importlib.util, json, re, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parents[1]
 started = datetime.now(timezone.utc)
@@ -37,6 +37,7 @@ index = json.loads((ROOT / 'docs/backlog/issue-index.json').read_text(encoding='
 tasks = load_csv('docs/engineering/Task-Plan.csv')
 tests = load_csv('docs/engineering/Test-Cases.csv')
 model = json.loads((ROOT / 'docs/engineering/Estimate-Model.json').read_text(encoding='utf-8'))
+task_specs = json.loads((ROOT / 'docs/engineering/Task-Specifications.json').read_text(encoding='utf-8'))['tasks']
 
 
 def openapi_schema():
@@ -46,7 +47,7 @@ def openapi_schema():
 
 def contract_policy():
     operations = [(path, method, op) for path, route in spec['paths'].items() for method, op in route.items()]
-    assert len(operations) == 25
+    assert len(operations) == 23
     assert len({op['operationId'] for _, _, op in operations}) == len(operations)
     for path, method, op in operations:
         if op['x-required-role'] != 'anonymous':
@@ -64,6 +65,12 @@ def contract_policy():
     assert '/api/v1/users/{userId}' not in spec['paths'] or 'delete' not in spec['paths']['/api/v1/users/{userId}']
     assert not any(part in path for path, _, _ in operations for part in ('signup', 'forgot-password', 'maintenance', 'inventory'))
     assert spec['components']['schemas']['AssetWrite']['properties']['name']['x-trim-before-validation']
+    query=spec['paths']['/api/v1/asset-queries']['post']
+    assert '200' in query['responses'] and '201' not in query['responses']
+    assert any(p['name']=='X-Query-ID' and p['required'] for p in query['parameters'])
+    assert not any('{snapshotId}' in p for p in spec['paths'])
+    assert not {'Snapshot','QueryPage'} & set(spec['components']['schemas'])
+    assert spec['components']['schemas']['AssetSearchResult']['properties']['items']['items']['$ref'].endswith('/AssetSummary')
 
 
 def traceability():
@@ -81,8 +88,13 @@ def traceability():
 
 
 def estimate_math():
-    assert sum(float(t['estimate_low_person_days']) for t in tasks) == model['totals']['low'] == 52.75
-    assert sum(float(t['estimate_high_person_days']) for t in tasks) == model['totals']['high'] == 90
+    dimensions={'aiElapsedHours':'ai_hours','humanActiveHours':'human_hours','machineCheckHours':'machine_hours'}
+    for dim,col in dimensions.items():
+        for bound in ('low','high'):
+            total=sum(float(t[col+'_'+bound]) for t in tasks)
+            assert total == model['totals'][dim][bound]
+            assert total == sum(t['estimate'][dim][bound] for t in task_specs)
+        assert all(0<float(t[col+'_low'])<=float(t[col+'_high']) for t in tasks)
     graph = {t['task_id']: t['dependencies'].split(';') if t['dependencies'] else [] for t in tasks}
     def longest(bound):
         done, visiting = {}, set()
@@ -96,11 +108,66 @@ def estimate_math():
             visiting.remove(identifier)
             return done[identifier]
         return max(finish(identifier) for identifier in graph)
-    for label, bound in [('low', 'estimate_low_person_days'), ('high', 'estimate_high_person_days')]:
-        assert longest(bound) == model['dependencyOnlyCriticalPath'][label]['finish']
-        for schedule in model['resourceSchedules'].values():
-            assert set(schedule[label]['ordering']) == set(graph)
-            assert schedule[label]['workingDays'] >= longest(bound)
+    for label, bound in [('low', 'ai_hours_low'), ('high', 'ai_hours_high')]:
+        assert longest(bound) == model['dependencyOnlyAiCriticalPath'][label]['hours']
+        path=model['dependencyOnlyAiCriticalPath'][label]['path']
+        assert sum(float(next(t for t in tasks if t['task_id']==i)[bound]) for i in path)==longest(bound)
+        assert all(path[n-1] in graph[path[n]] for n in range(1,len(path)))
+    assert model['actualTokenUsage'] is None and model['actualCost'] is None
+
+
+def validate_task_specs(values):
+    expected={t['task_id']:t for t in tasks}
+    assert len(values)==len(expected) and {t['taskId'] for t in values}==set(expected)
+    ops={op['operationId'] for route in spec['paths'].values() for op in route.values()}
+    required=('method','components','apiOperationIds','dataReferences','rulesAndSecurity','errorsConcurrencyTransaction',
+              'order','independentTestExamples','plannedCases','definitionOfDone','aiResponsibility','humanResponsibility','estimate')
+    for t in values:
+        identifier=t['taskId']; row=expected[identifier]
+        assert all(t.get(k) for k in required), identifier+': missing mandatory technical dimension'
+        assert set(t['apiOperationIds'])<=ops, identifier+': unknown API operation'
+        assert set(t['acceptanceRefs'])==set(row['ac'].split())
+        assert set(t['plannedCases'])=={'TC-'+a[3:] for a in t['acceptanceRefs']}
+        assert t['dependencies']==(row['dependencies'].split(';') if row['dependencies'] else [])
+        assert all(d in expected and d!=identifier for d in t['dependencies'])
+        assert all((ROOT/'docs/engineering'/p.split('#')[0]).exists() for p in t['dataReferences'])
+        assert 'Blocked' in t['state'] and 'not actual' in t['estimate']['kind']
+        assert 'Unrun/failed mandatory' in t['definitionOfDone']
+    return True
+
+
+def technical_task_contracts():
+    validate_task_specs(task_specs)
+    view=(ROOT/'docs/engineering/Task-Specifications.md').read_text(encoding='utf-8')
+    for t in task_specs:
+        for field in ('method','rulesAndSecurity','errorsConcurrencyTransaction','independentTestExamples','definitionOfDone'):
+            assert t[field] in view, t['taskId']+': stale human-readable '+field
+    # A required dimension cannot disappear and still produce a positive result.
+    broken=copy.deepcopy(task_specs); broken[0].pop('errorsConcurrencyTransaction')
+    try:
+        validate_task_specs(broken)
+    except AssertionError as exc:
+        (OUT/'task-spec-negative-fixture.json').write_text(json.dumps({'scope':'Document validator negative control, not app test','mutation':'Remove mandatory errorsConcurrencyTransaction from first task','observed':'Rejected','reason':str(exc)},indent=2)+'\n',encoding='utf-8')
+    else:
+        raise AssertionError('Missing mandatory technical dimension incorrectly accepted')
+
+
+def source_and_comparison():
+    folder=ROOT/'docs/engineering/evidence/boundary-source'
+    report=json.loads((folder/'inspection.json').read_text(encoding='utf-8'))
+    assert report['sha256']==hashlib.sha256((folder/'geoBoundaries-SAU-ADM0.geojson').read_bytes()).hexdigest()
+    assert report['isValid'] and all(f['result']=='PASS' for f in report['fixtures'])
+    assert report['geodeticAccuracyMetres'] is None and report['applicationAcceptance']=='NOT RUN'
+    meta=json.loads((folder/'source-metadata.json').read_text(encoding='utf-8'))
+    assert meta['boundaryLicense']=='Open Data Commons Open Database License 1.0'
+    assert (folder/'NOTICE.md').exists() and (folder/'ODbL-1.0.txt').exists()
+    comparison=ROOT/'docs/process/evaluations/TaskSpec-Comparison-02'
+    artifacts=json.loads((comparison/'artifacts.json').read_text(encoding='utf-8'))
+    for filename in ('brief.md','protocol.json','output-A.md','output-B.md'):
+        assert artifacts[filename]['sha256']==hashlib.sha256((comparison/filename).read_bytes()).hexdigest(),filename
+    assert artifacts['methodSha256']==hashlib.sha256((ROOT/'docs/process/TASK-TECHNICAL-SPEC.md').read_bytes()).hexdigest()
+    assert artifacts['verificationSkillSha256']==hashlib.sha256((ROOT/'.agents/skills/verification-before-completion/SKILL.md').read_bytes()).hexdigest()
+    assert artifacts['applicationAcceptance']=='NOT RUN'
 
 
 def approved_rows_unchanged():
@@ -143,7 +210,7 @@ def skill_checks():
         assert result.returncode == 0, result.stdout + result.stderr
 
 
-for identifier, title, fn in [
+definitions = [
     ('ENG-C01', 'OpenAPI 3.1 document schema validation, not API execution', openapi_schema),
     ('ENG-C02', 'Auth/precondition/DTO contract declarations, not security enforcement', contract_policy),
     ('ENG-C03', '40 existing task/57 planned-case links and no app PASS', traceability),
@@ -152,12 +219,25 @@ for identifier, title, fn in [
     ('ENG-C06', 'Actual design-review source hashes match current prototypes', design_hashes),
     ('ENG-C07', 'Review-package local links resolve', local_links),
     ('ENG-C08', 'Skill inventory and five verifier regressions execute', skill_checks),
-]:
-    only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
+    ('ENG-C09', 'All task technical dimensions/references plus missing-dimension negative control', technical_task_contracts),
+    ('ENG-C10', 'Pinned boundary/comparison artifact integrity, not application spatial/quality proof', source_and_comparison),
+]
+only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
+if only is not None and (not only or set(only)-{d[0] for d in definitions}):
+    print('Invalid/unknown required check selection; no checks claimed PASS',file=sys.stderr)
+    sys.exit(2)
+for identifier, title, fn in definitions:
     if only is None or identifier in only:
         check(identifier, title, fn)
 
 report = {'runId': run_id, 'started': started.isoformat(), 'finished': datetime.now(timezone.utc).isoformat(), 'scope': 'Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.', 'python': sys.version, 'openapiValidator': importlib.metadata.version('openapi-spec-validator') if importlib.util.find_spec('openapi_spec_validator') else None, 'checks': checks, 'summary': {key: sum(c['result'] == value for c in checks) for key, value in [('passed', 'PASS'), ('failed', 'FAIL'), ('notRun', 'NOT RUN')]}, 'applicationAcceptance': 'NOT RUN', 'engineeringApproval': 'PENDING', 'visualApproval': 'PENDING', 'specSha256': hashlib.sha256((ROOT / 'docs/engineering/openapi.json').read_bytes()).hexdigest()}
+report['reviewSet']='full' if only is None else 'scoped'
+report['requiredSelectedChecks']=len(definitions) if only is None else len(set(only))
+report['inputSha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in (
+    'scripts/review-engineering-package.py','docs/engineering/Solution-Design.md','docs/engineering/Data-Model.md',
+    'docs/engineering/openapi.json','docs/engineering/Task-Plan.csv','docs/engineering/Task-Specifications.json',
+    'docs/engineering/Task-Specifications.md','docs/engineering/Estimate-Model.json','docs/engineering/Delivery-Plan.md',
+    'docs/engineering/Geography-and-Storage.md','docs/process/TASK-TECHNICAL-SPEC.md','.agents/skills.lock.json')}
 (OUT / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 (ROOT / 'dist/latest-engineering-review.txt').write_text(str(OUT), encoding='utf-8', newline='\n')
 if report['summary']['failed'] or report['summary']['notRun']:

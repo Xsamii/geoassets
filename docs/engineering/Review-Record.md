@@ -1,4 +1,28 @@
-# Engineering v0.2.1 — review evidence and limits
+# Engineering v0.3 — review evidence and limits
+
+## Current SRC-08 readiness review
+
+[Full ten-check document review](evidence/ENG-REVIEW-20261214T120549351338Z/report.json): **10 PASS /0 FAIL /0 NOT RUN**, exit0. Checks cover formal OpenAPI3.1,23 declared API operations/auth/preconditions, unchanged57 approved AC and40 task links, separate AI/human/machine estimate arithmetic/DAG, unchanged actual prototype hashes, local links, seven Skills/38files/five verifier regressions, every task's mandatory technical dimensions/references, and pinned boundary/comparison artifact hashes. These are **document/fixture checks, not app/DB/security/load/visual acceptance**. G3/#100 remains PENDING; application AC remain NOT RUN.
+
+The [negative task-spec control](evidence/ENG-REVIEW-20261214T120549351338Z/task-spec-negative-fixture.json) actually removed mandatory error/concurrency/transaction detail from one specification and observed rejection. It does not call that incomplete specification PASS. Earlier missing-validator NOT RUN/exit1 evidence below is retained, not overwritten.
+
+### Findings corrected during this review
+
+| Finding / classification | Correction and observed evidence |
+|---|---|
+| Incomplete engineering output: no full Oracle comparison, image provider decision, task methods or AI operating model | Completed [SRC-08 item matrix](G3-Readiness-Review.md), task register and AI-assisted plan; no business rules changed or application Tasks closed |
+| Excess persisted search state / proposed design complexity | Removed QUERY_SNAPSHOT and two chunk/page endpoints; one complete response with queryId, count/array consistency and atomic list/map application.23 operations validate; real performance remains NOT RUN |
+| Initial payload fixture used longitude/latitude object instead of contracted GeoJSON Point / review-tool fixture defect | [Initial byte report](evidence/query-payload-analysis-initial-invalid.json) and [observed rejection/retest](evidence/query-payload-fixture-review.json) retained, **invalid as contract evidence**. Corrected to type/coordinates; [final run](evidence/query-payload-analysis.json) schema-validates every item in all four10k/50k fixtures before measuring bytes. No application defect or latency PASS inferred |
+| NumPy wheel download timed out/file-lock error in temporary source-review tooling / environment fault | No geometry PASS inferred from unavailable Python bindings. Installed Shapely wheel without dependencies and used its GEOS C API directly; [actual inspection](evidence/boundary-source/inspection.json) records GEOS3.13.1 and5limited topology/coverage sanity checks. Does not prove PostGIS/app execution or official metric accuracy |
+| with/without-Skill evidence previously absent | Two authorized isolated task-spec sessions, frozen brief/rubric and raw outputs; [review](../process/evaluations/TaskSpec-Comparison-02/README.md). Limited textual differences, real74.006s/60s author intervals, no causal or billed-cost claim |
+
+Runnable delivery remains the proposed post-G3 output. Production purchase, backup schedules/RPO/RTO/purge jobs are future operational advice, not new mandatory AC. All task methods use the selected proposals without fabricating backend team experience, source accuracy or future throughput. The source boundary's age, island coverage limits and licensing are disclosed for owner review.
+
+Reproduce the current main check with Python plus openapi-spec-validator0.7.2/PyYAML and the unchanged valid prototype evidence pointer. Source inspection additionally uses the Windows Shapely2.1.2 wheel's GEOS DLLs; `scripts/review-query-payload.py` needs jsonschema and validates offline fixtures only. The dependency-only critical path is a forecast diagnostic, not measured velocity.
+
+## Historical v0.1–v0.2.1 evidence (preserved)
+
+The following sections describe the earlier package versions, including superseded person-day estimates and snapshot contracts. They do not describe the active v0.3 proposal.
 
 **In Review, not approved.** Study authorized by SRC-05; no app code, migrations, real DB, basemap service, load test or deployment started. Engineering review does not finish any mandatory application criterion.
 
@@ -64,3 +88,9 @@ React experience and frontend preference are now confirmed by the user. Earlier 
 SRC-07 updates the architecture rationale and comparison: shared authoritative asset/location data and current spatial functions inside PostgreSQL/PostGIS avoid an additional GIS service-server component here. ArcGIS Enterprise can reference registered source data without copying. Basemap supply/licensing, backup/replicas/caches and provider-specific SQL/migration are explicitly distinct. Sources are OSGeo and official Esri documentation linked in Solution Design. This is a document clarification, not an executed topology/performance proof or a completed full ArcGIS/Oracle product evaluation. DB schema/API payloads and behavior, approved BA definitions, Task IDs/estimates and stage approvals remain unchanged. Reuse unchanged earlier contract/prototype/Skill evidence; validate the changed document links and tracking separately.
 
 [Scoped v0.2.1 document check](evidence/ENG-REVIEW-20261214T094004938503Z/report.json): ENG-C03/C05/C07 =3PASS /0FAIL /0NOT RUN. This selected run checks planned traceability, unchanged approved definitions and links; it does not claim execution of the other five checks, app tests or GIS service benchmarks.
+
+### Current GitHub verification and source preservation
+
+[Live verification](../backlog/verification.json):103issues/project items,91native parent-child links,19Done/69Blocked/15InReview, no errors; all40delivery tasks link their own current technical specification. #100 remains open; #97 is parallel. The original SRC-08 attachment was compared byte-for-byte with its stored source. Current full review records exact input hashes for the technical baseline. No new application tasks or approvals invented.
+
+The [invalid-check-selection invocation](evidence/invalid-check-selection.json) returned observed exit2 and no PASS claim. Unknown requested checks cannot produce an empty successful run. No report from that invocation was relabelled as a full review.

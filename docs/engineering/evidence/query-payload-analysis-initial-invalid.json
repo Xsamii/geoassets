@@ -1,0 +1,37 @@
+{
+  "scope": "Offline deterministic fixture serialization byte counts only; repeated names compress unusually well. Not measured API/DB/browser/memory/network latency or production payload distribution.",
+  "observedAt": "2026-12-14T11:54:01.054590+00:00",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "method": "UTF8 minified JSON ensure_ascii=False; gzip default level9 mtime0; AssetSummary fields from proposed API",
+  "measurements": [
+    {
+      "assets": 10000,
+      "fixture": "illustrative-bilingual",
+      "nameUnicodeScalars": 25,
+      "jsonBytes": 2233279,
+      "gzipBytes": 94965
+    },
+    {
+      "assets": 10000,
+      "fixture": "maximum-UTF8-name",
+      "nameUnicodeScalars": 100,
+      "jsonBytes": 5893279,
+      "gzipBytes": 130827
+    },
+    {
+      "assets": 50000,
+      "fixture": "illustrative-bilingual",
+      "nameUnicodeScalars": 25,
+      "jsonBytes": 11252250,
+      "gzipBytes": 477812
+    },
+    {
+      "assets": 50000,
+      "fixture": "maximum-UTF8-name",
+      "nameUnicodeScalars": 100,
+      "jsonBytes": 29552250,
+      "gzipBytes": 653941
+    }
+  ],
+  "applicationAcceptance": "NOT RUN"
+}

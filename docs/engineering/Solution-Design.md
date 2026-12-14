@@ -1,4 +1,4 @@
-# GeoAssets — Solution Design v0.2.1
+# GeoAssets — Solution Design v0.3
 
 **Proposed / In Review.** تفويض [SRC-05](../sources/Client-Engineering-Authorization.md) يسمح بالدراسة بالتوازي مع التصميم؛ اعتماد #100 إلزامي قبل التنفيذ. مرجع الأعمال [BA v0.3](../../GeoAssets-Business-Analysis-v0.3.md)، [DR](../Decision-Register.md)، [AC](../Acceptance-Criteria.md). اختبارات التطبيق لم تنفذ.
 
@@ -16,6 +16,7 @@
 | Frontend | Blazor | فريق C# قد يستفيد، لكن Interactive Server يزيد اعتماد الاتصال، وWASM يزيد payload وJS interop للخرائط. لا ميزة مؤكدة هنا تعوض ذلك |
 | Frontend | Next.js SSR | مفيد لتطبيق عام يحتاج SEO/SSR JavaScript؛ لا طلب SEO في نظام داخلي محمي؛ تكلفة runtime إضافي دون قيمة لازمة |
 | DB | PostgreSQL + PostGIS — موصى به | بيانات الأصل وموقعه في مصدر واحد ومعاملة واحدة؛ فحص الحدود والتقارب داخل DB ويقدمه API، دون GIS Server إضافي للنطاق الحالي. مسؤولية التشغيل والنسخ والخريطة الأساسية تبقى قائمة |
+| DB | Oracle Spatial | بديل مؤسسي متكامل داخل Oracle؛ المقارنة المنصفة وخبرة الفريق/الرخص والتكامل في القسم1.1 أدناه؛ لا يلزم GIS Server منفصل للاستعلامات المكانية الأساسية هنا أيضًا |
 | DB | SQL Server Spatial | بديل جيد إذا هو معيار الشركة وخبرتها؛ تراجع الرخصة وأدوات النشر والدوال المكانية؛ لا اختيار تلقائي بسبب .NET |
 | DB | SQLite / مستندات | ممتاز لاستخدامات أخرى؛ ليس الخيار المفضل لضمانات متعددة الكتّاب، روابط التصنيفات والفحص المكاني المركزي بهذه الدراسة |
 | Maps | Leaflet 1.9.4 — موصى به | نقاط وpopups وtile layers؛ حجم وتعقيد مناسب، مع clustering/Canvas بعد قياس وتحقق التداخل. المكتبة ليست basemap أو ترخيص بيانات |
@@ -23,20 +24,37 @@
 | GIS platform | Esri ArcGIS Enterprise | منصة خدمات GIS أوسع من امتداد DB؛ تستطيع reference registered data دون نسخها. تدرس قيمتها عند الحاجة إلى خدمات نشر/تحليل/تكامل مؤسسي، مع الرخص والتشغيل؛ لا نفترض تكرار البيانات كعيب ملازم |
 | Basemap service | Google Maps أو خدمة مرخصة أخرى | اختيار مصدر عرض وتغطية وشروط/حصص منفصل عن محرك PostGIS؛ لا مفتاح مدفوع أو تسجيل billing دون موافقة |
 
+### 1.1 مقارنة Oracle Spatial وPostGIS وEsri — استكمال SRC-08
+
+| البعد | PostgreSQL/PostGIS (التوصية) | Oracle Spatial | Esri ArcGIS Enterprise |
+|---|---|---|---|
+| طبيعة الحل وقدرته الحالية | امتداد DB: نقاط/مضلعات، indexes، containment/proximity داخل نفس DB | قدرات مكانية مدمجة وSDO_GEOMETRY وفهارس/تحليلات؛ بيانات الأصل والموقع في DB نفسها أيضًا | منصة نشر وإدارة خدمات وطبقات GIS؛ ليست مجرد DB provider؛ تدعم مصادر Oracle/PostgreSQL ضمن matrix الإصدار |
+| التوحيد والتكامل | API يملك الكتابة والauthorization؛ لا GIS server لازم للنطاق | API/Oracle ممكنان دون GIS server لهذا النطاق؛ موفّر .NET وSQL مكانية خاصة يحتاجان مراجعة | reference registered data ممكن بلا نسخ؛ hosted/copy نمط مختلف. إذا أضيفت خدمات كتابة يجب ألا تتجاوز قواعد GeoAssets وجلساته |
+| المهارات | React فقط مؤكدة؛ C#/PostgreSQL/GIS غير مقاسة، يلزم walkthrough وصيانة بشرية | لا دليل خبرة Oracle/DBA/Spatial لدى الفريق؛ إذا توافرت بنية وخبرة مرخصة قد ترجح الخيار | لا دليل تراخيص/خبرة ArcGIS/تشغيل Portal/Server؛ لا نفترض غيابها أو توافرها |
+| الصيانة والكلفة | engine/extension وفهارس ونسخ/ترقيات؛ لا license subscription مطلوب لهذا القرار؛ التشغيل له تكلفة | Spatial مشمول دون رسم Spatial إضافي في إصدارات/خدمات Oracle المعلنة؛ هذا لا يجعل ترخيص DB/الدعم/البنية مجانيًا. لا عرض أسعار متاح | رخص المنصة والمستخدمين/الخدمات والتشغيل حسب العرض؛ لم نجلب سعرًا أو نشتر خدمة |
+| النمو المؤسسي/Products | معاملات/سياسات/عقود مستقرة ووحدات قابلة للإضافة؛ لا حاجة أساسية لإعادة بناء عند50k؛ الأداء غير مقاس | بديل مؤسسي قوي إذا مهارات/تكامل Oracle تبرر كلفة النقل؛ ليس أقل قدرة بسبب اختيارنا | قيمة واضحة عند اعتماد نشر GIS وتعاون/تحليلات/حوكمة طبقات وتكامل Esri؛ هذه ليست متطلبات الحصر الحالية |
+| الملاءمة الآن | أبسط مكونات تحقق المطلوب المقترح دون اشتراك أو منصة إضافية | لا حاجة حالية تُرجح إدخاله بلا خبرة/بيئة مؤكدة؛ ليس مستبعدًا لضعف فني | نطاق أوسع وكلفة تشغيل إضافية لا تبررها متطلبات النقاط والبحث الحالية؛ يمكن إضافة تكامل لاحقًا |
+
+**القرار المقترح مكتمل للمراجعة:** إبقاء PostgreSQL/PostGIS، لا تنفيذ POC متعدد المزودين ولا اختيار وفق عدد المستخدمين وحده. مناقشة الشخص المسؤول عن الصيانة تختبر فهمه للجلسات والمعاملات والنسخ؛ نقص مهارة قد يغير plan/اختيارًا قبل G3، ولا نختلق نتيجة مقابلة. React خبرة مثبتة؛ باقي الكفاءات افتراض خطة مع مسار مراجعة/تدريب، لا شرط شراء أو سؤال يمنع تقديم الدراسة.
+
+PostGIS geography/ST_Covers/ST_DWithin/GiST وpg_trgm ومقارنة ordinal ومهاجرات EF/Identity وSQL locks كلها نقاط نقل فعلية. عند تبديل provider لاحقًا: حصر SQL/extensions والقيود؛ اختيار أنواع/SRID/وحدات ومقارنة حدود بلا سماحية و10m؛ إعادة بناء substring normalization/index plan بديل لـpg_trgm؛ نقل bytes/IDs/UTC/versions/operations؛ اختبارات تكافؤ real DB للأقفال/last-admin/idempotency/FK/search/spatial/performance؛ cutover/rollback ومراجعة license. نعزل خدمات geography/search/storage خلف حدود use cases، دون وعد تبديل plug-and-play أو طبقة generic repository زائدة.
+
+المصادر المقروءة14/12/2026: [Oracle Spatial inclusion](https://www.oracle.com/database/spatial-database/)، [Oracle integrated types/functions](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/spatial-concepts.html)، [Esri supported DB/types](https://doc.esri.com/en/arcgis-enterprise/latest/plan/dbms-support.html)، [Esri reference/copy](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/understanding-reference-registered-data-and-copy-all-data.html). المقارنة مكتبية موثقة وليست benchmark أداء/رخصة شركة أو إثبات خبرات.
+
 ## 2. سجل القرارات الهندسية المقترحة
 
 | المعرف | الاقتراح | البديل/سبب إعادة النظر | الحالة |
 |---|---|---|---|
 | ED-01 | .NET/ASP.NET/EF Core 10، Npgsql 10 متوافق، Node 24 LTS لأدوات البناء فقط | .NET 11 مستقر حاليًا، لكن 10 LTS أكثر نضجًا؛ كليهما ينتهي دعمه وفق السياسة الحالية في 14/11/2028. لا نعامل 11 كـpreview رغم مهارة مارس القديمة | Proposed |
 | ED-02 | React + TypeScript/Vite للفرونت، وASP.NET Core Web API للباك؛ builds وحدود كود منفصلة ونشر same-origin أولًا | يحل محل توصية Razor Pages وفق SRC-06؛ لا SSR/Node runtime في التشغيل مطلوب، وخبرة backend/تفرغ الفريق تحتاج تحققًا | React direction confirmed in SRC-06; full engineering approval pending |
-| ED-03 | Leaflet 1.9.4 المستقر وPostGIS؛ boundary منفصل معتمد؛ basemap من خدمة الجهة المرخصة أولًا | Leaflet 2 prerelease لا نختاره الآن؛ GEOSA جهة مرشحة للتحقق من المصدر لا ملفًا مرخصًا حصلنا عليه؛ المصدر والترخيص ما زالا مفتوحين | Required decision |
-| ED-04 | صورة واحدة في جدول bytea منفصل مع الأصل في نفس PostgreSQL transaction | private object/file storage يقلل تضخم النسخ لكنه يحتاج اتساق DB/blob وcleanup. راجع تحليل السعة قبل اعتماد DB storage | Proposed; capacity decision |
+| ED-03 | Leaflet1.9.4 + OSM standard raster للتسليم القابل للتشغيل؛ مصدر حدود SAU ADM0 مثبت بعد فحصه كما في Geography-and-Storage | لا خدمة مدفوعة أو ملف رسمي مفترض؛ حدود المرجع بلا buffer. OSM best-effort بلا SLA؛ provider قابل للتبديل | Selected proposal for G3 |
+| ED-04 | PostgreSQL bytea provider واحد خلف IAssetPhotoStore؛ إبقاء atomic commit | مقارنة DB/protected files/object وحساب السعة وخطة النقل في Geography-and-Storage؛ لا اشتراك أو عدة providers | Selected proposal for G3 |
 | ED-05 | bigint version وETag + معاملات + مفاتيح idempotency + FK/unique | لا auto-merge أو distributed locks أو event sourcing؛ التفاصيل في Data Model وOpenAPI | Proposed |
 | ED-06 | Identity password hashing وcookie+server ticket store؛ تحقق حساب حي لكل طلب محمي | JWT ذات صلاحيات قديمة لا يحقق FR-06 دون lookup؛ لا SSO/MFA/email/reset self-service مضافة | Proposed security policy |
 | ED-07 | PostgreSQL 18 محدث، PostGIS 3.6.x متوافق في package الاستضافة، GiST وpg_trgm؛ توحيد بيانات الأصل والموقع وتنفيذ المطلوب داخل DB وفق توضيح SRC-07 | لا GIS Server إضافي مطلوب للنطاق الحالي، ولا مقارنة تدعي أن ArcGIS يفرض نسخ البيانات؛ مصدر البلاطات والترخيص ومسؤولية DB وقابلية نقل SQL تبقى مطلوبة. توافق package ما زال يحتاج تحققًا | Proposed; rationale clarified, full G3 approval pending |
-| ED-08 | تشغيل أولي app واحد + DB خاصة + HTTPS reverse proxy + نسخ خارج الجهاز | اختيار VM/managed DB/Windows IIS/Linux وفق الشركة؛ لا نشر أو شراء الآن | Proposed |
+| ED-08 | تسليم runnable package وتعليمات تشغيل/تهيئة وHTTPS؛ app واحد وDB خاصة | لا شراء أو توفير Production؛ Docker Compose محلي عند التنفيذ خيار قابل للتكرار، وليس Kubernetes/خدمة مدفوعة | Selected delivery recommendation |
 | ED-09 | baseline أداء معلن وقياس end-to-end يتضمن الخريطة؛ لا إسقاط slow samples | يعتمد QA/BO الظروف المقترحة أدناه قبل قياس قبول فعلي | Proposed measurement contract |
-| ED-10 | نسخ يومي مع اقتراح RPO24h/RTO4h وتجربة استعادة، سجلات30يوم | لا SLA أو RPO/RTO معتمدين في BA؛ قد تغيرها الجهة وتكاليفها | Proposed operational targets |
+| ED-10 | تعليمات backup/restore/security keys واحتفاظ موضح؛ لا purge صور تلقائيًا في التسليم | daily/30d وRPO24h/RTO4h وpurge90d توصيات تشغيل مستقبلي فقط، لا release AC جديدة | Advisory future operations; current delivery documented |
 | ED-11 | حساب أول مدير بعملية provisioning لمرة واحدة، تعطيلها بعد النجاح؛ استعادة وصول مضبوطة | لا كلمة seed في repo، ولا endpoint recovery عام أو استرجاع بريد/SMS | Proposed; BO/ops approval |
 | ED-12 | حزمة واحدة قابلة للتوسع بوحدات مستقبلية دون جداول صيانة/مخزون الآن | إضافة وحدة وعلاقات AssetId لاحقًا بعد BA مستقل، لا polymorphic tables أو event bus استعدادًا نظريًا | Proposed |
 
@@ -102,21 +120,19 @@ SQL وboundary data وpolicy كلها على الخادم. خرائط الطرف
 
 ## 6. الخرائط والحجم الحقيقي
 
-API filtered match set واحد للقائمة والخريطة، ولا يحول pan/zoom إلى فلتر أعمال غير مطلوب. القائمة paginated، والخريطة تطلب كل المطابقين على دفعات ضمن snapshot واحد؛ لا cap صامت أو عرض أول صفحة وكأنها جميع الأصول. endpoint snapshot يثبّت tuples اللازمة للعرض لمهلة قصيرة في DB؛ المتصفح يحمل كل الدفعات، ويظهر اكتمال/فشل جزئي وعدد loaded/total. التفاصيل تؤخذ من السجل الحي؛ الحذف/التعديل بعد snapshot لا يُدّعى أنه عرض realtime. تغيير filters ينشئ snapshot جديدًا، والمؤشرات endpoint مستقل عام.
+استجابة واحدة كاملة لكل فلتر للقائمة والخريطة؛ لا QUERY_SNAPSHOT مخزن في DB. القائمة pagination محلي لنفس items والخريطة Canvas circle markers مع قائمة أعضاء المواضع المتراكبة وإتاحة الوصول لكل أصل. تغيير الفلاتر يطبق queryId جديدًا؛ رد متأخر لا يستبدل العرض. التحميل الكامل وJSON parsing/rendering يدخلان قياس <=2s، ولا نجاح جزئي/سقف نتائج. لا50,000DOM elements أو صور في الاستجابة. إذا فشل الأداء، تقاس SQL/bytes/rendering ثم يعالج السبب؛ أي تغيير contract أكبر يخضع لمراجعة ويحافظ على اتساق المجموعة. 50,000 حجم قياس نمو وليس حدًا للأعمال. [التفصيل والمقايضة](Geography-and-Storage.md).
 
-خيار التنفيذ الأول: Canvas circle markers مع clustering متوافق/اختيار cluster وأعضاء قابلين للوصول، وdrawer نتائج كامل بما في ذلك أصول الموضع نفسه. لا 50,000 DOM button أو صورة في payload الخريطة. مكتبة clustering الدقيقة وتوافق RTL/keyboard تُراجع وتثبت قبل استخدامها؛ إذا لم تحقق معيار <=2s/إتاحة تنقل لكل أصل، يراجع MapLibre أو server clustering **دون إسقاط معيار**. dataset snapshot حد50,000 ليس حد أعمال؛ مسار chunk مستمر لا يمنع أصل50001. النتيجة الكاملة تُقاس بالحجمين؛ الادعاء بكفاءة هذا المسار يبقى NOT RUN.
-
-لا نعتمد OSM public tiles كخدمة SLA مجانية أو نحمّل bulk/offline. مرجع سياستها [OSMF](https://operations.osmfoundation.org/policies/tiles/) يقتضي احترام attribution/cache ويقيد الاستخدام؛ مزود الجهة أول مرشح. [GEOSA platform](https://www.geosa.gov.sa/en/Pages/nationalgeospatialplatform.aspx) مرجع لتحديد البيانات والترخيص مع الجهة، وليس موافقة استعمال آلية. ED-03 يبقى مفتوحًا حتى dataset/version/license/checksum/coverage/islands/validity/authority sign-off، ولا bbox مستطيل يحل محل حدود السعودية. لا استخدام لخريطة العرض للتحقق من صلاحية النقطة.
+المصدر المقترح للبلاطات هو OSM Standard Raster للعرض التفاعلي العادي مع attribution ظاهر وcache/Referer صحيحين؛ لا bulk/offline/prefetch أو تشغيل load test على خوادمه. best-effort دون SLA، وتظل أهداف الأداء الأصلية قابلة للإخفاق وليست مضمونة باختيار المكتبة. تفاصيل الترخيص/الحدود المرجعية والتغطية المثبتة في [Geography-and-Storage](Geography-and-Storage.md). التطبيق/الخريطة الحقيقية بعد G3 فقط؛ نجاح فحص ملف حدود لا يثبت AC-29 أو سرعة الخريطة.
 
 ## 7. التشغيل والنمو والتكلفة
 
-بيئة قياس مقترحة، **ليست شراءً أو sizing مضمونًا**: app 2vCPU/4GiB، DB منفصلة 2–4vCPU/8GiB وSSD، TLS، region يوافق عليها مسؤول بيانات الجهة. staging صغيرة مماثلة ونظام backup خارج VM. Windows/IIS أو Linux/reverse proxy كلاهما ممكن؛ القرار حسب تشغيل الشركة. single app instance أولًا؛ إضافة instances لاحقًا تحتاج shared Data Protection وتخزين sessions/idempotency في DB موجودين، ثم قياس. لا اعتماد محلي على ذاكرة العملية لبيانات لا يجوز فقدها.
+المخرج الحالي دراسة G3، والمخرج بعد اعتماده تطبيق قابل للتشغيل: source/lockfiles، build موثق، إعدادات مثال بلا أسرار، migration/first-admin tooling وتعليمات التشغيل والنسخ والاستعادة. app2vCPU/4GiB وDB2–4vCPU/8GiB SSD مجرد بيئة اختبار مقترحة؛ لا شراء VM أو cloud أو Production/SLA أو sizing مضمون. تشغيل single instance وDB محمية؛ backend يفشل بأمان عند تعطلها. فصل الكود لا يفرض خادمين أو repo ثانيًا.
 
-سعة الصور: 10,000×5,000,000 =50GB raw إذا كل أصل له صورة بالحجم الأقصى؛ 50,000=250GB، قبل WAL/indexes/backups. 20% صور ومتوسط1MB مثال **حسابي افتراضي** ينتج2GB/10GB؛ لا يعد استخدامًا فعليًا. DB storage يسهل الاتساق والنسخ على حساب الحجم؛ إن كانت السعة/backup غير مناسبة يعتمد بديل object storage مع staging/commit/cleanup في مواصفة محدثة قبل تنفيذه، لا تبديل صامت.
+لا تكاليف شهرية مثبتة: التكلفة المستقبلية compute+DB/storage+backup+tiles+egress+operations حسب مزود واستخدام مقاس. لا تستنتج وفورات مالية من كون التراخيص مفتوحة. تحليل الصور [هنا](Geography-and-Storage.md): أقصى payload حسابي50GB عند10k و250GB عند50k، قبل النسخ/WAL؛ ليس حجمًا فعليًا مقاسًا.
 
-تكلفة شهرية لا يمكن تسعيرها الآن دون host/region/egress/backup/tiles/operations/rates. النموذج: compute + DB/storage + backup retention + tile requests + outbound + labor. خدمات OSS لا تعني تشغيلًا صفري التكلفة. لا سعر Cloud مختلق ولا موافقة خدمة مدفوعة. يعاد التقدير بعد اختيار المزود وحمل الخريطة/الصور؛ لا claim ROI للـAI.
+**الحالي الضروري:** secure cookie/live permissions/CSRF/managed hashing/technical logs؛ حفظ مفاتيح Data Protection وسر الاتصال خارج repo؛ تعليمات تهيئة أول مدير وتعافي وصوله؛ شرح backup/restore/retention وآثار الحذف وفق AC-53/57. الجلسة30m idle/8h absolute وlockout5/15m إعدادات أمان هندسية مقترحة قابلة للضبط ضمن G3 وليست FR جديدة. لا purge آلي لصور محذوفة في هذه النسخة، ولا Business History/restore UI. تنظيف sessions منتهية فقط، ومفاتيح إنشاء ناجحة لا تمحى بما يخرق منع التكرار.
 
-نسخ مقترح daily + WAL/PITR إذا تسمح الخدمة، تشفير ونفاذ مقيد، احتفاظ backup30يوم وسجلات تقنية30يوم؛ صور الأصول المحذوفة90يوم ثم purge مع بقاء tombstone للأصل ورقمه ورابط التصنيف. هذه **سياسة retention مقترحة تحتاج اعتماد ED-10**؛ لا تغير عدم الاستعادة من واجهة المنتج. deploy artifact موقّع/محدد SHA ومهاجرات reviewed، backup قبل schema change، forward-compatible rollout أو rollback app، ولا down migration مدمرة تلقائيًا. restore في بيئة معزولة وقياس actual restore؛ لا RPO/RTO PASS من وجود ملف backup.
+**تشغيل مستقبلي استشاري:** جدولة نسخ يومية/احتفاظ30يوم، logs30d، RPO24h/RTO4h، purge صور90d، PITR/HA/monitoring والتزام Production؛ تحتاج سياسة تشغيل وصلاحيات وميزانية الجهة قبل تفعيلها. توصية restore rehearsal داخل البيئة المعزولة مفيدة، لكنها ليست معيار أداء/Recovery SLA جديدًا ولا تحويل AC-53 من مراجعة توصيات إلى تشغيل حكومي. عند تنفيذ تجربة نسخ فعلية يسجل دليلها؛ لا PASS من runbook. يراجع artifact/migrations والرجوع غير المدمر قبل تسليم أي تطبيق.
 
 ## 8. مصادر التحقق (13/12/2026)
 
@@ -139,10 +155,10 @@ API filtered match set واحد للقائمة والخريطة، ولا يحو�
 
 **التطوير والجلسات:** Vite HTTPS dev proxy إلى API مع إعدادات host/proxy معروفة، دون تعطيل Secure/HttpOnly أو فتح CORS لكل origins. secure cookie والجلسة الحية وCSRF من /auth/csrf ثم X-CSRF-Token تبقى كما في ED-06؛ لا JWT/localStorage token لمجرد استخدام React. كل /api mutation يتحقق على الخادم. 401 يوقف العرض المحمي ويعيد الدخول، و403 يزيل الأفعال غير المخولة؛ يمسح query cache عند الخروج/تبديل الحساب أو فقد الجلسة، ولا يثبت استمرار صلاحية بيانات cached.
 
-**حالة الواجهة والكتابة:** React Router يملك التنقل والسياق المرئي، وTanStack Query يملك responses/loading/error/cache؛ filters المطبقة مصدر واحد للقائمة والخريطة، والمؤشرات global query منفصلة. لا تكرار لنفس server state في مخازن عامة متعددة. mutations بلا automatic retry أو optimistic success؛ تبقى نتيجة unknown حتى التحقق أو replay بنفس Idempotency-Key، و412 يحتفظ بالتعديلات داخل الجلسة ويعرض الأحدث دون auto-merge. query refetch لا يستبدل form draft مفتوحًا، وعمليات append/map chunks تستخدم snapshot واحدًا ولا تخلط نتائج فلتر قديم بالجديد؛ cancel/ignore stale responses حسب query identity. لا persisted query/draft cache أو offline queue جديدة.
+**حالة الواجهة والكتابة:** React Router يملك التنقل والسياق المرئي، وTanStack Query يملك responses/loading/error/cache؛ filters المطبقة مصدر واحد للقائمة والخريطة، والمؤشرات global query منفصلة. لا تكرار لنفس server state في مخازن عامة متعددة. mutations بلا automatic retry أو optimistic success؛ تبقى نتيجة unknown حتى التحقق أو replay بنفس Idempotency-Key، و412 يحتفظ بالتعديلات داخل الجلسة ويعرض الأحدث دون auto-merge. query refetch لا يستبدل form draft مفتوحًا، والقائمة والخريطة تستبدلان مجموعة الاستجابة الكاملة معًا ولا تخلطان نتائج فلتر قديم بالجديد؛ cancel/ignore stale responses حسب query identity. لا persisted query/draft cache أو offline queue جديدة.
 
 **الخريطة:** مكوّن React يعزل Leaflet وlifecycle وتنظيف listeners/layers عند unmount، ولا يعيد بناء كل العلامات مع كل keystroke أو ينقل pointer movement كاملًا إلى state عام. تظل شروط اكتشاف الأصول المتراكبة واكتمال مجموعة النتائج والإتاحة والأداء إلزامية وتحتاج اختبار التطبيق الحقيقي. التصميم الحالي لم يرحّل إلى React؛ إعادة استخدام tokens والقواعد البصرية مقترحة دون ادعاء component library منفذة.
 
-**الاختبارات والتقدير:** فصل checks/build/lint/typecheck للواجهة والباك، وReact component tests لحالات loading/error/form/conflict، ثم contract tests وintegration الحقيقية وPlaywright على التطبيق الكامل؛ لا mocks تثبت صلاحيات DB أو أمتار. أضف deep-link refresh وAPI fallback، stale request cancellation، cache clearing، CSRF وsame-origin cookie، cleanup خريطة React/Leaflet ضمن subcases للـTC الموجودة دون مضاعفة Stories/Tasks. السيناريو السابق Fullstack يفترض شخصًا يستطيع React وC#؛ خبرة React وحدها لا تثبت هذا الافتراض أو تخفض مدة الخطة تلقائيًا.
+**الاختبارات والتقدير:** فصل checks/build/lint/typecheck للواجهة والباك، وReact component tests لحالات loading/error/form/conflict، ثم contract tests وintegration الحقيقية وPlaywright على التطبيق الكامل؛ لا mocks تثبت صلاحيات DB أو أمتار. أضف deep-link refresh وAPI fallback، stale request cancellation، cache clearing، CSRF وsame-origin cookie، cleanup خريطة React/Leaflet ضمن subcases للـTC الموجودة دون مضاعفة Stories/Tasks. التقديرات التقليدية السابقة محفوظة تاريخيًا؛ الخطة النشطة AI-assisted بوحدات زمن منفصلة ومعايرة فعلية لاحقة في Delivery-Plan، دون افتراض فريق Fullstack/QA متفرغ.
 
 المصادر المقروءة14/12/2026: [React SPA trade-offs](https://react.dev/learn/build-a-react-app-from-scratch)، [Vite](https://vite.dev/guide/)، [React Router](https://reactrouter.com/start/declarative/installation)، [TanStack Query mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations). لا ننسخ أوامر scaffold الواردة فيها أثناء مرحلة الدراسة.

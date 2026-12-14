@@ -1,7 +1,7 @@
 {
   "project": "https://github.com/users/Xsamii/projects/1",
   "repository": "https://github.com/Xsamii/geoassets",
-  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.2.1 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
+  "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.3 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "gates": {
     "ba": "https://github.com/Xsamii/geoassets/issues/19",
     "productDesign": "https://github.com/Xsamii/geoassets/issues/97",
@@ -457,7 +457,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvA"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvA",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-01-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-01-01-02",
@@ -479,7 +481,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvs"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvs",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-01-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-01-02",
@@ -522,7 +526,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuw"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuw",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-01-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-01-02-02",
@@ -544,7 +550,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvc"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvc",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-01-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-01-03",
@@ -587,7 +595,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzu8"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzu8",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-01-03-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-01-03-02",
@@ -609,7 +619,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvk"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvk",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-01-03-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-02-01",
@@ -652,7 +664,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuI"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuI",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-02-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-02-01-02",
@@ -674,7 +688,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuc"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuc",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-02-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-02-02",
@@ -717,7 +733,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuo"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuo",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-02-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-02-02-02",
@@ -739,7 +757,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvI"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzvI",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-02-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-02-03",
@@ -782,7 +802,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuM"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuM",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-02-03-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-02-03-02",
@@ -804,7 +826,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzus"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzus",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-02-03-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-03-01",
@@ -847,7 +871,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuE"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuE",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-03-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-03-01-02",
@@ -869,7 +895,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuQ"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuQ",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-03-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-03-02",
@@ -912,7 +940,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuU"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuU",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-03-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-03-02-02",
@@ -934,7 +964,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuA"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzuA",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-03-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-04-01",
@@ -977,7 +1009,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzv8"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzv8",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-04-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-04-01-02",
@@ -999,7 +1033,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyM"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyM",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-04-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-04-02",
@@ -1042,7 +1078,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyg"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBzyg",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-04-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-04-02-02",
@@ -1064,7 +1102,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz1M"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz1M",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-04-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-05-01",
@@ -1107,7 +1147,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz3w"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz3w",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-05-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-05-01-02",
@@ -1129,7 +1171,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz34"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz34",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-05-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-05-02",
@@ -1172,7 +1216,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7c"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7c",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-05-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-05-02-02",
@@ -1194,7 +1240,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7g"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz7g",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-05-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-06-01",
@@ -1237,7 +1285,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Q"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Q",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-06-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-06-01-02",
@@ -1259,7 +1309,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Y"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz9Y",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-06-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-06-02",
@@ -1302,7 +1354,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz_w"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRBz_w",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-06-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-06-02-02",
@@ -1324,7 +1378,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0A8"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0A8",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-06-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-07-01",
@@ -1367,7 +1423,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Dg"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Dg",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-07-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-07-01-02",
@@ -1389,7 +1447,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0D8"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0D8",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-07-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-08-01",
@@ -1432,7 +1492,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Gk"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Gk",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-08-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-08-01-02",
@@ -1454,7 +1516,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Go"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0Go",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-08-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-08-02",
@@ -1497,7 +1561,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0I8"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0I8",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-08-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-08-02-02",
@@ -1519,7 +1585,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0w4"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB0w4",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-08-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-09-01",
@@ -1562,7 +1630,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB090"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB090",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-09-01-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-09-01-02",
@@ -1584,7 +1654,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1CE"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1CE",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-09-01-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-09-02",
@@ -1627,7 +1699,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1IY"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1IY",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-09-02-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-09-02-02",
@@ -1649,7 +1723,9 @@
       },
       "baseline": "BA v0.3 approved; SRC-05 permits engineering + visual review in parallel; implementation blocked by #100",
       "desiredStatus": "Blocked",
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1Kc"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRB1Kc",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-09-02-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "US-00-04",
@@ -1817,7 +1893,9 @@
         "title": "[Task T-09-03-01] Document growth rationale and the two measurement scenarios",
         "url": "https://github.com/Xsamii/geoassets/issues/84"
       },
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCc0o"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCc0o",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-09-03-01",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "T-09-03-02",
@@ -1838,7 +1916,9 @@
         "title": "[Task T-09-03-02] Measure and document initial and larger-size performance",
         "url": "https://github.com/Xsamii/geoassets/issues/85"
       },
-      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCc2c"
+      "projectItemId": "PVTI_lAHOBmVWO84BvqyXzhRCc2c",
+      "technicalSpecification": "docs/engineering/Task-Specifications.md#t-09-03-02",
+      "estimateModel": "docs/engineering/Estimate-Model.json"
     },
     {
       "id": "E-10",
@@ -2270,6 +2350,8 @@
     "mandatoryScopeRule": "An exception cannot satisfy a failed/unrun mandatory criterion; explicit BO scope decision and updated specifications/traceability required.",
     "technicalDirectionSource": "SRC-06",
     "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval",
-    "databaseRationaleSource": "SRC-07"
+    "databaseRationaleSource": "SRC-07",
+    "readinessReviewSource": "SRC-08",
+    "engineeringReviewVersion": "0.3"
   }
 }

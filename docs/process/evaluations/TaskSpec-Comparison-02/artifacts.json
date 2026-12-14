@@ -1,0 +1,25 @@
+{
+  "brief.md": {
+    "sha256": "0854861ab28c356e5c18b560691077ed9f040efb665735dba2e5b1a0405d8ab6",
+    "bytes": 1768
+  },
+  "protocol.json": {
+    "sha256": "ad326ee634c71802a3d20b9c0f7b6382c330d0c6c8579a6dd77268f60585021b",
+    "bytes": 1924
+  },
+  "output-A.md": {
+    "sha256": "4fa1956222be0cc0b01c116d8c0863675835b9f9dfb37df04133b47c214a049a",
+    "bytes": 6084
+  },
+  "output-B.md": {
+    "sha256": "9d62f9150274bc0d721d742174e4fd141708f5dc3a4eb350f6dc58283f2518d9",
+    "bytes": 6290
+  },
+  "verificationSkillSha256": "a037d79501af0dd31f40ef9a2fc907ddd8eec30833d786fb04281cc71e55ded2",
+  "methodSha256": "e81fcfcc461da7532eb677a47a69faade23e5316746038bb0ecc95b635587dc2",
+  "applicationAcceptance": "NOT RUN",
+  "wordsWhitespace": {
+    "output-A.md": 753,
+    "output-B.md": 760
+  }
+}

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GeoAssets Engineering Review Contract",
-    "version": "0.2.0",
-    "description": "Proposed technical specification only, not a running API. BA v0.3 unchanged; engineering approval #100 required before Implementation. All application acceptance NOT RUN. ED policies pending approval. API /api/v1; relative same-origin server. ISO dates/time in transport, DD/MM/YYYY Asia/Riyadh in UI. Input names have explicit canonical validation extensions: trim first then enforce lengths/patterns; these require server validation and are not guaranteed by generic schema validators. SRC-06: React/TypeScript SPA consumes the same ASP.NET Core Web API on the same origin; cookie/CSRF/ETag/idempotency behavior unchanged. Version bump identifies engineering-document revision, not a breaking API change."
+    "version": "0.3.0",
+    "description": "G3 review specification only; SRC-08. No application implementation or approval. One complete filtered result feeds list and map; no persisted query snapshots."
   },
   "servers": [
     {
@@ -1074,8 +1074,8 @@
     "/api/v1/asset-queries": {
       "post": {
         "operationId": "post__api_v1_asset_queries",
-        "summary": "Create filtered consistent list and map snapshot",
-        "description": "Read query represented as POST to issue an opaque short-lived snapshot. CSRF and request limits protect short-lived snapshot allocation. No business mutation. All ordinary reads exclude deleted assets. Same filter result set for map/list; global dashboard unaffected. Date bounds inclusive in Asia/Riyadh; snapshot expires after proposed 5 minutes.",
+        "summary": "Read the complete authorized filtered asset set for both list and map",
+        "description": "Single statement-consistent read; complete minimal tuples, no photo/notes, no silent cap or viewport filter. No persisted query rows. Client replaces list/map atomically only for its latest queryId. Current details are fetched separately. CSRF applies to this read POST; mutation outcome ledger does not.",
         "x-required-role": "authenticated",
         "tags": [
           "asset-queries"
@@ -1086,18 +1086,19 @@
             "csrf": []
           }
         ],
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "X-Query-ID",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Client request identity, echoed in full response; not an idempotency mutation key or stored snapshot."
+          }
+        ],
         "responses": {
-          "201": {
-            "description": "Successful Create filtered consistent list and map snapshot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Snapshot"
-                }
-              }
-            }
-          },
           "400": {
             "$ref": "#/components/responses/Problem400"
           },
@@ -1118,6 +1119,16 @@
           },
           "503": {
             "$ref": "#/components/responses/Problem503"
+          },
+          "200": {
+            "description": "Complete matching minimal set from one consistent read; list pagination is client-side. No partial success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetSearchResult"
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -1131,150 +1142,6 @@
           }
         },
         "x-read-query": true
-      }
-    },
-    "/api/v1/asset-queries/{snapshotId}/list": {
-      "get": {
-        "operationId": "get__api_v1_asset_queries__snapshotId__list",
-        "summary": "Read next list page from same snapshot",
-        "description": "Read next list page from same snapshot",
-        "x-required-role": "authenticated",
-        "tags": [
-          "asset-queries"
-        ],
-        "security": [
-          {
-            "cookieAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "snapshotId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "cursor",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Read next list page from same snapshot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueryPage"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/Problem400"
-          },
-          "401": {
-            "$ref": "#/components/responses/Problem401"
-          },
-          "403": {
-            "$ref": "#/components/responses/Problem403"
-          },
-          "410": {
-            "description": "Snapshot expired; restart query; do not mix versions",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "429": {
-            "$ref": "#/components/responses/Problem429"
-          },
-          "503": {
-            "$ref": "#/components/responses/Problem503"
-          }
-        }
-      }
-    },
-    "/api/v1/asset-queries/{snapshotId}/map": {
-      "get": {
-        "operationId": "get__api_v1_asset_queries__snapshotId__map",
-        "summary": "Read next map chunk from same snapshot",
-        "description": "Iterate every chunk until nextCursor=null. No viewport business filter or silent record cap. UI marks partial loading/error and loaded/total. Same-coordinate assets remain discoverable through results and cluster members.",
-        "x-required-role": "authenticated",
-        "tags": [
-          "asset-queries"
-        ],
-        "security": [
-          {
-            "cookieAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "snapshotId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "cursor",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Read next map chunk from same snapshot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueryPage"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/Problem400"
-          },
-          "401": {
-            "$ref": "#/components/responses/Problem401"
-          },
-          "403": {
-            "$ref": "#/components/responses/Problem403"
-          },
-          "410": {
-            "description": "Snapshot expired; restart query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "429": {
-            "$ref": "#/components/responses/Problem429"
-          },
-          "503": {
-            "$ref": "#/components/responses/Problem503"
-          }
-        }
       }
     },
     "/api/v1/assets/{assetId}": {
@@ -2010,16 +1877,6 @@
           }
         }
       },
-      "Problem410": {
-        "description": "Snapshot expired; restart query; do not mix versions",
-        "content": {
-          "application/problem+json": {
-            "schema": {
-              "$ref": "#/components/schemas/Problem"
-            }
-          }
-        }
-      },
       "Problem404": {
         "description": "Asset deleted or unavailable",
         "content": {
@@ -2429,96 +2286,6 @@
           "version"
         ]
       },
-      "Snapshot": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "snapshotId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "totalMatches": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "filter": {
-            "$ref": "#/components/schemas/AssetFilter"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AssetSummary"
-            }
-          },
-          "nextListCursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "mapUrl": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "snapshotId",
-          "createdAt",
-          "expiresAt",
-          "totalMatches",
-          "filter",
-          "items",
-          "nextListCursor",
-          "mapUrl"
-        ]
-      },
-      "QueryPage": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "snapshotId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "totalMatches": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AssetSummary"
-            }
-          },
-          "nextCursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "snapshotId",
-          "totalMatches",
-          "items",
-          "nextCursor"
-        ]
-      },
       "NearbyCandidate": {
         "type": "object",
         "additionalProperties": false,
@@ -2816,7 +2583,6 @@
               "PHOTO_UPLOAD_FAILED",
               "PHOTO_INVALID",
               "PHOTO_TOO_LARGE",
-              "SNAPSHOT_EXPIRED",
               "RATE_LIMITED",
               "DEPENDENCY_UNAVAILABLE",
               "UNKNOWN_OUTCOME"
@@ -2853,6 +2619,42 @@
             "minimum": 1
           }
         }
+      },
+      "AssetSearchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "queryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Server read observation time, not an ongoing live subscription."
+          },
+          "totalMatches": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AssetFilter"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetSummary"
+            }
+          }
+        },
+        "required": [
+          "queryId",
+          "asOf",
+          "totalMatches",
+          "filter",
+          "items"
+        ],
+        "x-invariant": "totalMatches equals items.length; items is the complete ordered set; no pagination token/maxItems cap."
       }
     }
   }

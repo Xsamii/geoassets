@@ -1,41 +1,24 @@
-# GeoAssets — Engineering Planning & Technical Specification v0.2.1
+# GeoAssets — Engineering Planning & Technical Specification v0.3
 
-**الحالة: In Review، غير معتمد للتنفيذ.** الدراسة مصرح بها في [SRC-05](../sources/Client-Engineering-Authorization.md) بالتوازي مع المراجعة البصرية. BA v0.3 ومتطلبات DR-01–DR-10 ثابتة؛ لا Implementation أو تطبيق/قاعدة بيانات منشأة بهذا التسليم.
+**مكتمل التحديث للمراجعة النهائية G3؛ In Review، غير معتمد للتنفيذ.** يعالج [توجيه العميل SRC-08](../sources/Client-G3-Readiness-Direction.md) دون إعادة المرحلة أو تغيير BA v0.3. [قائمة معالجة جميع الملاحظات](G3-Readiness-Review.md) هي نقطة بدء مراجعة العميل.
 
-## التوصية للمراجعة
+التوصية: **React + TypeScript/Vite ، ASP.NET Core 10 Web API ، PostgreSQL 18/PostGIS ، Leaflet1.9.4**. خبرة React مؤكدة في SRC-06 ؛ كفاءة صيانة C#/DB لم تختبر ولا نفترض فريق Fullstack/QA متفرغًا. backend واحد منظم إلى وحدات وواجهة مستقلة الكود والبناء؛ نشر أولي same-origin. 50 حسابًا/10,000 أصل لا تفرض تزامن 50 أو microservices ؛ النمو 250/50,000 يقاس لاحقًا.
 
-**React + TypeScript (Vite) للواجهة، وASP.NET Core 10 Web API للخادم، وPostgreSQL 18/PostGIS وLeaflet 1.9.4.** أكد المستخدم خبرة الفريق في React وفضله لفصل الكود والصيانة في [SRC-06](../sources/Client-React-Direction.md)، لذلك حلت هذه التوصية محل Razor Pages في v0.1. كود الواجهة والـAPI وحدود المسؤولية وعمليات البناء منفصلة؛ النشر الأولي على نفس النطاق يبقي الجلسات أبسط، مع backend واحد منظم إلى وحدات. الأعداد50/10,000 ثم250/50,000 لا تفرض نوع الواجهة أو تزامنًا محددًا. خبرة .NET وعدد الأفراد وتفرغهم والاستضافة ما زالت غير مؤكدة. اتجاه React مؤكد من المستخدم؛ اعتماد الدراسة كاملة وImplementation ما زالا معلقين.
-
-| المخرج | محتواه |
+| ما يراجعه العميل | المخرج |
 |---|---|
-| [Solution Design](Solution-Design.md) | البدائل وED-01–ED-12، المعمارية، الأمان والتزامن والتشغيل والمصادر الحالية |
-| [Data Model](Data-Model.md) | ERD، الحقول والقيود والفهارس والمعاملات والبحث والصورة والتعافي |
-| [OpenAPI 3.1](openapi.json) | المسارات والـDTO والأخطاء والصلاحيات وETag/Idempotency والتحذير والصورة |
-| [Delivery & Quality Plan](Delivery-Plan.md) | الحزم والتقديرات والمسار الحرج والأتمتة والاختبارات والإصدارات ومخاطر التنفيذ |
-| [تفصيل المهام القائمة](Task-Plan.csv) | نفس معرفات المهام وروابط GitHub، التقديرات والتبعيات ومخرجات التحقق |
-| [اختبارات القبول المخططة](Test-Cases.csv) | TC مقابل AC/FR/Stories/Tasks، مستوى الاختبار والـfixtures والنتيجة NOT RUN |
-| [Design System](../product-design/Design-System.md) | مبادئ ومكونات قابلة للنقل وربط GeoAssets ومراجعة مركزية الخريطة |
-| [تجربة نقل المنهجية](../process/evaluations/RoomBook-Transfer-01.md) | مشروع اصطناعي مختلف، مخرج تخطيط ومراجعة فعلية ذاتية وحدود القياس |
-| [سجل المراجعة الفعلية](Review-Record.md) | فحص OpenAPI والتتبع والحسابات والبوابات، فحص بيئة سلبي، وحدود ما لم ينفذ |
+| معالجة الرسالة كاملة واعتماد النسخة | [G3 Readiness Review](G3-Readiness-Review.md) |
+| البدائل وقرارات ED-01–ED-12 والأمان | [Solution Design](Solution-Design.md)؛ مقارنة Oracle Spatial/PostGIS/Esri وخطة تغيير provider |
+| الحدود والبلاطات والصور وتبسيط البحث | [Geography & Storage](Geography-and-Storage.md)؛ مصادر مرخصة وفحص فعلي محدود للملف |
+| العلاقات والقيود والمعاملات | [Data Model](Data-Model.md)؛ دون QUERY_SNAPSHOT؛ PhotoStore abstraction بمزود DB واحد |
+| API Contracts | [OpenAPI3.1 v0.3](openapi.json)؛23 عملية، استجابة كاملة واحدة للقائمة والخريطة |
+| كيفية تنفيذ كل مهمة | [40 Task Specifications](Task-Specifications.md)، [المصدر المنظم](Task-Specifications.json)، [CSV/التبعيات](Task-Plan.csv)؛ نفس معرفات GitHub |
+| دورة AI والتقدير والمسار الحرج | [Delivery Plan](Delivery-Plan.md)، [Estimate Model](Estimate-Model.json)؛64–167.5 ساعة AI،18–41.25 ساعة مراجعة بشرية،15–60 ساعة machine checks؛ توقعات منفصلة غير مقاسة، ليست مجموع مدة تقويمية |
+| استراتيجية الاختبار | [الخطة](Delivery-Plan.md#4-test-design-and-traceability)، [57 TC مخططة](Test-Cases.csv)؛ كلها NOT RUN |
+| Skills وإعادة الاستخدام | [المقارنة المحدودة](../process/evaluations/TaskSpec-Comparison-02/README.md)، [طريقة Task عامة](../process/TASK-TECHNICAL-SPEC.md)، [RoomBook/Design System](../process/evaluations/RoomBook-Transfer-01.md) |
+| نتائج التحقق وحدودها | [Review Record](Review-Record.md)، [الوقت](../tracking/Time-Log.csv)، [التقييمات](../quality/Skill-Evaluations.csv) |
 
-## ما يحتاج قرارًا قبل اكتمال الاعتماد
+اختيارات ED-03/04 حسمت **كتوصيات للمراجعة**: مرجع geoBoundaries SAU ADM0 مثبت النسخة مع ODbL ، و OSM raster للعرض التفاعلي العادي دون SLA ، و bytea خلف IAssetPhotoStore. مرجع الحدود صالح هندسيًا في الفحص المحدود، لكنه ليس شهادة دقة مساحية أو تغطية رسمية كاملة. لا ملف رسمي مفترض من العميل أو اشتراك مدفوع. إعدادات الأمان وظروف القياس معروضة ضمن G3 ؛ لا اقتراح تشغيلي يتحول إلى إلزام تجاري جديد.
 
-| المعرف | القرار/الشرط | المالك والدليل المطلوب |
-|---|---|---|
-| ED-01/02 | اعتماد stack وتأكيد توافر صيانة .NET/PostgreSQL، أو اختيار البديل الأنسب للفريق | Business Owner/Tech Lead؛ خبرة React مؤكدة في SRC-06؛ خبرة backend والتفرغ والاستضافة غير مؤكدة |
-| ED-03 | مصدر حدود السعودية وإصداره وترخيصه وإقرار ممثل الجهة بدقته؛ مصدر basemap وشروطه | الجهة/مسؤول GIS؛ لا ملف حدود معتمد أو مزود بلاطات معتمد لدينا |
-| ED-04 | اعتماد حفظ الصورة في DB مقابل سعة التخزين والنسخ؛ التحويل لمخزن ملفات عند عدم الملاءمة | Tech Lead/Operations؛ تقدير سعة مبني على نسبة الصور وأحجامها الفعلية |
-| ED-06/10 | سياسة كلمة المرور والجلسة والتسليم واستعادة آخر مدير، والاحتفاظ/النسخ وRPO/RTO المقترحة | Business Owner/Operations؛ قيم هذه الدراسة توصيات وليست BA معتمدًا |
-| ED-09 | اعتماد ظروف الأداء والتزامن والأجهزة ومزود الخريطة ونطاق قياسه | Business Owner/QA؛ لا إلغاء لأهداف <=3s/<=2s بالاستثناء |
-| #97 | إكمال المراجعة البصرية والخريطة الحقيقية عند وجود تطبيق وخدمة مرخصة | مراجعة متوازية؛ لا تحجب الدراسة، ولا يسجل نجاح جغرافي من المخطط الاصطناعي |
-| #100 | اعتماد صريح لهذا الإصدار وملاحقه بعد تسوية القرارات اللازمة | Business Owner؛ **OPEN / In Review**؛ جميع مهام التطبيق محجوبة به |
+المطلوب بعد اعتماد G3 تسليم تطبيق قابل للتشغيل؛ لا شراء Production أو فرض RPO/RTO/retention جديدة. خطة AI والمعايرة تحل محل تقديرات الفريق التقليدية، مع حفظها في تاريخ المستودع والإصدارات. لا ادعاء وفر من الفرق بين تقديرين أو من تجربة Skills واحدة.
 
-يمكن مراجعة الدراسة كاملة الآن. لا تعني عبارة «مقدم للمراجعة» اكتمال مصدر الحدود أو تنفيذ الاختبارات أو اعتماد القرارات. قبول جزئي لا يجيز متطلبًا إلزاميًا ناقصًا؛ أي تغيير تجاري يلزم قرار نطاق مستقل وتحديث BA/AC والتتبع.
-
-لا أسعار مزود أو فواتير أو وفورات AI أو مدد بشرية مقاسة مختلقة. التقديرات مفصولة عن [الفترات المرصودة](../tracking/Time-Log.csv). المخرجات السابقة محفوظة في commits/releases؛ هذا الإصدار لا يعيد تسمية نجاح Prototype كقبول تطبيق.
-
-**أثر v0.2:** اختيار React لا يغير سلوك الـAPI أو نموذج DB أو BA. التقديرات الرقمية السابقة محفوظة كحدود أولية للمراجعة، وليست قياسًا لسرعة فريق React أو تأكيدًا أن التغيير بلا كلفة. يعاد توزيع/تقدير العمل بعد تحديد فريق frontend/backend والتحقق من أول شريحة تنفيذ مصرح بها. النموذج البصري الحالي ما زال HTML/JS اصطناعيًا، ولم يحوّل إلى تطبيق React.
-
-## توضيح مبرر PostGIS — v0.2.1 / SRC-07
-
-مصدر موحد لبيانات الأصل وموقعه، وعمليات الحدود والتقارب داخل DB يقدمها API، دون GIS Server إضافي للنطاق الحالي. لا نفترض أن ArcGIS Enterprise ينسخ البيانات بالضرورة؛ يمكنه reference registered data. مصدر خريطة الأساس والترخيص يبقى مستقلًا، وbackup/cache/snapshots ليست ملغاة بهذا المبرر. تغيير DB Provider يحتاج مراجعة خصائص PostGIS/pg_trgm وترحيلًا واختبار تكافؤ؛ لا دعم عدة مزودين الآن. التفاصيل والمصادر في [Solution Design](Solution-Design.md) و[قرار التوضيح SRC-07](../sources/Client-PostGIS-Rationale.md). لم تتغير DB/API أو المتطلبات أو التقديرات أو حالة اعتماد G3 بهذا التحديث.
+**الاعتماد التالي:** موافقة Business Owner صراحة على **Engineering v0.3 وملاحقه** في [#100](https://github.com/Xsamii/geoassets/issues/100). هذه الموافقة ما زالت PENDING. المراجعة البصرية [#97](https://github.com/Xsamii/geoassets/issues/97) مستمرة بالتوازي. كل مهام التطبيق Blocked وجميع57 معيار تطبيق NOT RUN؛ لا scaffold أو build أوDB أوapp tests أوdeployment نفذتها هذه الحزمة. نجاح الوثائق وفحص source dataset لا يثبت نجاح التطبيق. لا استثناء يكمل معيارًا إلزاميًا فاشلًا أو غير منفذ.

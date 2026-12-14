@@ -1,0 +1,6 @@
+{
+  "scope": "Document validator negative control, not app test",
+  "mutation": "Remove mandatory errorsConcurrencyTransaction from first task",
+  "observed": "Rejected",
+  "reason": "T-01-01-01: missing mandatory technical dimension"
+}

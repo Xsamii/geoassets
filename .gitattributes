@@ -8,3 +8,14 @@ docs/sources/Client-Review-v0.2-Decisions.txt -text whitespace=cr-at-eol
 
 # Skill provenance hashes cover exact bytes; preserve upstream line endings.
 .agents/skills/** -text whitespace=-blank-at-eol,cr-at-eol
+
+docs/sources/Client-Engineering-Review-G3.txt -text whitespace=cr-at-eol
+
+# Source dataset checksum covers the exact downloaded bytes.
+docs/engineering/evidence/boundary-source/*.geojson -text
+
+# Preserve third-party licence and raw evaluation output bytes/notices.
+docs/engineering/evidence/boundary-source/ODbL-1.0.txt -text whitespace=-blank-at-eol,cr-at-eol
+docs/process/evaluations/TaskSpec-Comparison-02/output-*.md -text whitespace=-blank-at-eof
+# Normalize locally generated JSON line endings.
+docs/engineering/evidence/*/task-spec-negative-fixture.json text eol=lf

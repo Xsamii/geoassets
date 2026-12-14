@@ -85,6 +85,8 @@ To update an imported skill: inspect the candidate commit and license, use the s
 
 ## v0.3 behavioural evaluation and lifecycle clarification
 
+Historical BA preparation note below; BA v0.3 is now approved in SRC-04. The current G3 comparison is linked at the end of this catalogue.
+
 DR-01 through DR-10 are now approved in SRC-03, while BA phase approval remains pending. The two GeoAssets-authored skills were updated to the new field/search/password/growth requirements; upstream copies remain pinned and unchanged. See [behavioural evaluation](process/SKILL-EVALUATION.md), [delivery lifecycle](process/DELIVERY-LIFECYCLE.md) and [time records](process/TIME-TRACKING.md). No independent skill-output benchmark, application acceptance or time/cost saving has been established by packaging tests.
 
 ## Design reference used in PD v0.2 (not an installed eighth Skill)
@@ -94,3 +96,7 @@ At the user's request, [Taste](https://www.tasteskill.dev/) and `design-taste-fr
 ## SRC-05 adaptation and current-source check
 
 Two intended local changes: acceptance-testing and verification-before-completion explicitly forbid treating an approved exception as satisfaction of a mandatory failed/unrun requirement. Their entrypoint hashes were updated; other files/licenses/upstream pins are unchanged. Engineering alternatives used ASP.NET reference guidance conditionally; its March2026 statement that .NET11 is preview is historical. The December2026 official support policy supersedes that fact; no silent upstream rewrite. See Solution-Design.md and EV-ENG-01/EV-REUSE-01.
+
+## SRC-08 — reusable task specifications and bounded comparison
+
+One intended adapter change references [TASK-TECHNICAL-SPEC](process/TASK-TECHNICAL-SPEC.md) before authorized coding: method/components/contracts/security/transactions/dependencies/independent tests/Done and explicit estimate dimensions. Only the geoassets-implementation entrypoint hash was refreshed; upstream pins, licences and total seven Skills/38files are unchanged. [Actual paired planning exercise](process/evaluations/TaskSpec-Comparison-02/README.md) preserves raw with/without outputs, predeclared rubric, observed intervals and limitations. It supports bounded reuse; no implementation benchmark or time/cost savings claim.

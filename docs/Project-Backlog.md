@@ -4,7 +4,7 @@
 
 SRC-05 allows engineering without Product Design approval. #97 remains visual review, #100 is required explicit engineering approval before Implementation. Existing103 items:12 Epics,29 Stories,59 Tasks,3 design Bugs;91 native parent-child links.19 Done (16 BA items +3 retested design bugs),15 In Review (design/engineering governance),69 Blocked application delivery items. No application Feature complete.
 
-[Engineering plan](engineering/README.md) refines40 existing delivery Tasks and57 planned TC cases, all application results NOT RUN. [Design System](product-design/Design-System.md) and [transfer exercise](process/evaluations/RoomBook-Transfer-01.md) continue visual/method review. No duplicated application Stories/Tasks created for this study.
+[Engineering v0.3](engineering/README.md) adds [task-level specifications](engineering/Task-Specifications.md) and AI-assisted forecasts to40 existing delivery Tasks and57 planned TC cases, all application results NOT RUN. [Design System](product-design/Design-System.md) and [transfer exercise](process/evaluations/RoomBook-Transfer-01.md) continue visual/method review. No duplicated application Stories/Tasks created for this study.
 
 ## E-00 — Business Analysis review and approval
 
@@ -125,4 +125,4 @@ The user confirms React experience and frontend preference. [Engineering v0.2](e
 
 ## SRC-07 — PostGIS architecture rationale
 
-[Engineering v0.2.1](engineering/README.md) clarifies one authoritative asset/location source and no extra GIS service-server component for current functions. ArcGIS referenced-data deployment need not copy data. Basemap selection, backup/cache costs and provider-specific migration work remain separate. [Source](sources/Client-PostGIS-Rationale.md). No Task/state/hierarchy or business-scope change; G3/#100 remains open and Implementation blocked.
+[Engineering v0.3](engineering/README.md) clarifies one authoritative asset/location source and no extra GIS service-server component for current functions. ArcGIS referenced-data deployment need not copy data. Basemap selection, backup/cache costs and provider-specific migration work remain separate. [Source](sources/Client-PostGIS-Rationale.md). No Task/state/hierarchy or business-scope change; G3/#100 remains open and Implementation blocked.

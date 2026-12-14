@@ -1,0 +1,2 @@
+Verified 7 skills and 38 files: inventory, hashes, entrypoints and licenses.
+Packaging check only; no application or browser tests were executed.
