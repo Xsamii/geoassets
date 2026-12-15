@@ -54,3 +54,7 @@
 ## SRC-06 — frontend direction
 
 14/12/2026: [SRC-06](sources/Client-React-Direction.md) يؤكد خبرة React وتفضيل فصل كود الواجهة والباك. اتُّخذ React/TypeScript اتجاهًا للفرونت في Engineering v0.3؛ لا يعني ذلك اعتماد .NET/DB/الاستضافة أو الدراسة كاملة. #100 ما زال مفتوحًا، وImplementation محجوب حتى الاعتماد الهندسي الصريح.
+
+## SRC-09 — first-release target /15December2026
+
+The user selected a limited first runnable release (sign-in, categories, asset registration, map and proximity) targeted for5working days x8hours after explicit G3 approval. The [detailed release boundary and daily allocation](engineering/Delivery-Plan.md#first-release-target--src-09-15december2026) form part of the pending engineering review. Remaining full-product scope and mandatory acceptance remain open; no test waiver, automatic G3 approval, application-agent delegation or implementation authorization is supplied by this scheduling direction.

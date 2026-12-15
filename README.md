@@ -17,6 +17,10 @@
 - [40 مهمة تطبيق قائمة وتفصيلها الهندسي](docs/engineering/Task-Plan.csv)، [57 TC مخططة](docs/engineering/Test-Cases.csv). جميع نتائج التطبيق **NOT RUN**؛ لا App Feature مكتمل من نجاح وثائق أو prototype.
 - [Skills](docs/Skills-Catalog.md)، [التقييم العملي وحدوده](docs/process/SKILL-EVALUATION.md)، [الوقت المقاس مقابل التقديرات](docs/process/TIME-TRACKING.md)، [السجل](docs/tracking/Time-Log.csv).
 
+## هدف أول إصدار والتسليم
+
+أكد المستخدم في [SRC-09](docs/sources/Client-First-Release-Target.md) أول إصدار محدود R0.1 خلال5أيام عمل x8ساعات بعد G3: الدخول والتصنيفات وتسجيل الأصول والخريطة والتقارب، ثم بقية النطاق لاحقًا. [الجدول اليومي وحدود الإصدار](docs/engineering/Delivery-Plan.md#first-release-target--src-09-15december2026). هذا هدف40ساعة، وليس موعدًا مضمونًا أو اكتمالًا لكل المتطلبات؛ التحديث الحالي في الفرع، وحزمة engineering-v0.3-review السابقة snapshot تاريخي قبل هذا التعديل.
+
 ## الاعتماد التالي والحزمة
 
 المطلوب مراجعة Engineering v0.3 وقرارات ED-01–ED-12، بما فيها مقارنة البدائل ومواصفات المهام وخطة AI ومرجع الحدود ومزود البلاطات والسياسات الهندسية وظروف الأداء. [#97](https://github.com/Xsamii/geoassets/issues/97) مراجعة بصرية مفتوحة لا تحجب الهندسة. [#100](https://github.com/Xsamii/geoassets/issues/100) بوابة الاعتماد الهندسي المفتوحة قبل Implementation. لا خدمات مدفوعة أو نشر تطبيق أو إنشاء قاعدة بيانات تم هنا.

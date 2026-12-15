@@ -1,5 +1,11 @@
 # Engineering v0.3 — review evidence and limits
 
+## Schedule addendum — SRC-09 /15December2026
+
+The requested first runnable-release deadline is5working days ×8hours =40scheduled hours after G3. The eight-hour assumption supersedes the earlier six-hour illustration. Existing bottom-up forecasts and all57mandatory AC remain unchanged; full-scope AI capacity is8–21days before nonoverlapped review/check/waits. The user confirmed the limited pilot: sign-in, categories, registration, map and proximity, with remaining product work later. Detailed boundaries/slices and deferred mandatory work are explicit; no implementation authorization or success claim is recorded. [Target and proposed daily allocation](Delivery-Plan.md#first-release-target--src-09-15december2026).
+
+[Scoped schedule/document checks](evidence/ENG-REVIEW-20261215T083443056569Z/report.json): ENG-C03/C04/C05/C07 =4PASS,0FAIL,0NOT RUN; verifies unchanged traceability/approved definitions,8-hour/40-hour arithmetic and links. Other unchanged evidence below is reused; this is not a new full ten-check run or any application test/acceptance. #100 remains open.
+
 ## Current SRC-08 readiness review
 
 [Full ten-check document review](evidence/ENG-REVIEW-20261214T120549351338Z/report.json): **10 PASS /0 FAIL /0 NOT RUN**, exit0. Checks cover formal OpenAPI3.1,23 declared API operations/auth/preconditions, unchanged57 approved AC and40 task links, separate AI/human/machine estimate arithmetic/DAG, unchanged actual prototype hashes, local links, seven Skills/38files/five verifier regressions, every task's mandatory technical dimensions/references, and pinned boundary/comparison artifact hashes. These are **document/fixture checks, not app/DB/security/load/visual acceptance**. G3/#100 remains PENDING; application AC remain NOT RUN.

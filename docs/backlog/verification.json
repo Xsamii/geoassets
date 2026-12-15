@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T12:04:37.544Z",
+  "checkedAt": "2026-12-15T08:34:02.378Z",
   "project": "https://github.com/users/Xsamii/projects/1",
   "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.3 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "issues": 103,
@@ -72,7 +72,10 @@
     "frontend": "React + TypeScript/Vite; backend ASP.NET Core Web API; no Implementation before #100 approval",
     "databaseRationaleSource": "SRC-07",
     "readinessReviewSource": "SRC-08",
-    "engineeringReviewVersion": "0.3"
+    "engineeringReviewVersion": "0.3",
+    "firstReleasePlanSource": "SRC-09",
+    "firstReleaseTarget": "R0.1 limited pilot;5working days x8hours after G3; remaining approved product scope follows",
+    "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label"
   },
   "errors": [],
   "scope": "Verifies actual GitHub fields/hierarchy/declared blockers and gate states only; does not approve stages or execute application tests. All application acceptance remains NOT RUN."

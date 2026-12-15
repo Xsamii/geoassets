@@ -1,0 +1,17 @@
+# SRC-09 — First-release delivery target
+
+Recorded15December2026 from the user's message:
+
+> خلي اول release تطلع في 5 ايام عمل باعتبار ان يوم العمل 8 ساعات
+
+Planning direction: target the first runnable application release at the end of five working days, eight hours per day (40 scheduled hours). Day1 starts after explicit G3 approval and availability of the agreed execution environment; no calendar start date or working-week pattern has been supplied.
+
+This replaces the earlier illustrative six-hour workday assumption. It is a requested delivery target, not measured throughput, actual effort, application acceptance or permission to start Implementation. The full approved BA/DR/AC scope and required evidence remain unchanged. A partial first delivery must be explicitly identified and reviewed; it cannot make deferred mandatory requirements PASS or declare the complete application ready.
+
+The previous40-task forecasts remain estimates rather than being divided or reduced to match a deadline. #100 remains the engineering approval gate.
+
+The user then explicitly selected the limited first-delivery option:
+
+> إصدار أولي: الدخول، التصنيفات، تسجيل الأصول، الخريطة والتقارب؛ واستكمال الباقي لاحقًا
+
+This confirms a phased first-release direction, not full-product completion in40hours. R0.1 scope/daily allocations and explicit later work are recorded in the existing delivery plan. No application has been implemented or accepted; deferred mandatory requirements remain unmet until delivered and verified. The first-release timing/scope direction does not supply G3 approval.

@@ -17,6 +17,41 @@ One AI authoring lane coordinated by the project lead is the default. Human part
 
 The [40 task specifications](Task-Specifications.md) and [CSV dependency graph](Task-Plan.csv) are authoritative for individual order; batch headings do not override their edges. Foundation/photo/quality tasks have internal reviewable slices, no duplicate Stories/Tasks. QA tasks remain separate existing evidence work. A task is complete only for its mapped deliverable; its parent Feature waits for every required integrated behaviour.
 
+### First-release target — SRC-09 /15December2026
+
+**R0.1: first runnable limited pilot, targeted for the end of5working days ×8hours =40scheduled hours.** The user confirmed the limited first-release direction: sign-in, categories, asset registration, map and proximity; remaining product work follows. [Source and scope confirmation](../sources/Client-First-Release-Target.md). Day1 starts only after explicit G3 approval and an available agreed execution environment. No calendar date or working-week pattern is assumed.
+
+R0.1 is an application increment, not another synthetic prototype, a documentation release, the full approved system or Production procurement. Keep a single coordinated AI lane; limited evaluation-agent permission does not authorize application subagents. Every8-hour slot includes required review, machine checks, integration, fix/retest and packaging work; do not silently add those after Day5. Overlap independent checks/work only when no dependency waits on their result. Human reviewer availability is an explicit assumption.
+
+| Working day | Scheduled hours | Reviewable result / current parent work |
+|---|---:|---|
+| Day1 |8 | Runnable frontend/API/PostGIS foundation; sign-in/session/direct role denial; Arabic/English shell and actual checks. T-09-02-01, T-01-01-01/02, T-08-01-01 slices |
+| Day2 |8 | Bilingual category create/edit; valid Saudi point; atomic asset registration without photos; validation tests and capacity checkpoint. T-03-01-01/02, T-05-01-01, T-02-01-01/02, T-08-02-01 slices |
+| Day3 |8 | Real map/list/details/status legend and co-located selection;≤10m warning/explicit continuation; authoritative save-time check and lost-response safety. T-05-02-01/02, T-06-01-01/02, T-09-01-01 slices |
+| Day4 |8 | Integrated candidate; real authorization/geography/proximity/idempotency/concurrency/browser regressions; fix/retest and freeze. T-05-01-02, T-09-01-02, T-08-01-02, T-08-02-02, T-09-02-02 slices |
+| Day5 |8 | Required R0.1 regression/performance/device evidence, corrections/retests, human go/no-go; runnable artifact/setup/checksum. T-09-02-02, T-09-03-01/02 slices |
+| **Total** | **40** | **Deadline allocation, not measured throughput or a new40-task estimate** |
+
+**Detailed first-release boundary for G3 review:** secure sign-in/logout and role-protected access; category Arabic/English creation/editing; asset name/category/condition/notes/point registration with immutable server number/time, without the photo workflow; complete unfiltered map/list/detail browse with clear status text/legend and reachable co-located assets; real Saudi boundary admission and same-category/nondeleted inclusive10m warning with explicit continuation. The exposed screens support Arabic/English and the applicable Gregorian/Riyadh presentation. Controlled first-administrator provisioning retains the proposed security policy; viewer-role tests use isolated fixtures, not a new default credential or public account-registration route.
+
+**Later work, explicitly still open:** account-management/password-reset UI and full admin lifecycle; photo upload/replace/remove; asset edit/delete and edit-time proximity; category deletion; full normalized search/date/category/status filters; global indicators; remaining complete-product compatibility/growth/acceptance coverage. No date for the complete product is promised from this five-day target. This is delivery phasing, not deletion of approved BA/DR/AC. A narrower first delivery does not mark its deferred mandatory scope PASS or complete.
+
+R0.1 exposes only implemented, verified operations. Full future API routes/forms are not made usable merely because OpenAPI already specifies them; unsupported writes/uploads/filter options must be clearly unavailable/rejected, never silently ignored. Hidden buttons alone do not enforce server access. Map outage keeps the implemented list/details available; required boundary/proximity outage blocks save. Actor/live role, CSRF, row/unique/FK constraints, stable operation keys and atomic outcomes are prerequisites of exposed writes, not optional later polish.
+
+Existing Task references above mean **technical slices**, not promises that their full40-task dependencies or full TC sets are complete by that day. For example, unfiltered browse does not complete the shared-filter Task; no-photo creation does not complete photo acceptance; a performance run on R0.1 routes does not complete all full-product performance coverage. Do not bypass the existing DAG to mark a parent Done. A release slice is integrated only after its own critical prerequisites/independent tests pass; parent Tasks/Stories/Features stay incomplete until all their original scope/dependencies are satisfied.
+
+| Required R0.1 evidence | Existing AC/TC parent references; verify applicable subcases, not automatic whole-AC completion |
+|---|---|
+| Sign-in and direct authorization | AC/TC-01/02/07/08/09/56: credentials, roles, protected API/photo-equivalent access as exposed, live account checks, no signup |
+| Categories and no-photo registration | AC/TC-10/11/12/13/14/20/21/56: bounds, immutable IDs/time, FK/unique races and bilingual labels |
+| Real map/location and proximity | AC/TC-28/29/30/31/33/42/44/52: complete unfiltered set, overlap discovery, inside/on/outside/island fixtures,9.9/10/10.1m, warning/continue and true outage |
+| Safe creation/retry and language/date | AC/TC-36/37/38/39/46/47/48/54: exposed text/direction/preference, Riyadh date, lost-response retry, no duplicated asset, sanitized logs |
+| Runnable handover and relevant quality | AC/TC-49/50/51/52/53/55/57: applicable pilot routes/quality conditions, declared nonapplicable filtering routes remain deferred; observed size scenarios do not substitute for full-product acceptance |
+
+Record executable release subcase IDs under existing TC parents; list covered/deferred subcases explicitly. Shared whole AC remains unmet until all required subcases across releases pass. Current application results remain NOT RUN. No new business AC, waiver or automatic release approval is invented.
+
+**Feasibility and checkpoints:** the40-hour target is aggressive and unvalidated. The64–167.5AI-hour full-product forecast is preserved; the requested8-hour day gives8–21capacity days for that larger scope before nonoverlapped review/check/waits. Reusing parts of a parent task does not prove a proportional reduction. Measure actual work immediately; recalibrate after the first3–5actually verified task results when available. At the end of Day2, report the remaining gap against40hours; do not wait for Day5 or silently shrink the selected pilot. Day4 freezes a viable candidate, not an incomplete requirement as Done. Day5 releases only with the required R0.1 evidence and human go/no-go; if a mandatory check is failed/unrun, report the missed target/blockers and preserve the failed result. No guaranteed date, causal speedup or fictitious extra AI capacity.
+
 ## 2. What AI and humans do
 
 | Work | AI / automation | Human decision or review |
@@ -42,7 +77,7 @@ The [machine-readable model](Estimate-Model.json) derives from every [Task-Plan]
 | Machine verification runtime |15–60hours | Forecast for actual builds/DB/browser/load work, can overlap AI/human; no existing runtime benchmark |
 | Approval/device/environment/queue waiting |Unknown | Report explicitly; do not count chat gaps as human work |
 
-Do not add these three dimensions and call the result a calendar date. Sequential AI capacity bound is64–167.5hours of that lane; a purely illustrative6hours of AI lane availability/day gives about11–28working days before external waits and nonoverlapped review/checks. This is a capacity scenario, not a delivery commitment or validated agent throughput. A six-hour availability assumption is not an observed six-hour daily session. Wide ranges reflect unknown backend maintenance skills, tooling, map/browser constraints and actual failure rate.
+Do not add these three dimensions and call the result a calendar date. Sequential AI capacity bound is64–167.5hours of that lane; the eight-hour workday requested in SRC-09 gives about8–21working days before external waits and nonoverlapped review/checks. This is a capacity scenario, not a delivery commitment or validated agent throughput. The earlier six-hour illustrative assumption is superseded by [SRC-09](../sources/Client-First-Release-Target.md). Eight-hour availability is a planning assumption, not an observed eight-hour daily session. Wide ranges reflect unknown backend maintenance skills, tooling, map/browser constraints and actual failure rate.
 
 Dependency-only AI longest path is23.5hours at low estimates and56.5hours at high estimates, **assuming otherwise unlimited lanes**. It is a dependency diagnostic, not the one-lane delivery forecast. Exact two paths are in Estimate-Model.json. The shared chain is foundation → sign-in → categories → boundary → assets; subsequent longest branches differ (photo/proximity/retry versus search/map/load), then final quality. No resource schedule pretends multiple agents or humans are already available.
 
@@ -82,5 +117,7 @@ Must be reviewed before testing, and changed by an explicit measurement decision
 Trace source/decision → Feature/Epic/Story/Task → FR/BR/AC → planned TC/subcase → actual run/environment → bug → fix SHA → retest. Update the same GitHub items with specification links and evidence as work changes; a plan link does not change application state to Done. Failed mandatory checks preserve failure, block the affected completion and reopen affected parent readiness. Design/tool/environment faults retain their separate classification.
 
 Actual app release requires approved G3, mandatory AC observed in the relevant environment, blocking defects fixed/retested, required visual/UAT/device review, reviewed runnable artifact/migrations/setup guidance and delivery authorization. AC53 remains a review of operations recommendations; future RPO/RTO/retention subscriptions are not new business gates. Documentation review releases are separately named and cannot certify application acceptance.
+
+For the SRC-09 **R0.1 limited increment**, G3 must explicitly identify its release boundary and required TC subcases. Required R0.1 checks and delivery authorization still apply; deferred mandatory full-product AC stay unmet and prevent a full-product completion claim. A pilot label cannot waive any failed/unrun mandatory check of its selected scope. Full-product release retains every original mandatory requirement and its complete evidence obligation.
 
 An approved exception cannot make an unrun/failed mandatory requirement PASS or Done. Only a clear Business Owner scope decision with changed specifications/AC/traceability can change its mandatory scope; preserve the original result/history. Check live GitHub hierarchy/blockers/status against its source policy. [Bounded with/without-Skill comparison](../process/evaluations/TaskSpec-Comparison-02/README.md) and [time log](../tracking/Time-Log.csv) report observed evidence and unavailable values honestly.

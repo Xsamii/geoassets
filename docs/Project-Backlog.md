@@ -6,6 +6,8 @@ SRC-05 allows engineering without Product Design approval. #97 remains visual re
 
 [Engineering v0.3](engineering/README.md) adds [task-level specifications](engineering/Task-Specifications.md) and AI-assisted forecasts to40 existing delivery Tasks and57 planned TC cases, all application results NOT RUN. [Design System](product-design/Design-System.md) and [transfer exercise](process/evaluations/RoomBook-Transfer-01.md) continue visual/method review. No duplicated application Stories/Tasks created for this study.
 
+[SRC-09](sources/Client-First-Release-Target.md) confirms a limited R0.1 delivery target of5working days ×8hours after G3: sign-in, categories, asset registration, map/proximity. [Daily allocation and deferred work](engineering/Delivery-Plan.md#first-release-target--src-09-15december2026) reference slices under existing Tasks, not new duplicate items or completed parents. Remaining full-product requirements stay open; all application statuses and #100 remain unchanged.
+
 ## E-00 — Business Analysis review and approval
 
 [E-00: Business Analysis review and approval](https://github.com/Xsamii/geoassets/issues/1) · Business Analysis · Done

@@ -62,5 +62,119 @@
   "calibration": "After3–5 actually accepted task results, replace forecasts using observed AI intervals, human review, machine runtime, failures/retests and queue waits; keep old forecast as history",
   "actualTokenUsage": null,
   "actualCost": null,
-  "historicalEstimate": "1934c27658917799c8f867ce5531983a40f9fb3a:docs/engineering/Estimate-Model.json (superseded, not a control measurement)"
+  "historicalEstimate": "1934c27658917799c8f867ce5531983a40f9fb3a:docs/engineering/Estimate-Model.json (superseded, not a control measurement)",
+  "workdayHours": 8,
+  "workdaySource": "SRC-09",
+  "fullScopeAiCapacityDays": {
+    "low": 8.0,
+    "high": 20.9375
+  },
+  "requestedFirstReleaseTarget": {
+    "workingDays": 5,
+    "hoursPerDay": 8,
+    "scheduledHours": 40,
+    "start": "After explicit G3 approval and available execution environment; no calendar date supplied",
+    "scope": "R0.1 limited pilot: sign-in, categories, asset registration, geographic map/details and proximity; remaining product work follows",
+    "status": "Five-day target and limited first-release direction confirmed by user; G3 approval still pending"
+  },
+  "firstReleasePlan": {
+    "id": "R0.1",
+    "source": "SRC-09",
+    "kind": "Timeboxed delivery target, not a bottom-up forecast or measured completion",
+    "scopeDirection": "Confirmed by user; no approval to start implementation",
+    "workingDays": 5,
+    "hoursPerDay": 8,
+    "scheduledHours": 40,
+    "fullProductScopeUnchanged": true,
+    "deferredMandatoryRequirementsRemainUnmet": true,
+    "forecastsReestimated": false,
+    "resourceAssumption": "One coordinated AI authoring lane; available human decision/review. No application subagents assumed authorized.",
+    "timeAccounting": "All required integration, review, machine checks, fixes/retests and packaging must fit the five eight-hour slots; independent work/checks may overlap, never count the same hour twice or move blocking tests outside the deadline.",
+    "days": [
+      {
+        "day": 1,
+        "hours": 8,
+        "focus": "Runnable frontend/API/PostGIS foundation, sign-in/session/direct role denial, Arabic/English shell and real checks",
+        "taskSlices": [
+          "T-09-02-01",
+          "T-01-01-01",
+          "T-01-01-02",
+          "T-08-01-01"
+        ]
+      },
+      {
+        "day": 2,
+        "hours": 8,
+        "focus": "Bilingual category create/edit, valid Saudi reference-point input and atomic no-photo asset registration; tests and measured capacity checkpoint",
+        "taskSlices": [
+          "T-03-01-01",
+          "T-03-01-02",
+          "T-05-01-01",
+          "T-02-01-01",
+          "T-02-01-02",
+          "T-08-02-01"
+        ]
+      },
+      {
+        "day": 3,
+        "hours": 8,
+        "focus": "Real map/list/detail/status legend, co-located selection and inclusive10m warning/confirmation; compose authoritative save-time recheck and lost-response safety",
+        "taskSlices": [
+          "T-05-02-01",
+          "T-05-02-02",
+          "T-06-01-01",
+          "T-06-01-02",
+          "T-09-01-01"
+        ]
+      },
+      {
+        "day": 4,
+        "hours": 8,
+        "focus": "Candidate integration and real authorization/boundary/proximity/idempotency/concurrency/browser regressions; fix/retest blockers, freeze candidate",
+        "taskSlices": [
+          "T-05-01-02",
+          "T-09-01-02",
+          "T-08-01-02",
+          "T-08-02-02",
+          "T-09-02-02"
+        ]
+      },
+      {
+        "day": 5,
+        "hours": 8,
+        "focus": "Required R0.1 regression/load/device evidence, corrections/retests, human go/no-go and immutable runnable artifact/setup/checksum",
+        "taskSlices": [
+          "T-09-02-02",
+          "T-09-03-01",
+          "T-09-03-02"
+        ]
+      }
+    ],
+    "sliceRule": "Task IDs refer to existing parent work. A release slice can be partial and never completes a parent Task/Story/Feature or its full dependency/AC obligation. Full parent dependencies remain authoritative; exposure waits for all slice-critical dependencies and checks.",
+    "deferred": [
+      "Account administration/reset UI and full administrator lifecycle",
+      "Asset photo upload/replacement/removal",
+      "Asset edit/delete and edit-time proximity cases",
+      "Category deletion",
+      "Full normalized search/date/category/status filtering",
+      "Global dashboard indicators",
+      "Complete-product compatibility/growth/acceptance coverage beyond R0.1 routes"
+    ],
+    "qualityGates": [
+      "Explicit G3 approval before implementation",
+      "Real PostgreSQL/PostGIS/API/browser evidence for all exposed paths and adverse cases",
+      "No unsafe public writes, broken authorization, duplicate commands or invalid geographic admission",
+      "No failed/unrun mandatory R0.1 check counted PASS",
+      "Human visual/acceptance go-no-go before delivery; no release solely because Day5 ends"
+    ],
+    "checkpoints": [
+      "End of Day1: actual runnable sign-in slice and tool/throughput evidence",
+      "End of Day2: compare accepted outcomes/remaining scope with40-hour target; raise capacity gap immediately",
+      "End of Day4: viable frozen candidate with blocker list; no silent scope reduction",
+      "End of Day5: release only if required R0.1 evidence/approval satisfied; otherwise report missed target and remaining blockers"
+    ],
+    "risk": "Aggressive, unvalidated40-hour target. Existing full-parent forecasts are not reduced; slice estimates require calibration from actual approved implementation. No numerical confidence/savings invented.",
+    "applicationAcceptance": "NOT RUN",
+    "engineeringApproval": "PENDING"
+  }
 }

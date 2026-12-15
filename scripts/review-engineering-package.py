@@ -114,6 +114,21 @@ def estimate_math():
         assert sum(float(next(t for t in tasks if t['task_id']==i)[bound]) for i in path)==longest(bound)
         assert all(path[n-1] in graph[path[n]] for n in range(1,len(path)))
     assert model['actualTokenUsage'] is None and model['actualCost'] is None
+    assert model['workdayHours']==8 and model['workdaySource']=='SRC-09'
+    target=model['requestedFirstReleaseTarget']
+    assert target['workingDays']==5 and target['hoursPerDay']==8
+    assert target['scheduledHours']==target['workingDays']*target['hoursPerDay']==40
+    for bound in ('low','high'):
+        assert model['fullScopeAiCapacityDays'][bound]==model['totals']['aiElapsedHours'][bound]/model['workdayHours']
+    pilot=model['firstReleasePlan']
+    assert pilot['id']=='R0.1' and pilot['source']=='SRC-09'
+    assert pilot['scheduledHours']==sum(day['hours'] for day in pilot['days'])==40
+    assert [day['day'] for day in pilot['days']]==list(range(1,6))
+    assert all(day['hours']==8 and day['focus'] and day['taskSlices'] for day in pilot['days'])
+    assert {task for day in pilot['days'] for task in day['taskSlices']}<=set(graph)
+    assert pilot['fullProductScopeUnchanged'] and pilot['deferredMandatoryRequirementsRemainUnmet']
+    assert not pilot['forecastsReestimated'] and pilot['deferred']
+    assert pilot['applicationAcceptance']=='NOT RUN' and pilot['engineeringApproval']=='PENDING'
 
 
 def validate_task_specs(values):
