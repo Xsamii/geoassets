@@ -19,7 +19,7 @@
 
 ## هدف أول إصدار والتسليم
 
-أكد المستخدم في [SRC-09](docs/sources/Client-First-Release-Target.md) أول إصدار محدود R0.1 خلال5أيام عمل x8ساعات بعد G3: الدخول والتصنيفات وتسجيل الأصول والخريطة والتقارب، ثم بقية النطاق لاحقًا. [الجدول اليومي وحدود الإصدار](docs/engineering/Delivery-Plan.md#first-release-target--src-09-15december2026). هذا هدف40ساعة، وليس موعدًا مضمونًا أو اكتمالًا لكل المتطلبات؛ التحديث الحالي في الفرع، وحزمة engineering-v0.3-review السابقة snapshot تاريخي قبل هذا التعديل.
+هدف المستخدم في [SRC-09](docs/sources/Client-First-Release-Target.md) هو40ساعة. [SRC-10](docs/sources/Client-R01-Estimate-and-Search.md) أضاف البحث بالاسم ورقم الأصل وطلب التقدير التفصيلي:51ساعة تشمل التنفيذ والاختبارات والإصلاح والمراجعة، أو49.5ساعة منقضية بتداخل مشروط؛ المتفائل/المتحفظ35–79ساعة. التوصية7أيام عمل حتى8ساعات/يوم بعد G3؛40ساعة لا تكفي للتقدير المرجح. [الجدول والتفاصيل](docs/engineering/Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026)، [تقدير كل Task](docs/engineering/R0.1-Task-Estimates.csv). التحديث في الفرع، وZIP السابق snapshot تاريخي.
 
 ## الاعتماد التالي والحزمة
 

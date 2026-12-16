@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only GitHub tracking verifier only; no app build/benchmark",
+  "initialAttempt": {
+    "launcher": "Previously recorded ignored dist/design-node-path.txt",
+    "result": "NOT RUN: launcher no longer found",
+    "observedProcessExit": 1
+  },
+  "recovery": {
+    "launcher": "Existing node resolved from PATH",
+    "observedNodeVersion": "v16.20.2",
+    "command": "scripts/verify-github-backlog.cjs --index docs/backlog/issue-index.json",
+    "result": "PASS for tracking fields/hierarchy/declared gates only",
+    "observedProcessExit": 0
+  },
+  "limits": "No tool installation/global change, no application runtime selection or Node16 app compatibility/security claim. Proposed application build tooling remains Node24; G3 pending."
+}

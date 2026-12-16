@@ -19,3 +19,7 @@ This confirms a phased first-release direction, not full-product completion in40
 ## Clarification16December2026
 
 The user asked for the basis of the40-hour calculation and the missing search method in the daily plan. The requested capacity is5×8hours; the equal daily allocations were not derived from an independent R0.1 effort forecast. This planning gap is now explicit in the model and delivery plan, without inventing velocity or scaling full-parent estimates. The plan now links/describes normalized PostgreSQL substring name/number search (deferred from R0.1) and PostGIS proximity search (included). Asking about the method does not itself move text search into the first release or authorize implementation.
+
+## Subsequent direction — SRC-10
+
+The later [explicit instruction](Client-R01-Estimate-and-Search.md) adds name/asset-number search and requests actual release-slice estimates. It supersedes the earlier text-search deferral and missing-estimate state above, while preserving their history and the original40-hour target. Current forecast/recommendation is in Delivery-Plan.md; implementation still requires G3.

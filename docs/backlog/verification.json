@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T08:34:02.378Z",
+  "checkedAt": "2026-12-16T09:48:41.708Z",
   "project": "https://github.com/users/Xsamii/projects/1",
   "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.3 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "issues": 103,
@@ -73,9 +73,16 @@
     "databaseRationaleSource": "SRC-07",
     "readinessReviewSource": "SRC-08",
     "engineeringReviewVersion": "0.3",
-    "firstReleasePlanSource": "SRC-09",
-    "firstReleaseTarget": "R0.1 limited pilot;5working days x8hours after G3; remaining approved product scope follows",
-    "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label"
+    "firstReleasePlanSource": "SRC-10",
+    "firstReleaseTarget": "Requested40h limited pilot now includes name/number search; independent51h /49.5conditional elapsed; seven8-hour days recommended, not approved deadline",
+    "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label",
+    "firstReleaseEstimate": {
+      "serialExpectedHours": 51,
+      "conditionalElapsedHours": 49.5,
+      "lowScenarioHours": 35,
+      "highScenarioHours": 79,
+      "existingParentTasks": 26
+    }
   },
   "errors": [],
   "scope": "Verifies actual GitHub fields/hierarchy/declared blockers and gate states only; does not approve stages or execute application tests. All application acceptance remains NOT RUN."

@@ -128,3 +128,7 @@ The user confirms React experience and frontend preference. [Engineering v0.2](e
 ## SRC-07 — PostGIS architecture rationale
 
 [Engineering v0.3](engineering/README.md) clarifies one authoritative asset/location source and no extra GIS service-server component for current functions. ArcGIS referenced-data deployment need not copy data. Basemap selection, backup/cache costs and provider-specific migration work remain separate. [Source](sources/Client-PostGIS-Rationale.md). No Task/state/hierarchy or business-scope change; G3/#100 remains open and Implementation blocked.
+
+## SRC-10 — R0.1 search and independent estimate
+
+[Source](sources/Client-R01-Estimate-and-Search.md) includes name/asset-number search in the pilot. [Detailed estimate](engineering/Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026) sizes15technical work packages and [rolls up26existing Task IDs](engineering/R0.1-Task-Estimates.csv), without duplicate GitHub items or parent completion.51serialized hours /49.5conditional elapsed;35–79scenario range.40hours remains requested; seven8-hour days is recommended, not an approved changed deadline. Full combined filters remain later; all application/gate states unchanged.

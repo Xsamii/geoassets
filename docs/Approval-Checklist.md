@@ -58,3 +58,7 @@
 ## SRC-09 — first-release target /15December2026
 
 The user selected a limited first runnable release (sign-in, categories, asset registration, map and proximity) targeted for5working days x8hours after explicit G3 approval. The [detailed release boundary and daily allocation](engineering/Delivery-Plan.md#first-release-target--src-09-15december2026) form part of the pending engineering review. Remaining full-product scope and mandatory acceptance remain open; no test waiver, automatic G3 approval, application-agent delegation or implementation authorization is supplied by this scheduling direction.
+
+## SRC-10 — R0.1 search/estimate update
+
+The user includes name/asset-number search in the first pilot and requests a detailed estimate. The [review baseline addendum](engineering/Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026) now forecasts51hours (49.5conditional elapsed) with35–79scenarios. The requested40-hour capacity is not supported by the expected estimate; seven8-hour days is recommended without assuming owner acceptance of an extended deadline. Existing G3 remains required before implementation; no failed/unrun mandatory pilot or deferred full-product AC becomes PASS.

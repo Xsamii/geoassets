@@ -2353,8 +2353,15 @@
     "databaseRationaleSource": "SRC-07",
     "readinessReviewSource": "SRC-08",
     "engineeringReviewVersion": "0.3",
-    "firstReleasePlanSource": "SRC-09",
-    "firstReleaseTarget": "R0.1 limited pilot;5working days x8hours after G3; remaining approved product scope follows",
-    "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label"
+    "firstReleasePlanSource": "SRC-10",
+    "firstReleaseTarget": "Requested40h limited pilot now includes name/number search; independent51h /49.5conditional elapsed; seven8-hour days recommended, not approved deadline",
+    "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label",
+    "firstReleaseEstimate": {
+      "serialExpectedHours": 51,
+      "conditionalElapsedHours": 49.5,
+      "lowScenarioHours": 35,
+      "highScenarioHours": 79,
+      "existingParentTasks": 26
+    }
   }
 }

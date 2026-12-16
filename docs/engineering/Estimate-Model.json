@@ -74,14 +74,14 @@
     "hoursPerDay": 8,
     "scheduledHours": 40,
     "start": "After explicit G3 approval and available execution environment; no calendar date supplied",
-    "scope": "R0.1 limited pilot: sign-in, categories, asset registration, geographic map/details and proximity; remaining product work follows",
-    "status": "Five-day target and limited first-release direction confirmed by user; G3 approval still pending"
+    "scope": "R0.1: sign-in, categories, no-photo asset registration, map/details/proximity AND approved name/asset-number search; other work follows",
+    "status": "Requested40-hour stretch target retained; independent estimate recommends seven8-hour days; G3 pending"
   },
   "firstReleasePlan": {
     "id": "R0.1",
-    "source": "SRC-09",
-    "kind": "Timeboxed delivery target, not a bottom-up forecast or measured completion",
-    "scopeDirection": "Confirmed by user; no approval to start implementation",
+    "source": "SRC-10",
+    "kind": "Independent release-slice engineering forecast against the requested40-hour target; not measured throughput",
+    "scopeDirection": "User explicitly includes name/asset-number text search; full combined filters and earlier deferred functions remain later work; G3 pending",
     "workingDays": 5,
     "hoursPerDay": 8,
     "scheduledHours": 40,
@@ -91,6 +91,1617 @@
     "resourceAssumption": "One coordinated AI authoring lane; available human decision/review. No application subagents assumed authorized.",
     "timeAccounting": "All required integration, review, machine checks, fixes/retests and packaging must fit the five eight-hour slots; independent work/checks may overlap, never count the same hour twice or move blocking tests outside the deadline.",
     "days": [
+      {
+        "day": 1,
+        "hours": 8,
+        "focus": "التجهيز وبيئة الاختبار / الجداول والقيود والمهاجرات / الدخول والجلسات والصلاحيات",
+        "units": [
+          {
+            "unitId": "R01-01",
+            "hours": 3.5
+          },
+          {
+            "unitId": "R01-02",
+            "hours": 3.5
+          },
+          {
+            "unitId": "R01-03",
+            "hours": 1.0
+          }
+        ],
+        "taskSlices": [
+          "T-01-01-01",
+          "T-01-01-02",
+          "T-02-01-01",
+          "T-02-01-02",
+          "T-04-01-01",
+          "T-04-01-02",
+          "T-05-01-01",
+          "T-05-01-02",
+          "T-09-02-01"
+        ]
+      },
+      {
+        "day": 2,
+        "hours": 8,
+        "focus": "الدخول والجلسات والصلاحيات / منع تكرار الحفظ ونتيجته المجهولة",
+        "units": [
+          {
+            "unitId": "R01-03",
+            "hours": 4.0
+          },
+          {
+            "unitId": "R01-08",
+            "hours": 4.0
+          }
+        ],
+        "taskSlices": [
+          "T-01-01-01",
+          "T-01-01-02",
+          "T-09-01-01",
+          "T-09-01-02"
+        ]
+      },
+      {
+        "day": 3,
+        "hours": 8,
+        "focus": "منع تكرار الحفظ ونتيجته المجهولة / إنشاء التصنيفات وتعديلها / اختيار الموقع وحدود المملكة / فحص التقارب والتحذير",
+        "units": [
+          {
+            "unitId": "R01-08",
+            "hours": 0.25
+          },
+          {
+            "unitId": "R01-04",
+            "hours": 2.5
+          },
+          {
+            "unitId": "R01-06",
+            "hours": 3.25
+          },
+          {
+            "unitId": "R01-07",
+            "hours": 2.0
+          }
+        ],
+        "taskSlices": [
+          "T-03-01-01",
+          "T-03-01-02",
+          "T-05-01-01",
+          "T-05-01-02",
+          "T-06-01-01",
+          "T-06-01-02",
+          "T-09-01-01",
+          "T-09-01-02"
+        ]
+      },
+      {
+        "day": 4,
+        "hours": 8,
+        "focus": "فحص التقارب والتحذير / تسجيل الأصل دون صور / القائمة والخريطة والتفاصيل",
+        "units": [
+          {
+            "unitId": "R01-07",
+            "hours": 2.5
+          },
+          {
+            "unitId": "R01-05",
+            "hours": 4.0
+          },
+          {
+            "unitId": "R01-09",
+            "hours": 1.5
+          }
+        ],
+        "taskSlices": [
+          "T-02-01-01",
+          "T-02-01-02",
+          "T-04-02-01",
+          "T-04-02-02",
+          "T-05-02-01",
+          "T-05-02-02",
+          "T-06-01-01",
+          "T-06-01-02"
+        ]
+      },
+      {
+        "day": 5,
+        "hours": 8,
+        "focus": "القائمة والخريطة والتفاصيل / البحث بالاسم ورقم الأصل / العربية والإنجليزية والتاريخ / حالات الفشل وإعادة المحاولة في الواجهة",
+        "units": [
+          {
+            "unitId": "R01-09",
+            "hours": 2.5
+          },
+          {
+            "unitId": "R01-10",
+            "hours": 3.0
+          },
+          {
+            "unitId": "R01-11",
+            "hours": 1.75
+          },
+          {
+            "unitId": "R01-12",
+            "hours": 0.75
+          }
+        ],
+        "taskSlices": [
+          "T-04-01-01",
+          "T-04-01-02",
+          "T-04-02-01",
+          "T-04-02-02",
+          "T-05-02-01",
+          "T-05-02-02",
+          "T-08-01-01",
+          "T-08-01-02",
+          "T-08-02-01",
+          "T-08-02-02",
+          "T-09-01-01",
+          "T-09-01-02"
+        ]
+      },
+      {
+        "day": 6,
+        "hours": 8,
+        "focus": "حالات الفشل وإعادة المحاولة في الواجهة / اختبارات التكامل والأمان والمتصفحات / الأداء وحجما البيانات",
+        "units": [
+          {
+            "unitId": "R01-12",
+            "hours": 1.75
+          },
+          {
+            "unitId": "R01-13",
+            "hours": 3.75
+          },
+          {
+            "unitId": "R01-14",
+            "hours": 2.5
+          }
+        ],
+        "taskSlices": [
+          "T-09-01-01",
+          "T-09-01-02",
+          "T-09-02-02",
+          "T-09-03-01",
+          "T-09-03-02"
+        ]
+      },
+      {
+        "day": 7,
+        "hours": 1.5,
+        "focus": "الأداء وحجما البيانات / حزمة التشغيل والتسليم",
+        "units": [
+          {
+            "unitId": "R01-14",
+            "hours": 0.5
+          },
+          {
+            "unitId": "R01-15",
+            "hours": 1.0
+          }
+        ],
+        "taskSlices": [
+          "T-09-02-01",
+          "T-09-02-02",
+          "T-09-03-01",
+          "T-09-03-02"
+        ]
+      }
+    ],
+    "sliceRule": "Task IDs refer to existing parent work. A release slice can be partial and never completes a parent Task/Story/Feature or its full dependency/AC obligation. Full parent dependencies remain authoritative; exposure waits for all slice-critical dependencies and checks.",
+    "deferred": [
+      "Account administration/reset UI and full administrator lifecycle",
+      "Asset photo upload/replacement/removal",
+      "Asset edit/delete and edit-time proximity cases",
+      "Category deletion",
+      "Combined date/category/status filtering",
+      "Global dashboard indicators",
+      "Complete-product compatibility/growth/acceptance coverage beyond R0.1 routes"
+    ],
+    "qualityGates": [
+      "Explicit G3 approval before implementation",
+      "Real PostgreSQL/PostGIS/API/browser evidence for all exposed paths and adverse cases",
+      "No unsafe public writes, broken authorization, duplicate commands or invalid geographic admission",
+      "No failed/unrun mandatory R0.1 check counted PASS",
+      "Human visual/acceptance go-no-go before delivery; no release solely because Day5 ends"
+    ],
+    "checkpoints": [
+      "After first3verified release units: record actual phase/machine/review/correction time and reforecast; whole parent need not be falsely closed",
+      "End Day2: compare observed throughput/remaining estimate with40-hour target; raise any gap immediately",
+      "Before final integration/load: freeze application candidate; shared/impacted failures trigger limited fix/retest",
+      "Release only with required R0.1 evidence and human go/no-go, regardless of elapsed deadline"
+    ],
+    "risk": "Uncalibrated forecast; expected49.5elapsed hours exceeds40 by9.5. Optimistic35 requires smooth setup and bounded repairs; high79 is a scenario, not a guarantee. External waits/severe failures can add time.",
+    "applicationAcceptance": "NOT RUN",
+    "engineeringApproval": "PENDING",
+    "estimateBasis": {
+      "capacityCalculation": "SRC-09 requested5days x8hours =40scheduled hours",
+      "dailyAllocationMethod": "Old equal-day assignment superseded as a forecast; detailed release-unit DAG/resource schedule below",
+      "independentReleaseSliceForecastHours": {
+        "low": 35.0,
+        "expected": 51.0,
+        "high": 79.0
+      },
+      "deliveryVelocityEvidence": null,
+      "forecastConfidence": "Uncalibrated engineering judgement; low/expected/high are scenarios, not statistical confidence",
+      "referencedWholeParentTaskCount": 26,
+      "referencedWholeParentAiForecastHours": {
+        "low": 43.5,
+        "high": 112.5
+      },
+      "parentForecastCaution": "Whole-parent scope/units differ; totals are traceability only and not the basis of this new estimate",
+      "remainingPlanningGap": "Forecast prepared; needs calibration with actual approved task/check/fix/review intervals",
+      "feasibility": "40hours covers only an optimistic scenario; expected demand exceeds the target; do not reduce required scope/checks to fit"
+    },
+    "searchScope": {
+      "textSearch": {
+        "status": "Included",
+        "method": "Server-side approved normalization + parameterized literal substring LIKE over name/number; proposed GIN gin_trgm_ops indexes; no fuzzy/ranking behaviour implied",
+        "taskIds": [
+          "T-04-01-01",
+          "T-04-01-02"
+        ],
+        "source": "SRC-10"
+      },
+      "combinedFilters": {
+        "status": "Deferred",
+        "taskIds": [
+          "T-04-02-01",
+          "T-04-02-02"
+        ]
+      },
+      "proximity": {
+        "status": "Included",
+        "method": "PostGIS geography ST_DWithin10.0metres inclusive with GiST; same category and nondeleted only; authoritative save-time check and explicit warning/continue",
+        "taskIds": [
+          "T-06-01-01",
+          "T-06-01-02"
+        ]
+      }
+    },
+    "releaseSliceForecastPrepared": true,
+    "detailedEstimate": {
+      "unit": "Hours on one serialized coordinated lane, including blocking test runtime and available human active review; no overlap deducted here",
+      "method": "Independently size implementation/integration, local or cross-feature test authoring+run, one bounded fix/retest cycle and human review per release slice. Quarter-hours are planning granularity, not measured precision. No proportional division of parent Tasks and no target-matching discount.",
+      "actualEffort": null,
+      "actualTokens": null,
+      "actualCost": null,
+      "phaseTotals": {
+        "implementation": 21.75,
+        "testing": 15.75,
+        "fixRetest": 8.0,
+        "humanReview": 5.5
+      },
+      "scenarioTotals": {
+        "low": 35.0,
+        "expected": 51.0,
+        "high": 79.0
+      },
+      "machineRuntimeEmbeddedInTestingHours": 5.75,
+      "units": [
+        {
+          "id": "R01-01",
+          "titleAr": "التجهيز وبيئة الاختبار",
+          "scope": "Runnable frontend/API/PostGIS environment, same-origin HTTPS/proxy, shared build/test harness and sanitized configuration; ordinary setup included.",
+          "checks": "Real API/DB connectivity, clean build/deep-link versus API404, no embedded secrets; no business-flow acceptance inferred.",
+          "reuseAssumption": "One shared harness and setup for all later work; pinned specification/fixtures reused, no application scaffold exists yet.",
+          "dependencies": [],
+          "hours": {
+            "implementation": 2,
+            "testing": 0.75,
+            "fixRetest": 0.5,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 2.5,
+            "expected": 3.5,
+            "high": 5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-09-02-01",
+                "hours": 2
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-09-02-01",
+                "hours": 0.75
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-09-02-01",
+                "hours": 0.5
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-09-02-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-02",
+          "titleAr": "الجداول والقيود والمهاجرات",
+          "scope": "Asset/category/session/outcome/reference-boundary schema, FK/unique/version/UTC rules and derived search fields/index definitions; no photo schema workflow delivery.",
+          "checks": "Actual PostgreSQL/PostGIS migrations, rollback-on-failure, unique/FK races and pinned source metadata; fixture creation shared across later packages.",
+          "reuseAssumption": "Only current required entities and one DB provider; no maintenance/inventory/multi-tenancy or generic repository layer.",
+          "dependencies": [
+            "R01-01"
+          ],
+          "hours": {
+            "implementation": 1.5,
+            "testing": 1,
+            "fixRetest": 0.5,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 2.5,
+            "expected": 3.5,
+            "high": 5.5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.5,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-02-01-01",
+                "hours": 0.75
+              },
+              {
+                "taskId": "T-05-01-01",
+                "hours": 0.5
+              },
+              {
+                "taskId": "T-04-01-01",
+                "hours": 0.25
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-02-01-02",
+                "hours": 0.5
+              },
+              {
+                "taskId": "T-05-01-02",
+                "hours": 0.25
+              },
+              {
+                "taskId": "T-04-01-02",
+                "hours": 0.25
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-02-01-01",
+                "hours": 0.25
+              },
+              {
+                "taskId": "T-05-01-01",
+                "hours": 0.25
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-02-01-01",
+                "hours": 0.25
+              },
+              {
+                "taskId": "T-04-01-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-03",
+          "titleAr": "الدخول والجلسات والصلاحيات",
+          "scope": "Identity sign-in/logout, secure cookies/CSRF, live session/account policies, first-admin provisioning and viewer denial; no account administration/reset UI.",
+          "checks": "Credential case/disabled/unauthenticated/direct viewer/CSRF checks, cookie/session expiry, next-request role fixtures and protected cache clearing.",
+          "reuseAssumption": "Managed Identity and one shared API error/auth client; do not implement a separate password/token framework.",
+          "dependencies": [
+            "R01-02"
+          ],
+          "hours": {
+            "implementation": 2.5,
+            "testing": 1.25,
+            "fixRetest": 0.75,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 3.5,
+            "expected": 5.0,
+            "high": 8
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-01-01-01",
+                "hours": 2.5
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-01-01-02",
+                "hours": 1.25
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-01-01-01",
+                "hours": 0.75
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-01-01-01",
+                "hours": 0.5
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-04",
+          "titleAr": "إنشاء التصنيفات وتعديلها",
+          "scope": "Flat Arabic/English category forms/API with ordinal uniqueness, length rules, ETag and transactional outcomes; deletion remains deferred.",
+          "checks": "49/50/51scalar bounds, blank/trim, exact versus normalized-name distinction, competing names, stale updates and unauthorized writes.",
+          "reuseAssumption": "Reuse form controls, response errors, session and outcome services already costed elsewhere.",
+          "dependencies": [
+            "R01-03",
+            "R01-08"
+          ],
+          "hours": {
+            "implementation": 1.25,
+            "testing": 0.75,
+            "fixRetest": 0.25,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 1.75,
+            "expected": 2.5,
+            "high": 4
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-03-01-01",
+                "hours": 1.25
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-03-01-02",
+                "hours": 0.75
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-03-01-01",
+                "hours": 0.25
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-03-01-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-05",
+          "titleAr": "تسجيل الأصل دون صور",
+          "scope": "Create name/category/condition/notes/point with server number/time, active boundary/proximity composition and atomic outcome; no edit/delete/photo paths.",
+          "checks": "Required fields/scalar limits/duplicate names, valid FK, parallel unique IDs, immutable server fields and rollback after check/write failure.",
+          "reuseAssumption": "One create transaction, with ledger/geography implementations costed once in their own packages.",
+          "dependencies": [
+            "R01-04",
+            "R01-06",
+            "R01-07",
+            "R01-08"
+          ],
+          "hours": {
+            "implementation": 2,
+            "testing": 1,
+            "fixRetest": 0.5,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 3,
+            "expected": 4.0,
+            "high": 6
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-02-01-01",
+                "hours": 2
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-02-01-02",
+                "hours": 1
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-02-01-01",
+                "hours": 0.5
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-02-01-01",
+                "hours": 0.5
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-06",
+          "titleAr": "اختيار الموقع وحدود المملكة",
+          "scope": "Import pinned reference polygon metadata, ST_Covers validation and real Leaflet location picker/OSM attribution/cache policy.",
+          "checks": "Inside/on/outside/coastal/island points on real PostGIS, coordinate order, boundary outage versus tile outage and retry.",
+          "reuseAssumption": "Already studied/pinned source; no new official-data procurement, remote geocoder or custom basemap platform.",
+          "dependencies": [
+            "R01-02",
+            "R01-03"
+          ],
+          "hours": {
+            "implementation": 1.5,
+            "testing": 1,
+            "fixRetest": 0.5,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 2,
+            "expected": 3.25,
+            "high": 5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-05-01-01",
+                "hours": 1.5
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-05-01-02",
+                "hours": 1
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-05-01-01",
+                "hours": 0.5
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-05-01-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-07",
+          "titleAr": "فحص التقارب والتحذير",
+          "scope": "Same-category/nondeleted geography ST_DWithin10m preview, signed confirmation and authoritative save-time check; no edit-time workflow.",
+          "checks": "Independent9.9/10/10.1m fixtures, out_of_service inclusion, excluded other-category/deleted, token/payload/candidate changes and required-check outage.",
+          "reuseAssumption": "Reuse the one geography service and one warning UI; preserve the threshold and explicit continue behaviour.",
+          "dependencies": [
+            "R01-04",
+            "R01-06",
+            "R01-08"
+          ],
+          "hours": {
+            "implementation": 2,
+            "testing": 1.25,
+            "fixRetest": 0.75,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 3,
+            "expected": 4.5,
+            "high": 7
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.5,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-06-01-01",
+                "hours": 2
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-06-01-02",
+                "hours": 1.25
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-06-01-01",
+                "hours": 0.75
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-06-01-01",
+                "hours": 0.5
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-08",
+          "titleAr": "منع تكرار الحفظ ونتيجته المجهولة",
+          "scope": "Shared atomic operation ledger/canonical digest/key replay/lookup and API failure semantics for exposed category/create writes; UI states owned by package12.",
+          "checks": "Actual DB uniqueness/commit/rollback and concurrent same-key tests; payload mismatch, permission-aware replay and lost-response API composition checked later.",
+          "reuseAssumption": "One shared command/outcome mechanism, not separate implementations per form.",
+          "dependencies": [
+            "R01-02",
+            "R01-03"
+          ],
+          "hours": {
+            "implementation": 2,
+            "testing": 1,
+            "fixRetest": 0.75,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 3,
+            "expected": 4.25,
+            "high": 6.5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-09-01-01",
+                "hours": 2
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-09-01-02",
+                "hours": 1
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-09-01-01",
+                "hours": 0.75
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-09-01-01",
+                "hours": 0.5
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-09",
+          "titleAr": "القائمة والخريطة والتفاصيل",
+          "scope": "One complete minimal query result for list/map, stable queryId and live details, Canvas/co-located selection/status legend; no category/date/status filter UI.",
+          "checks": "Exact ID-set agreement, all co-located members reachable, late-response/truncated-result handling, details changes and keyboard/mobile map interaction.",
+          "reuseAssumption": "One dataset/query pipeline; reuse it for text search in package10 instead of a second map/search state.",
+          "dependencies": [
+            "R01-05"
+          ],
+          "hours": {
+            "implementation": 2,
+            "testing": 1,
+            "fixRetest": 0.5,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 3,
+            "expected": 4.0,
+            "high": 6
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-05-02-01",
+                "hours": 1.5
+              },
+              {
+                "taskId": "T-04-02-01",
+                "hours": 0.5
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-05-02-02",
+                "hours": 0.75
+              },
+              {
+                "taskId": "T-04-02-02",
+                "hours": 0.25
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-05-02-01",
+                "hours": 0.25
+              },
+              {
+                "taskId": "T-04-02-01",
+                "hours": 0.25
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-05-02-01",
+                "hours": 0.25
+              },
+              {
+                "taskId": "T-04-02-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-10",
+          "titleAr": "البحث بالاسم ورقم الأصل",
+          "scope": "React q -> API normalization -> parameterized literal substring LIKE on name/number with proposed GIN/pg_trgm; same complete response drives list/map.",
+          "checks": "Independent English/Arabic normalization cases, partial number, blank query, literal%/_/backslash, deleted exclusion, short queries and stale search responses.",
+          "reuseAssumption": "Existing query projection and derived fields reused; no separate search service, fuzzy ranking or full combined filters.",
+          "dependencies": [
+            "R01-02",
+            "R01-09"
+          ],
+          "hours": {
+            "implementation": 1.25,
+            "testing": 1,
+            "fixRetest": 0.5,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 2,
+            "expected": 3.0,
+            "high": 4.5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-04-01-01",
+                "hours": 1.25
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-04-01-02",
+                "hours": 1
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-04-01-01",
+                "hours": 0.5
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-04-01-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-11",
+          "titleAr": "العربية والإنجليزية والتاريخ",
+          "scope": "Complete pilot labels/errors/RTL/LTR, device language preference and Gregorian Riyadh registration dates, preserving user-entered text.",
+          "checks": "Arabic default/English retention, bilingual pilot journeys, unmodified asset text, category labels and local-midnight/date immutability.",
+          "reuseAssumption": "Reuse actual design tokens only; no claim that the static prototype is a ready React component library.",
+          "dependencies": [
+            "R01-04",
+            "R01-09",
+            "R01-10"
+          ],
+          "hours": {
+            "implementation": 1,
+            "testing": 0.75,
+            "fixRetest": 0.25,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 1.5,
+            "expected": 2.25,
+            "high": 3.5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-08-01-01",
+                "hours": 0.5
+              },
+              {
+                "taskId": "T-08-02-01",
+                "hours": 0.5
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-08-01-02",
+                "hours": 0.5
+              },
+              {
+                "taskId": "T-08-02-02",
+                "hours": 0.25
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-08-01-01",
+                "hours": 0.25
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-08-02-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-12",
+          "titleAr": "حالات الفشل وإعادة المحاولة في الواجهة",
+          "scope": "Shared loading/empty/error/pending/unknown/confirmed UI, preserved inputs, same-key retry/lookup and clear map/check outage behaviour.",
+          "checks": "After-send timeout remains unknown, actual committed/uncommitted recovery, no optimistic success/fresh-key duplicate or empty-result substitution.",
+          "reuseAssumption": "Reuse package08 API/outcome contract and one client state handler; no edit/photo/deletion recovery added.",
+          "dependencies": [
+            "R01-05",
+            "R01-09",
+            "R01-10"
+          ],
+          "hours": {
+            "implementation": 1,
+            "testing": 0.75,
+            "fixRetest": 0.5,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 1.5,
+            "expected": 2.5,
+            "high": 4
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-09-01-01",
+                "hours": 1
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-09-01-02",
+                "hours": 0.75
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-09-01-01",
+                "hours": 0.5
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-09-01-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-13",
+          "titleAr": "اختبارات التكامل والأمان والمتصفحات",
+          "scope": "Wire cross-feature real-DB/API/browser pilot suite and acceptance evidence; add independent composition/role/concurrency/device cases.",
+          "checks": "Full pilot journeys/races, missing mandatory tools reported NOT RUN, required physical/visual review, all blocking bugs fixed and impacted regressions rerun.",
+          "reuseAssumption": "Owns cross-feature tests; local tests are authored in earlier packages and invoked here without charging their authoring again.",
+          "dependencies": [
+            "R01-10",
+            "R01-11",
+            "R01-12"
+          ],
+          "hours": {
+            "implementation": 0.5,
+            "testing": 2,
+            "fixRetest": 0.75,
+            "humanReview": 0.5
+          },
+          "scenarioTotals": {
+            "low": 2.5,
+            "expected": 3.75,
+            "high": 6
+          },
+          "machineRuntimeEmbeddedInTestingHours": 1,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-09-02-02",
+                "hours": 0.5
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-09-02-02",
+                "hours": 2
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-09-02-02",
+                "hours": 0.75
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-09-02-02",
+                "hours": 0.5
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-14",
+          "titleAr": "الأداء وحجما البيانات",
+          "scope": "Seed50accounts/10kassets and250/50k; measure all pilot page/search routes, complete result readiness, raw timings/errors and growth bottlenecks.",
+          "checks": "Cold/warm, zero/few/all/short-query results,<=3s pages/<=2s search baseline; real-map observations separate from local-tile load tests; no OSM bulk load.",
+          "reuseAssumption": "Reuse query fixtures and harness; no new production benchmark infrastructure or artificial cap/provider-time exclusion.",
+          "dependencies": [
+            "R01-13"
+          ],
+          "hours": {
+            "implementation": 0.5,
+            "testing": 1.5,
+            "fixRetest": 0.75,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 2,
+            "expected": 3.0,
+            "high": 5
+          },
+          "machineRuntimeEmbeddedInTestingHours": 1,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-09-03-01",
+                "hours": 0.5
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-09-03-02",
+                "hours": 1.5
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-09-03-02",
+                "hours": 0.75
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-09-03-01",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        },
+        {
+          "id": "R01-15",
+          "titleAr": "حزمة التشغيل والتسليم",
+          "scope": "Final build/artifact/checksum/settings example, first-admin setup, migrations/rollback and bounded backup/restore advice; owner go/no-go.",
+          "checks": "Clean isolated start/setup smoke, no secrets/default credentials, source/artifact/evidence linkage, required pilot checks and final review.",
+          "reuseAssumption": "Simple runnable handover; no infrastructure purchase, production SLA/HA/PITR deployment or extra release platform.",
+          "dependencies": [
+            "R01-14"
+          ],
+          "hours": {
+            "implementation": 0.75,
+            "testing": 0.75,
+            "fixRetest": 0.25,
+            "humanReview": 0.25
+          },
+          "scenarioTotals": {
+            "low": 1.25,
+            "expected": 2.0,
+            "high": 3
+          },
+          "machineRuntimeEmbeddedInTestingHours": 0.25,
+          "phaseAssignments": {
+            "implementation": [
+              {
+                "taskId": "T-09-02-01",
+                "hours": 0.75
+              }
+            ],
+            "testing": [
+              {
+                "taskId": "T-09-02-02",
+                "hours": 0.75
+              }
+            ],
+            "fixRetest": [
+              {
+                "taskId": "T-09-02-01",
+                "hours": 0.25
+              }
+            ],
+            "humanReview": [
+              {
+                "taskId": "T-09-02-02",
+                "hours": 0.25
+              }
+            ]
+          },
+          "state": "Blocked by G3; application NOT RUN"
+        }
+      ],
+      "parentTaskRollups": [
+        {
+          "taskId": "T-01-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/21",
+          "work": "Deliver local sign-in and access-denial behaviour",
+          "hours": {
+            "implementation": 2.5,
+            "testing": 0,
+            "fixRetest": 0.75,
+            "humanReview": 0.5
+          },
+          "unitIds": [
+            "R01-03"
+          ],
+          "acceptanceRefs": "AC-01 AC-07 AC-09 AC-56",
+          "requirementRefs": "FR-01 FR-04 FR-07 FR-08",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 3.75
+        },
+        {
+          "taskId": "T-01-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/22",
+          "work": "Verify credential matching and unauthenticated access",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.25,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-03"
+          ],
+          "acceptanceRefs": "AC-01 AC-07 AC-09 AC-56",
+          "requirementRefs": "FR-01 FR-04 FR-07 FR-08",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.25
+        },
+        {
+          "taskId": "T-02-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/30",
+          "work": "Deliver asset registration and immutable identifiers",
+          "hours": {
+            "implementation": 2.75,
+            "testing": 0,
+            "fixRetest": 0.75,
+            "humanReview": 0.75
+          },
+          "unitIds": [
+            "R01-02",
+            "R01-05"
+          ],
+          "acceptanceRefs": "AC-10 AC-11 AC-12 AC-13 AC-14",
+          "requirementRefs": "FR-09 FR-10 FR-18 FR-22",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 4.25
+        },
+        {
+          "taskId": "T-02-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/31",
+          "work": "Verify asset validation and identifier integrity",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.5,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-02",
+            "R01-05"
+          ],
+          "acceptanceRefs": "AC-10 AC-11 AC-12 AC-13 AC-14",
+          "requirementRefs": "FR-09 FR-10 FR-18 FR-22",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.5
+        },
+        {
+          "taskId": "T-03-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/39",
+          "work": "Deliver bilingual category creation and editing",
+          "hours": {
+            "implementation": 1.25,
+            "testing": 0,
+            "fixRetest": 0.25,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-04"
+          ],
+          "acceptanceRefs": "AC-20 AC-21 AC-38 AC-56",
+          "requirementRefs": "FR-16 FR-18 FR-32",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.75
+        },
+        {
+          "taskId": "T-03-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/40",
+          "work": "Verify names and existing asset references",
+          "hours": {
+            "implementation": 0,
+            "testing": 0.75,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-04"
+          ],
+          "acceptanceRefs": "AC-20 AC-21 AC-38 AC-56",
+          "requirementRefs": "FR-16 FR-18 FR-32",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.75
+        },
+        {
+          "taskId": "T-04-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/45",
+          "work": "Deliver approved partial and normalized search",
+          "hours": {
+            "implementation": 1.5,
+            "testing": 0,
+            "fixRetest": 0.5,
+            "humanReview": 0.5
+          },
+          "unitIds": [
+            "R01-02",
+            "R01-10"
+          ],
+          "acceptanceRefs": "AC-24 AC-25 AC-26 AC-41",
+          "requirementRefs": "FR-19",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 2.5
+        },
+        {
+          "taskId": "T-04-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/46",
+          "work": "Verify a bilingual search example set",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.25,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-02",
+            "R01-10"
+          ],
+          "acceptanceRefs": "AC-24 AC-25 AC-26 AC-41",
+          "requirementRefs": "FR-19",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.25
+        },
+        {
+          "taskId": "T-04-02-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/48",
+          "work": "Deliver shared list/map filters and date semantics",
+          "hours": {
+            "implementation": 0.5,
+            "testing": 0,
+            "fixRetest": 0.25,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-09"
+          ],
+          "acceptanceRefs": "AC-27 AC-28 AC-41",
+          "requirementRefs": "FR-20 FR-21 FR-33",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.0
+        },
+        {
+          "taskId": "T-04-02-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/49",
+          "work": "Verify combined filters and Riyadh date edges",
+          "hours": {
+            "implementation": 0,
+            "testing": 0.25,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-09"
+          ],
+          "acceptanceRefs": "AC-27 AC-28 AC-41",
+          "requirementRefs": "FR-20 FR-21 FR-33",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.25
+        },
+        {
+          "taskId": "T-05-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/51",
+          "work": "Review map and boundary options then deliver valid location selection",
+          "hours": {
+            "implementation": 2.0,
+            "testing": 0,
+            "fixRetest": 0.75,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-02",
+            "R01-06"
+          ],
+          "acceptanceRefs": "AC-12 AC-29 AC-42",
+          "requirementRefs": "FR-22 FR-23 FR-25",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 3.0
+        },
+        {
+          "taskId": "T-05-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/52",
+          "work": "Verify geographic boundaries and unavailable-map behaviour",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.25,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-02",
+            "R01-06"
+          ],
+          "acceptanceRefs": "AC-12 AC-29 AC-42",
+          "requirementRefs": "FR-22 FR-23 FR-25",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.25
+        },
+        {
+          "taskId": "T-05-02-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/54",
+          "work": "Deliver map browsing and asset detail selection",
+          "hours": {
+            "implementation": 1.5,
+            "testing": 0,
+            "fixRetest": 0.25,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-09"
+          ],
+          "acceptanceRefs": "AC-02 AC-28 AC-42 AC-52",
+          "requirementRefs": "FR-24 FR-21 FR-15",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 2.0
+        },
+        {
+          "taskId": "T-05-02-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/55",
+          "work": "Verify mobile map interaction and map/list fallback",
+          "hours": {
+            "implementation": 0,
+            "testing": 0.75,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-09"
+          ],
+          "acceptanceRefs": "AC-02 AC-28 AC-42 AC-52",
+          "requirementRefs": "FR-24 FR-21 FR-15",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.75
+        },
+        {
+          "taskId": "T-06-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/57",
+          "work": "Deliver the inclusive 10-metre warning and explicit continuation",
+          "hours": {
+            "implementation": 2,
+            "testing": 0,
+            "fixRetest": 0.75,
+            "humanReview": 0.5
+          },
+          "unitIds": [
+            "R01-07"
+          ],
+          "acceptanceRefs": "AC-30 AC-31 AC-33 AC-44",
+          "requirementRefs": "FR-26 FR-28",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 3.25
+        },
+        {
+          "taskId": "T-06-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/58",
+          "work": "Verify proximity threshold and inclusion rules",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.25,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-07"
+          ],
+          "acceptanceRefs": "AC-30 AC-31 AC-33 AC-44",
+          "requirementRefs": "FR-26 FR-28",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.25
+        },
+        {
+          "taskId": "T-08-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/66",
+          "work": "Deliver complete bilingual interface and local preference",
+          "hours": {
+            "implementation": 0.5,
+            "testing": 0,
+            "fixRetest": 0.25,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-11"
+          ],
+          "acceptanceRefs": "AC-36 AC-37 AC-38 AC-51",
+          "requirementRefs": "FR-31 FR-32",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.75
+        },
+        {
+          "taskId": "T-08-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/67",
+          "work": "Verify language coverage and retained choice",
+          "hours": {
+            "implementation": 0,
+            "testing": 0.5,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-11"
+          ],
+          "acceptanceRefs": "AC-36 AC-37 AC-38 AC-51",
+          "requirementRefs": "FR-31 FR-32",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.5
+        },
+        {
+          "taskId": "T-08-02-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/69",
+          "work": "Deliver Gregorian Riyadh date presentation",
+          "hours": {
+            "implementation": 0.5,
+            "testing": 0,
+            "fixRetest": 0,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-11"
+          ],
+          "acceptanceRefs": "AC-11 AC-27 AC-39",
+          "requirementRefs": "FR-10 FR-33 FR-20",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.75
+        },
+        {
+          "taskId": "T-08-02-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/70",
+          "work": "Verify local-midnight and immutable-date cases",
+          "hours": {
+            "implementation": 0,
+            "testing": 0.25,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-11"
+          ],
+          "acceptanceRefs": "AC-11 AC-27 AC-39",
+          "requirementRefs": "FR-10 FR-33 FR-20",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.25
+        },
+        {
+          "taskId": "T-09-01-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/72",
+          "work": "Deliver approved failure, retry and concurrent-edit behaviour",
+          "hours": {
+            "implementation": 3,
+            "testing": 0,
+            "fixRetest": 1.25,
+            "humanReview": 0.75
+          },
+          "unitIds": [
+            "R01-08",
+            "R01-12"
+          ],
+          "acceptanceRefs": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+          "requirementRefs": "FR-34 FR-35",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 5.0
+        },
+        {
+          "taskId": "T-09-01-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/73",
+          "work": "Verify interruption and concurrency scenarios end to end",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.75,
+            "fixRetest": 0,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-08",
+            "R01-12"
+          ],
+          "acceptanceRefs": "AC-17 AC-42 AC-43 AC-44 AC-45 AC-46 AC-47 AC-48",
+          "requirementRefs": "FR-34 FR-35",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 1.75
+        },
+        {
+          "taskId": "T-09-02-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/75",
+          "work": "Define measurement conditions and operational/security recommendations",
+          "hours": {
+            "implementation": 2.75,
+            "testing": 0.75,
+            "fixRetest": 0.75,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-01",
+            "R01-15"
+          ],
+          "acceptanceRefs": "AC-49 AC-50 AC-51 AC-52 AC-53 AC-54",
+          "requirementRefs": "FR-36; NFR-01 through NFR-10",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 4.5
+        },
+        {
+          "taskId": "T-09-02-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/76",
+          "work": "Execute quality checks and capture acceptance evidence",
+          "hours": {
+            "implementation": 0.5,
+            "testing": 2.75,
+            "fixRetest": 0.75,
+            "humanReview": 0.75
+          },
+          "unitIds": [
+            "R01-13",
+            "R01-15"
+          ],
+          "acceptanceRefs": "AC-49 AC-50 AC-51 AC-52 AC-53 AC-54",
+          "requirementRefs": "FR-36; NFR-01 through NFR-10",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 4.75
+        },
+        {
+          "taskId": "T-09-03-01",
+          "issue": "https://github.com/Xsamii/geoassets/issues/84",
+          "work": "Document growth rationale and the two measurement scenarios",
+          "hours": {
+            "implementation": 0.5,
+            "testing": 0,
+            "fixRetest": 0,
+            "humanReview": 0.25
+          },
+          "unitIds": [
+            "R01-14"
+          ],
+          "acceptanceRefs": "AC-49 AC-50 AC-55",
+          "requirementRefs": "NFR-03 NFR-11",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 0.75
+        },
+        {
+          "taskId": "T-09-03-02",
+          "issue": "https://github.com/Xsamii/geoassets/issues/85",
+          "work": "Measure and document initial and larger-size performance",
+          "hours": {
+            "implementation": 0,
+            "testing": 1.5,
+            "fixRetest": 0.75,
+            "humanReview": 0
+          },
+          "unitIds": [
+            "R01-14"
+          ],
+          "acceptanceRefs": "AC-49 AC-50 AC-55",
+          "requirementRefs": "NFR-03 NFR-11",
+          "scopeRule": "Only the listed R0.1 slices; full parent remains incomplete until its own scope/dependencies/evidence pass",
+          "state": "Blocked",
+          "expectedHours": 2.25
+        }
+      ],
+      "repairAllowance": "One bounded local/cross-feature correction and retest cycle per package; repeated architectural/security/compatibility failures require reforecast, not waived checks",
+      "noDoubleCounting": "All51expected hours are assigned once across phases and once across existing parent Task rollups. Machine runtime is a subset of testing, not added again. Shared harness/ledger/query/i18n setup is authored once; cross-feature checks do not re-charge local test authoring.",
+      "environmentObservation": {
+        "observedOn": "2026-12-16",
+        "dotnetListSdks": "No SDK lines returned by current dotnet host",
+        "dockerCliOnPath": false,
+        "psqlCliOnPath": false,
+        "limit": "Read-only PATH/host inventory, not proof about every installed tool/service. No installation/build/app executed."
+      },
+      "assumptions": [
+        "G3-approved contracts/stack; prepared reference boundary remains suitable",
+        "One AI authoring lane plus available human review, no delegated application agents",
+        "Ordinary dev/test setup included; package downloads/admin/network/device/approval waiting beyond normal setup is unknown, not zero",
+        "Real PostgreSQL/PostGIS/API/browser/device checks available; no mocked substitute for mandatory boundaries",
+        "Reuse actual design tokens/shared framework facilities; no ready React app/component library or delivery benchmark assumed",
+        "No photo/edit/delete/account-admin/full combined-filter/global-dashboard work in R0.1"
+      ]
+    },
+    "requestedTimeboxSlots": [
       {
         "day": 1,
         "hours": 8,
@@ -150,71 +1761,169 @@
         ]
       }
     ],
-    "sliceRule": "Task IDs refer to existing parent work. A release slice can be partial and never completes a parent Task/Story/Feature or its full dependency/AC obligation. Full parent dependencies remain authoritative; exposure waits for all slice-critical dependencies and checks.",
-    "deferred": [
-      "Account administration/reset UI and full administrator lifecycle",
-      "Asset photo upload/replacement/removal",
-      "Asset edit/delete and edit-time proximity cases",
-      "Category deletion",
-      "Full normalized search/date/category/status filtering",
-      "Global dashboard indicators",
-      "Complete-product compatibility/growth/acceptance coverage beyond R0.1 routes"
-    ],
-    "qualityGates": [
-      "Explicit G3 approval before implementation",
-      "Real PostgreSQL/PostGIS/API/browser evidence for all exposed paths and adverse cases",
-      "No unsafe public writes, broken authorization, duplicate commands or invalid geographic admission",
-      "No failed/unrun mandatory R0.1 check counted PASS",
-      "Human visual/acceptance go-no-go before delivery; no release solely because Day5 ends"
-    ],
-    "checkpoints": [
-      "End of Day1: actual runnable sign-in slice and tool/throughput evidence",
-      "End of Day2: compare accepted outcomes/remaining scope with40-hour target; raise capacity gap immediately",
-      "End of Day4: viable frozen candidate with blocker list; no silent scope reduction",
-      "End of Day5: release only if required R0.1 evidence/approval satisfied; otherwise report missed target and remaining blockers"
-    ],
-    "risk": "Aggressive, unvalidated40-hour target. Existing full-parent forecasts are not reduced; slice estimates require calibration from actual approved implementation. No numerical confidence/savings invented.",
-    "applicationAcceptance": "NOT RUN",
-    "engineeringApproval": "PENDING",
-    "estimateBasis": {
-      "capacityCalculation": "5 requested working days x8 hours/day =40 scheduled hours",
-      "dailyAllocationMethod": "Equal eight-hour timeboxes proposed around dependency order; not derived by summing independently estimated R0.1 slices",
-      "independentReleaseSliceForecastHours": null,
-      "deliveryVelocityEvidence": null,
-      "forecastConfidence": null,
-      "referencedWholeParentTaskCount": 22,
-      "referencedWholeParentAiForecastHours": {
-        "low": 38,
-        "high": 97.5
-      },
-      "parentForecastCaution": "Whole parent forecasts include deferred work; these numbers do not estimate partial pilot duration",
-      "remainingPlanningGap": "Estimate actual R0.1 slices separately, with code/integration, required checks/review, correction and dependency assumptions; then calibrate against actually verified authorized work",
-      "feasibility": "40-hour feasibility has not been established"
+    "optimizedSchedule": {
+      "baseExpectedHours": 51.0,
+      "overlapCredits": [
+        {
+          "id": "OV-01",
+          "hours": 0.5,
+          "machineUnit": "R01-02",
+          "machinePhase": "testing",
+          "independentUnit": "R01-11",
+          "independentPhase": "implementation",
+          "independentSlice": "Prepare static pilot locale labels only; remaining locale wiring/checks retain dependencies",
+          "rule": "Only while actual real-DB component tests run unchanged; do not edit schema/auth under test",
+          "scheduledStartHour": 5.5,
+          "scheduledEndHour": 6.0,
+          "preparatoryLeafOnly": true
+        },
+        {
+          "id": "OV-02",
+          "hours": 1,
+          "machineUnit": "R01-14",
+          "machinePhase": "testing",
+          "independentUnit": "R01-15",
+          "independentPhase": "implementation+humanReview",
+          "phaseHours": {
+            "implementation": 0.75,
+            "humanReview": 0.25
+          },
+          "independentSlice": "Write/review setup/runbook text; artifact build/smoke and delivery authorization still wait for completed checks",
+          "rule": "Only while frozen-candidate load checks run; no application-code change during those results",
+          "scheduledStartHour": 46.5,
+          "scheduledEndHour": 47.5,
+          "preparatoryLeafOnly": true
+        }
+      ],
+      "modeledOverlapHours": 1.5,
+      "expectedElapsedHours": 49.5,
+      "expectedElapsedWorkingDays": 6.1875,
+      "workingDaysTouched": 7,
+      "scopeOrChecksRemoved": false,
+      "measuredSavingHours": null,
+      "fallbackNoOverlapHours": 51.0,
+      "conservativeScenarioHours": 79.0,
+      "interpretation": "Conditional elapsed scheduling improvement, not effort reduction or measured saving; if checks finish faster or independent work is unavailable, no full overlap credit is claimed",
+      "order": [
+        "R01-01",
+        "R01-02",
+        "R01-03",
+        "R01-08",
+        "R01-04",
+        "R01-06",
+        "R01-07",
+        "R01-05",
+        "R01-09",
+        "R01-10",
+        "R01-11",
+        "R01-12",
+        "R01-13",
+        "R01-14",
+        "R01-15"
+      ],
+      "remainingIntervals": [
+        {
+          "unitId": "R01-01",
+          "startHour": 0,
+          "endHour": 3.5,
+          "remainingSequentialHours": 3.5
+        },
+        {
+          "unitId": "R01-02",
+          "startHour": 3.5,
+          "endHour": 7.0,
+          "remainingSequentialHours": 3.5
+        },
+        {
+          "unitId": "R01-03",
+          "startHour": 7.0,
+          "endHour": 12.0,
+          "remainingSequentialHours": 5.0
+        },
+        {
+          "unitId": "R01-08",
+          "startHour": 12.0,
+          "endHour": 16.25,
+          "remainingSequentialHours": 4.25
+        },
+        {
+          "unitId": "R01-04",
+          "startHour": 16.25,
+          "endHour": 18.75,
+          "remainingSequentialHours": 2.5
+        },
+        {
+          "unitId": "R01-06",
+          "startHour": 18.75,
+          "endHour": 22.0,
+          "remainingSequentialHours": 3.25
+        },
+        {
+          "unitId": "R01-07",
+          "startHour": 22.0,
+          "endHour": 26.5,
+          "remainingSequentialHours": 4.5
+        },
+        {
+          "unitId": "R01-05",
+          "startHour": 26.5,
+          "endHour": 30.5,
+          "remainingSequentialHours": 4.0
+        },
+        {
+          "unitId": "R01-09",
+          "startHour": 30.5,
+          "endHour": 34.5,
+          "remainingSequentialHours": 4.0
+        },
+        {
+          "unitId": "R01-10",
+          "startHour": 34.5,
+          "endHour": 37.5,
+          "remainingSequentialHours": 3.0
+        },
+        {
+          "unitId": "R01-11",
+          "startHour": 37.5,
+          "endHour": 39.25,
+          "remainingSequentialHours": 1.75
+        },
+        {
+          "unitId": "R01-12",
+          "startHour": 39.25,
+          "endHour": 41.75,
+          "remainingSequentialHours": 2.5
+        },
+        {
+          "unitId": "R01-13",
+          "startHour": 41.75,
+          "endHour": 45.5,
+          "remainingSequentialHours": 3.75
+        },
+        {
+          "unitId": "R01-14",
+          "startHour": 45.5,
+          "endHour": 48.5,
+          "remainingSequentialHours": 3.0
+        },
+        {
+          "unitId": "R01-15",
+          "startHour": 48.5,
+          "endHour": 49.5,
+          "remainingSequentialHours": 1.0
+        }
+      ]
     },
-    "searchScope": {
-      "textSearch": {
-        "status": "Deferred",
-        "method": "Server-side approved normalization + parameterized literal substring LIKE over name/number; proposed GIN gin_trgm_ops indexes; no fuzzy/ranking behaviour implied",
-        "taskIds": [
-          "T-04-01-01",
-          "T-04-01-02"
-        ]
-      },
-      "combinedFilters": {
-        "status": "Deferred",
-        "taskIds": [
-          "T-04-02-01",
-          "T-04-02-02"
-        ]
-      },
-      "proximity": {
-        "status": "Included",
-        "method": "PostGIS geography ST_DWithin10.0metres inclusive with GiST; same category and nondeleted only; authoritative save-time check and explicit warning/continue",
-        "taskIds": [
-          "T-06-01-01",
-          "T-06-01-02"
-        ]
-      }
+    "targetAssessment": {
+      "requestedHours": 40,
+      "optimisticHours": 35.0,
+      "serializedExpectedHours": 51.0,
+      "optimizedExpectedElapsedHours": 49.5,
+      "expectedTargetGapHours": 9.5,
+      "targetSufficientForExpectedScope": false,
+      "reduceBelow40Recommended": false,
+      "recommendedWorkingDays": 7,
+      "recommendation": "Plan for seven8-hour working days with remaining day7capacity available for uncertainty; keep five-day target only as stretch, not a supported commitment. No guaranteed upper bound, especially with unavailable tooling/review/devices."
     }
   }
 }

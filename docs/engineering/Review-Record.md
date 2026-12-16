@@ -1,5 +1,19 @@
 # Engineering v0.3 — review evidence and limits
 
+## Current SRC-10 — R0.1 search and bottom-up estimate
+
+The user explicitly added name/asset-number search and requested independent implementation/test/fix estimates and40-hour feasibility. [Detailed plan](Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026), [26existing Task allocations](R0.1-Task-Estimates.csv), [structured15package/phase inputs](Estimate-Model.json).
+
+Forecast: implementation21.75h +test authoring/run15.75h +bounded fix/retest8h +human review5.5h =51serialized hours. Low/central/high judgement scenarios35/51/79h; no measured delivery velocity/currency/AI-saving multiplier. A conditional1.5h overlap, explicitly bounded by real machine-test runtime and available independent work, models49.5elapsed hours.51hours of work remain; no checks are removed.40requested hours do not cover expected demand (9.5h gap); do not recommend a lower target. Seven working days at up to8hours/day is a recommendation, not assumed deadline approval. External setup/reviewer/device waits and repeated failures can add time.
+
+[Current five selected document checks](evidence/ENG-REVIEW-20261216T095004490981Z/report.json): ENG-C03/C04/C05/C07/C09 =5PASS/0FAIL/0NOT RUN. Verify arithmetic, per-phase/per-parent/CSV totals without double counting, dependency order, daily intersections, overlap resource bounds, included text-search scope, unchanged approved definitions, links and task-spec consistency. Negative controls actually remove required testing hours and overclaim overlap, and are rejected: [missing phase](evidence/ENG-REVIEW-20261216T095004490981Z/estimate-negative-missing_test_hours.json), [overclaimed overlap](evidence/ENG-REVIEW-20261216T095004490981Z/estimate-negative-overclaimed_overlap.json). This does not measure estimates or execute app tests. Unchanged OpenAPI/prototype/Skill evidence remains historical and is reused within its limits.
+
+[Read-only GitHub verification](../backlog/verification.json):103items/91parent links, expected19Done/69Blocked/15InReview, no errors. Updated26existing Task bodies and #99/#100 with their slice allocation/scope. Old ignored Node launcher was unavailable; [observed environment fallback](evidence/ENG-REVIEW-20261216T095004490981Z/read-only-tracking-environment.json) used existing Node16 only for this read-only checker, without selecting it for application builds or installing tools. No application/deployment/SDK installation performed. All57application AC remain NOT RUN; #100 still OPEN. The SDK/docker/psql readiness observations/limitations are in the estimate assumptions.
+
+## Historical estimate/search state before SRC-10
+
+The following reports and missing-estimate/search-deferral statements describe their earlier versions. SRC-10 supersedes that pilot scope/estimate state; earlier outcomes/history remain intact.
+
 ## 16December2026 — estimate basis and search visibility
 
 The40hours were calculated from the requested5days x8hours, and the equal daily rows allocated that capacity. No independent R0.1 slice-effort/velocity/confidence estimate exists; that gap is explicitly null in the model, not an invented forecast.22distinct referenced whole-parent tasks sum to38–97.5AI-hours, but include deferred work and do not estimate pilot slices. The five-day target is preserved without claiming feasibility.

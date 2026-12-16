@@ -1,7 +1,7 @@
 """Review engineering documents/contracts only. Never executes application acceptance."""
 from pathlib import Path
 from datetime import datetime, timezone
-import copy, csv, hashlib, importlib.metadata, importlib.util, json, re, subprocess, sys, time
+import copy, csv, hashlib, importlib.metadata, importlib.util, json, math, re, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parents[1]
 started = datetime.now(timezone.utc)
@@ -121,24 +121,106 @@ def estimate_math():
     for bound in ('low','high'):
         assert model['fullScopeAiCapacityDays'][bound]==model['totals']['aiElapsedHours'][bound]/model['workdayHours']
     pilot=model['firstReleasePlan']
-    assert pilot['id']=='R0.1' and pilot['source']=='SRC-09'
-    assert pilot['scheduledHours']==sum(day['hours'] for day in pilot['days'])==40
-    assert [day['day'] for day in pilot['days']]==list(range(1,6))
-    assert all(day['hours']==8 and day['focus'] and day['taskSlices'] for day in pilot['days'])
+    assert pilot['id']=='R0.1' and pilot['source']=='SRC-10'
+    assert pilot['scheduledHours']==sum(day['hours'] for day in pilot['requestedTimeboxSlots'])==40
+    assert [day['day'] for day in pilot['requestedTimeboxSlots']]==list(range(1,6))
+    assert all(0<day['hours']<=8 and day['focus'] and day['taskSlices'] for day in pilot['days'])
     assert {task for day in pilot['days'] for task in day['taskSlices']}<=set(graph)
     assert pilot['fullProductScopeUnchanged'] and pilot['deferredMandatoryRequirementsRemainUnmet']
     assert not pilot['forecastsReestimated'] and pilot['deferred']
     assert pilot['applicationAcceptance']=='NOT RUN' and pilot['engineeringApproval']=='PENDING'
     basis=pilot['estimateBasis']
-    parent_ids={task for day in pilot['days'] for task in day['taskSlices']}
+    parent_ids={t['taskId'] for t in pilot['detailedEstimate']['parentTaskRollups']}
     assert basis['referencedWholeParentTaskCount']==len(parent_ids)
     for bound in ('low','high'):
         assert basis['referencedWholeParentAiForecastHours'][bound]==sum(float(next(t for t in tasks if t['task_id']==i)['ai_hours_'+bound]) for i in parent_ids)
-    assert basis['independentReleaseSliceForecastHours'] is None
-    assert basis['deliveryVelocityEvidence'] is None and basis['forecastConfidence'] is None
-    assert pilot['searchScope']['textSearch']['status']=='Deferred'
+    assert basis['independentReleaseSliceForecastHours']==pilot['detailedEstimate']['scenarioTotals']
+    assert basis['deliveryVelocityEvidence'] is None and 'Uncalibrated' in basis['forecastConfidence']
+    assert pilot['searchScope']['textSearch']['status']=='Included'
     assert pilot['searchScope']['combinedFilters']['status']=='Deferred'
     assert pilot['searchScope']['proximity']['status']=='Included'
+    validate_release_estimate(pilot)
+    for mutation in ('missing_test_hours','overclaimed_overlap'):
+        bad=copy.deepcopy(pilot)
+        if mutation=='missing_test_hours':bad['detailedEstimate']['units'][0]['hours'].pop('testing')
+        else:bad['optimizedSchedule']['overlapCredits'][0]['hours']=999
+        try:
+            validate_release_estimate(bad)
+        except (AssertionError, KeyError) as error:
+            (OUT/('estimate-negative-'+mutation+'.json')).write_text(json.dumps({'scope':'Document/model negative control, not application test','mutation':mutation,'observed':'Rejected','reason':str(error)},indent=2)+'\n',encoding='utf-8',newline='\n')
+        else:raise AssertionError('Incomplete/unsupported estimate accepted: '+mutation)
+
+
+def validate_release_estimate(pilot):
+    detail=pilot['detailedEstimate']; phase=('implementation','testing','fixRetest','humanReview')
+    units=detail['units']; by={u['id']:u for u in units}; assert len(by)==len(units)==15
+    expected_tasks={t['task_id'] for t in tasks}; roll={}
+    for u in units:
+        assert all(u.get(k) for k in ('scope','checks','reuseAssumption','phaseAssignments','state'))
+        assert set(u['hours'])==set(phase), 'Missing required phase: '+u['id']
+        assert all(u['hours'][p]>0 for p in phase), 'Required phase has no budget: '+u['id']
+        assert u['scenarioTotals']['expected']==sum(u['hours'].values())
+        assert 0<u['scenarioTotals']['low']<=u['scenarioTotals']['expected']<=u['scenarioTotals']['high']
+        assert 0<=u['machineRuntimeEmbeddedInTestingHours']<=u['hours']['testing']
+        assert all(d in by and d!=u['id'] for d in u['dependencies'])
+        for p in phase:
+            assert sum(a['hours'] for a in u['phaseAssignments'][p])==u['hours'][p]
+            for a in u['phaseAssignments'][p]:
+                assert a['taskId'] in expected_tasks and a['hours']>0
+                values=roll.setdefault(a['taskId'],{p:0 for p in phase});values[p]+=a['hours']
+    for p in phase:assert detail['phaseTotals'][p]==sum(u['hours'][p] for u in units)
+    for bound in ('low','expected','high'):assert detail['scenarioTotals'][bound]==sum(u['scenarioTotals'][bound] for u in units)
+    assert detail['machineRuntimeEmbeddedInTestingHours']==sum(u['machineRuntimeEmbeddedInTestingHours'] for u in units)
+    stored={r['taskId']:r for r in detail['parentTaskRollups']};assert set(stored)==set(roll)
+    for i,values in roll.items():
+        assert stored[i]['hours']==values and stored[i]['expectedHours']==sum(values.values())
+    csv_rows=load_csv('docs/engineering/R0.1-Task-Estimates.csv')
+    assert len(csv_rows)==len(roll)==26 and {r['task_id'] for r in csv_rows}==set(roll)
+    cols={'implementation':'implementation_hours','testing':'testing_hours','fixRetest':'fix_retest_hours','humanReview':'human_review_hours'}
+    for row in csv_rows:
+        assert all(float(row[cols[p]])==roll[row['task_id']][p] for p in phase)
+        assert float(row['expected_total_hours'])==sum(roll[row['task_id']].values())
+        assert row['state']=='Blocked' and 'not actual' in row['estimate_kind']
+    schedule=pilot['optimizedSchedule'];order=schedule['order']
+    assert set(order)==set(by) and len(order)==len(by)
+    for i in order:assert all(order.index(d)<order.index(i) for d in by[i]['dependencies']), 'Invalid unit dependency order'
+    seen_machine={};seen_sink={}
+    intervals={r['unitId']:r for r in schedule['remainingIntervals']}
+    assert [r['unitId'] for r in schedule['remainingIntervals']]==order
+    for c in schedule['overlapCredits']:
+        assert c['hours']>0 and c['preparatoryLeafOnly']
+        src=by[c['machineUnit']];dst=by[c['independentUnit']]
+        seen_machine[src['id']]=seen_machine.get(src['id'],0)+c['hours']
+        assert seen_machine[src['id']]<=src['machineRuntimeEmbeddedInTestingHours'], 'Overlap exceeds machine runtime'
+        allocations=c.get('phaseHours',{c['independentPhase']:c['hours']})
+        assert sum(allocations.values())==c['hours']
+        for p,h in allocations.items():
+            key=(dst['id'],p);seen_sink[key]=seen_sink.get(key,0)+h
+            assert seen_sink[key]<=dst['hours'][p], 'Overlap double-counts independent work'
+        lo=intervals[src['id']]['startHour']+src['hours']['implementation']+src['hours']['testing']-src['machineRuntimeEmbeddedInTestingHours']
+        hi=lo+src['machineRuntimeEmbeddedInTestingHours']
+        assert lo<=c['scheduledStartHour']<c['scheduledEndHour']<=hi
+        assert c['scheduledEndHour']-c['scheduledStartHour']==c['hours']
+    assert schedule['modeledOverlapHours']==sum(c['hours'] for c in schedule['overlapCredits'])
+    assert schedule['baseExpectedHours']==sum(detail['phaseTotals'].values())
+    assert schedule['expectedElapsedHours']==schedule['baseExpectedHours']-schedule['modeledOverlapHours']
+    cursor=0
+    for r in schedule['remainingIntervals']:
+        assert r['startHour']==cursor and r['endHour']>cursor
+        credit=sum(c['hours'] for c in schedule['overlapCredits'] if c['independentUnit']==r['unitId'])
+        assert r['endHour']-cursor==by[r['unitId']]['scenarioTotals']['expected']-credit
+        cursor=r['endHour']
+    assert cursor==schedule['expectedElapsedHours']==sum(d['hours'] for d in pilot['days'])
+    for day in pilot['days']:
+        start=(day['day']-1)*8;end=min(day['day']*8,cursor)
+        expected_segments={r['unitId']:min(end,r['endHour'])-max(start,r['startHour']) for r in schedule['remainingIntervals'] if r['startHour']<end and r['endHour']>start}
+        assert day['hours']==end-start
+        assert {s['unitId']:s['hours'] for s in day['units']}==expected_segments
+    assessment=pilot['targetAssessment']
+    assert assessment['expectedTargetGapHours']==cursor-pilot['scheduledHours']
+    assert assessment['recommendedWorkingDays']==math.ceil(cursor/8)
+    assert not assessment['targetSufficientForExpectedScope'] and not assessment['reduceBelow40Recommended']
+    assert schedule['measuredSavingHours'] is None and detail['actualEffort'] is None
 
 
 def validate_task_specs(values):
@@ -262,7 +344,7 @@ report['inputSha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
     'scripts/review-engineering-package.py','docs/engineering/Solution-Design.md','docs/engineering/Data-Model.md',
     'docs/engineering/openapi.json','docs/engineering/Task-Plan.csv','docs/engineering/Task-Specifications.json',
     'docs/engineering/Task-Specifications.md','docs/engineering/Estimate-Model.json','docs/engineering/Delivery-Plan.md',
-    'docs/engineering/Geography-and-Storage.md','docs/process/TASK-TECHNICAL-SPEC.md','.agents/skills.lock.json')}
+    'docs/engineering/Geography-and-Storage.md','docs/engineering/R0.1-Task-Estimates.csv','docs/process/TASK-TECHNICAL-SPEC.md','.agents/skills.lock.json')}
 (OUT / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 (ROOT / 'dist/latest-engineering-review.txt').write_text(str(OUT), encoding='utf-8', newline='\n')
 if report['summary']['failed'] or report['summary']['notRun']:
