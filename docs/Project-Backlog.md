@@ -136,3 +136,7 @@ The user confirms React experience and frontend preference. [Engineering v0.2](e
 ## SRC-11 — parallel resource comparison
 
 [Comparative study](engineering/Delivery-Plan.md#parallel-agent-scenario--src-11-16december2026) preserves all SRC-10 pilot scope/checks and26parent allocations. Two-agent central model31.75elapsed/55total activities includes4coordination hours;40target retains8.25margin, but high scenario exceeds40. No duplicate Task/milestone or parent completion; #100 remains open. [Phase/resource witness](engineering/R0.1-Parallel-Schedule.csv).
+
+## SRC-12 — requested16-hour target
+
+[Source](sources/Client-R01-Sixteen-Hour-Target.md) changes elapsed capacity to16hours, not scope/tests/effort. Two-agent central31.75h has15.75h gap; target unsupported. [Plan](engineering/Delivery-Plan.md) preserves earlier40h benchmarks and all task/gate states; no milestone or parent completion created.

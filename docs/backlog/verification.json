@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T10:11:50.920Z",
+  "checkedAt": "2026-12-16T10:24:09.999Z",
   "project": "https://github.com/users/Xsamii/projects/1",
   "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.3 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "issues": 103,
@@ -74,7 +74,7 @@
     "readinessReviewSource": "SRC-08",
     "engineeringReviewVersion": "0.3",
     "firstReleasePlanSource": "SRC-10",
-    "firstReleaseTarget": "Requested40h limited pilot now includes name/number search; independent51h /49.5conditional elapsed; seven8-hour days recommended, not approved deadline",
+    "firstReleaseTarget": "Requested16elapsed hours, unchanged R0.1/search/checks; central two-agent31.75h unsupported for target; G3 pending",
     "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label",
     "firstReleaseEstimate": {
       "serialExpectedHours": 51,
@@ -90,8 +90,13 @@
       "incrementalCoordinationHours": 4,
       "totalActivityHours": 55,
       "marginTo40Hours": 8.25,
-      "actualExecutionAuthorized": false
-    }
+      "actualExecutionAuthorized": false,
+      "currentTargetHours": 16,
+      "marginToCurrentTargetHours": -15.75,
+      "currentTargetStatus": "NOT_SUPPORTED_BY_CURRENT_ESTIMATE"
+    },
+    "requestedTargetSource": "SRC-12",
+    "requestedTargetHours": 16
   },
   "errors": [],
   "scope": "Verifies actual GitHub fields/hierarchy/declared blockers and gate states only; does not approve stages or execute application tests. All application acceptance remains NOT RUN."

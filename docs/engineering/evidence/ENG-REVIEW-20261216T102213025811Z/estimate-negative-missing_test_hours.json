@@ -1,0 +1,6 @@
+{
+  "scope": "Document/model negative control, not application test",
+  "mutation": "missing_test_hours",
+  "observed": "Rejected",
+  "reason": "Missing required phase: R01-01"
+}

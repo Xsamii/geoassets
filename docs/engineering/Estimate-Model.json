@@ -70,21 +70,23 @@
     "high": 20.9375
   },
   "requestedFirstReleaseTarget": {
-    "workingDays": 5,
+    "workingDays": 2,
     "hoursPerDay": 8,
-    "scheduledHours": 40,
+    "scheduledHours": 16,
     "start": "After explicit G3 approval and available execution environment; no calendar date supplied",
     "scope": "R0.1: sign-in, categories, no-photo asset registration, map/details/proximity AND approved name/asset-number search; other work follows",
-    "status": "Requested40-hour stretch target retained; independent estimate recommends seven8-hour days; G3 pending"
+    "status": "Requested target16h recorded; not supported by the current unchanged-scope estimate; G3 pending",
+    "source": "SRC-12",
+    "interpretation": "Elapsed working-hour delivery target; aggregated activity estimate remains separate"
   },
   "firstReleasePlan": {
     "id": "R0.1",
     "source": "SRC-10",
     "kind": "Independent release-slice engineering forecast against the requested40-hour target; not measured throughput",
     "scopeDirection": "User explicitly includes name/asset-number text search; full combined filters and earlier deferred functions remain later work; G3 pending",
-    "workingDays": 5,
+    "workingDays": 2,
     "hoursPerDay": 8,
-    "scheduledHours": 40,
+    "scheduledHours": 16,
     "fullProductScopeUnchanged": true,
     "deferredMandatoryRequirementsRemainUnmet": true,
     "forecastsReestimated": false,
@@ -307,6 +309,7 @@
       "Human visual/acceptance go-no-go before delivery; no release solely because Day5 ends"
     ],
     "checkpoints": [
+      "SRC-12:16-hour requested target is below the existing central dependency bound; report infeasibility before treating it as an execution commitment",
       "After first3verified release units: record actual phase/machine/review/correction time and reforecast; whole parent need not be falsely closed",
       "End Day2: compare observed throughput/remaining estimate with40-hour target; raise any gap immediately",
       "Before final integration/load: freeze application candidate; shared/impacted failures trigger limited fix/retest",
@@ -1705,60 +1708,14 @@
       {
         "day": 1,
         "hours": 8,
-        "focus": "Runnable frontend/API/PostGIS foundation, sign-in/session/direct role denial, Arabic/English shell and real checks",
-        "taskSlices": [
-          "T-09-02-01",
-          "T-01-01-01",
-          "T-01-01-02",
-          "T-08-01-01"
-        ]
+        "focus": "Requested capacity only; not a feasible scoped completion schedule",
+        "taskSlices": []
       },
       {
         "day": 2,
         "hours": 8,
-        "focus": "Bilingual category create/edit, valid Saudi reference-point input and atomic no-photo asset registration; tests and measured capacity checkpoint",
-        "taskSlices": [
-          "T-03-01-01",
-          "T-03-01-02",
-          "T-05-01-01",
-          "T-02-01-01",
-          "T-02-01-02",
-          "T-08-02-01"
-        ]
-      },
-      {
-        "day": 3,
-        "hours": 8,
-        "focus": "Real map/list/detail/status legend, co-located selection and inclusive10m warning/confirmation; compose authoritative save-time recheck and lost-response safety",
-        "taskSlices": [
-          "T-05-02-01",
-          "T-05-02-02",
-          "T-06-01-01",
-          "T-06-01-02",
-          "T-09-01-01"
-        ]
-      },
-      {
-        "day": 4,
-        "hours": 8,
-        "focus": "Candidate integration and real authorization/boundary/proximity/idempotency/concurrency/browser regressions; fix/retest blockers, freeze candidate",
-        "taskSlices": [
-          "T-05-01-02",
-          "T-09-01-02",
-          "T-08-01-02",
-          "T-08-02-02",
-          "T-09-02-02"
-        ]
-      },
-      {
-        "day": 5,
-        "hours": 8,
-        "focus": "Required R0.1 regression/load/device evidence, corrections/retests, human go/no-go and immutable runnable artifact/setup/checksum",
-        "taskSlices": [
-          "T-09-02-02",
-          "T-09-03-01",
-          "T-09-03-02"
-        ]
+        "focus": "Requested capacity only; not a feasible scoped completion schedule",
+        "taskSlices": []
       }
     ],
     "optimizedSchedule": {
@@ -1915,16 +1872,17 @@
       ]
     },
     "targetAssessment": {
-      "requestedHours": 40,
+      "requestedHours": 16,
       "optimisticHours": 35.0,
       "serializedExpectedHours": 51.0,
       "optimizedExpectedElapsedHours": 49.5,
-      "expectedTargetGapHours": 9.5,
+      "expectedTargetGapHours": 33.5,
       "targetSufficientForExpectedScope": false,
       "reduceBelow40Recommended": false,
       "recommendedWorkingDays": 7,
-      "recommendation": "Plan for seven8-hour working days with remaining day7capacity available for uncertainty; keep five-day target only as stretch, not a supported commitment. No guaranteed upper bound, especially with unavailable tooling/review/devices.",
-      "resourceScenario": "SRC-10 single-agent baseline only; see parallelAgentScenario for comparative alternatives"
+      "recommendation": "Current16h target is unsupported by unchanged single-lane forecast; see parallel scenario target diagnostic; no scope/check reduction",
+      "resourceScenario": "SRC-10 single-agent baseline only; see parallelAgentScenario for comparative alternatives",
+      "furtherReductionRecommended": false
     },
     "parallelAgentScenario": {
       "inputs": {
@@ -2326,7 +2284,7 @@
         ]
       },
       "executionSelection": "Comparative planning proposal only; no agents started or application authorization supplied",
-      "recommendation": "Two agents are the least complex modeled arrangement meeting40h under central inputs; keep40h as the timebox and retain remaining margin. Do not promise the high scenario fits.",
+      "recommendation": "No current modeled arrangement supports16h with unchanged scope/checks. Keep the two-agent forecast as reference, not a promise, and report the dependency/capacity gap.",
       "results": {
         "cases": [
           {
@@ -2397,7 +2355,9 @@
                 "totalActivityHours": 35.0,
                 "workingDaysTouched": 4,
                 "marginTo40Hours": 11.364782643826757,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -12.635217356173243
               },
               "expected": {
                 "makespanHours": 41.5,
@@ -2459,7 +2419,9 @@
                 "totalActivityHours": 51.0,
                 "workingDaysTouched": 6,
                 "marginTo40Hours": -1.5,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -25.5
               },
               "high": {
                 "makespanHours": 64.26466278819215,
@@ -2521,7 +2483,9 @@
                 "totalActivityHours": 79.0,
                 "workingDaysTouched": 9,
                 "marginTo40Hours": -24.264662788192155,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -48.264662788192155
               }
             }
           },
@@ -2604,7 +2568,9 @@
                 "totalActivityHours": 38.0,
                 "workingDaysTouched": 3,
                 "marginTo40Hours": 17.781462777418657,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -6.218537222581343
               },
               "expected": {
                 "makespanHours": 31.75,
@@ -2672,7 +2638,9 @@
                 "totalActivityHours": 55.0,
                 "workingDaysTouched": 4,
                 "marginTo40Hours": 8.25,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -15.75
               },
               "high": {
                 "makespanHours": 49.294922071392634,
@@ -2744,7 +2712,9 @@
                 "totalActivityHours": 85.0,
                 "workingDaysTouched": 7,
                 "marginTo40Hours": -9.294922071392634,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -33.294922071392634
               }
             }
           },
@@ -2829,7 +2799,9 @@
                 "totalActivityHours": 39.5,
                 "workingDaysTouched": 3,
                 "marginTo40Hours": 16.941653199741427,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -7.0583468002585725
               },
               "expected": {
                 "makespanHours": 33.0,
@@ -2902,7 +2874,9 @@
                 "totalActivityHours": 57.0,
                 "workingDaysTouched": 5,
                 "marginTo40Hours": 7.0,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -17.0
               },
               "high": {
                 "makespanHours": 50.85029627235507,
@@ -2975,7 +2949,9 @@
                 "totalActivityHours": 88.0,
                 "workingDaysTouched": 7,
                 "marginTo40Hours": -10.850296272355067,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -34.85029627235507
               }
             }
           },
@@ -3060,7 +3036,9 @@
                 "totalActivityHours": 39.5,
                 "workingDaysTouched": 3,
                 "marginTo40Hours": 16.937712777418653,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -7.062287222581347
               },
               "expected": {
                 "makespanHours": 32.0,
@@ -3133,7 +3111,9 @@
                 "totalActivityHours": 57.0,
                 "workingDaysTouched": 4,
                 "marginTo40Hours": 8.0,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -16.0
               },
               "high": {
                 "makespanHours": 49.5865887380593,
@@ -3206,7 +3186,9 @@
                 "totalActivityHours": 88.0,
                 "workingDaysTouched": 7,
                 "marginTo40Hours": -9.586588738059298,
-                "proof": "Feasible schedule witness only; not optimal or measured"
+                "proof": "Feasible schedule witness only; not optimal or measured",
+                "evaluatedTargetHours": 16,
+                "marginToTargetHours": -33.5865887380593
               }
             }
           }
@@ -3223,15 +3205,121 @@
       },
       "assessment": {
         "recommendedAgentCount": 2,
+        "resourceChoiceMeaning": "Least complex existing arrangement, not evidence the current target is attainable",
         "expectedElapsedHours": 31.75,
         "additionalCoordinationHours": 4.0,
         "combinedActivityHours": 55.0,
-        "marginToRequested40Hours": 8.25,
-        "keepRequestedTimeboxHours": 40,
-        "expectedScenarioFits40Hours": true,
-        "guaranteedFits40Hours": false,
-        "recommendation": "Two total AI agents, one human reviewer and one isolated checker; retain40-hour timebox with modeled margin, do not cut tests/scope or promise the high scenario fits."
+        "marginToRequestedTargetHours": -15.75,
+        "requestedTimeboxHours": 16,
+        "expectedScenarioFitsTargetHours": false,
+        "guaranteedFitsTargetHours": false,
+        "zeroCoordinationDependencyBoundHours": 22.75,
+        "targetBelowZeroCoordinationDependencyBound": true,
+        "recommendation": "No current supported schedule fits this target; preserve forecasts/scope/checks and report the gap. More agents alone do not remove dependency duration."
+      },
+      "latestTargetSource": "SRC-12",
+      "historicalTargetAssessments": [
+        {
+          "source": "SRC-11",
+          "assessment": {
+            "recommendedAgentCount": 2,
+            "expectedElapsedHours": 31.75,
+            "additionalCoordinationHours": 4.0,
+            "combinedActivityHours": 55.0,
+            "marginToRequested40Hours": 8.25,
+            "keepRequestedTimeboxHours": 40,
+            "expectedScenarioFits40Hours": true,
+            "guaranteedFits40Hours": false,
+            "recommendation": "Two total AI agents, one human reviewer and one isolated checker; retain40-hour timebox with modeled margin, do not cut tests/scope or promise the high scenario fits."
+          }
+        }
+      ],
+      "currentTargetDiagnostic": {
+        "source": "SRC-12",
+        "targetHours": 16,
+        "centralTwoAgentHours": 31.75,
+        "centralGapHours": 15.75,
+        "zeroCoordinationDependencyBoundHours": 22.75,
+        "anyPublishedScenarioFitsTarget": false,
+        "status": "NOT_SUPPORTED_BY_CURRENT_ESTIMATE",
+        "scopeOrChecksRemoved": false,
+        "forecastHoursReduced": false,
+        "aggregatedTwoAgentActivityHours": 55.0
       }
-    }
+    },
+    "historicalRequestedTargets": [
+      {
+        "source": "SRC-09",
+        "target": {
+          "workingDays": 5,
+          "hoursPerDay": 8,
+          "scheduledHours": 40,
+          "start": "After explicit G3 approval and available execution environment; no calendar date supplied",
+          "scope": "R0.1: sign-in, categories, no-photo asset registration, map/details/proximity AND approved name/asset-number search; other work follows",
+          "status": "Requested40-hour stretch target retained; independent estimate recommends seven8-hour days; G3 pending"
+        },
+        "slots": [
+          {
+            "day": 1,
+            "hours": 8,
+            "focus": "Runnable frontend/API/PostGIS foundation, sign-in/session/direct role denial, Arabic/English shell and real checks",
+            "taskSlices": [
+              "T-09-02-01",
+              "T-01-01-01",
+              "T-01-01-02",
+              "T-08-01-01"
+            ]
+          },
+          {
+            "day": 2,
+            "hours": 8,
+            "focus": "Bilingual category create/edit, valid Saudi reference-point input and atomic no-photo asset registration; tests and measured capacity checkpoint",
+            "taskSlices": [
+              "T-03-01-01",
+              "T-03-01-02",
+              "T-05-01-01",
+              "T-02-01-01",
+              "T-02-01-02",
+              "T-08-02-01"
+            ]
+          },
+          {
+            "day": 3,
+            "hours": 8,
+            "focus": "Real map/list/detail/status legend, co-located selection and inclusive10m warning/confirmation; compose authoritative save-time recheck and lost-response safety",
+            "taskSlices": [
+              "T-05-02-01",
+              "T-05-02-02",
+              "T-06-01-01",
+              "T-06-01-02",
+              "T-09-01-01"
+            ]
+          },
+          {
+            "day": 4,
+            "hours": 8,
+            "focus": "Candidate integration and real authorization/boundary/proximity/idempotency/concurrency/browser regressions; fix/retest blockers, freeze candidate",
+            "taskSlices": [
+              "T-05-01-02",
+              "T-09-01-02",
+              "T-08-01-02",
+              "T-08-02-02",
+              "T-09-02-02"
+            ]
+          },
+          {
+            "day": 5,
+            "hours": 8,
+            "focus": "Required R0.1 regression/load/device evidence, corrections/retests, human go/no-go and immutable runnable artifact/setup/checksum",
+            "taskSlices": [
+              "T-09-02-02",
+              "T-09-03-01",
+              "T-09-03-02"
+            ]
+          }
+        ]
+      }
+    ],
+    "targetSource": "SRC-12"
   }
 }

@@ -2354,7 +2354,7 @@
     "readinessReviewSource": "SRC-08",
     "engineeringReviewVersion": "0.3",
     "firstReleasePlanSource": "SRC-10",
-    "firstReleaseTarget": "Requested40h limited pilot now includes name/number search; independent51h /49.5conditional elapsed; seven8-hour days recommended, not approved deadline",
+    "firstReleaseTarget": "Requested16elapsed hours, unchanged R0.1/search/checks; central two-agent31.75h unsupported for target; G3 pending",
     "firstReleaseTaskRule": "Plan references partial technical slices; no parent Task/Story/Feature or deferred mandatory AC completes from a release label",
     "firstReleaseEstimate": {
       "serialExpectedHours": 51,
@@ -2370,7 +2370,12 @@
       "incrementalCoordinationHours": 4,
       "totalActivityHours": 55,
       "marginTo40Hours": 8.25,
-      "actualExecutionAuthorized": false
-    }
+      "actualExecutionAuthorized": false,
+      "currentTargetHours": 16,
+      "marginToCurrentTargetHours": -15.75,
+      "currentTargetStatus": "NOT_SUPPORTED_BY_CURRENT_ESTIMATE"
+    },
+    "requestedTargetSource": "SRC-12",
+    "requestedTargetHours": 16
   }
 }

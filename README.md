@@ -1,5 +1,7 @@
 # GeoAssets — Engineering & Product Design Review
 
+**أحدث هدف SRC-12:16ساعة منقضية بدل40.** [التقييم الحالي](docs/engineering/Delivery-Plan.md): نفس النطاق والفحوص يحتاج31.75ساعة مركزيًا بوكيلين؛ الهدف غير مدعوم حاليًا، ولا تعديل للتقديرات لإظهاره كنجاح. لم يبدأ التنفيذ قبل G3.
+
 **BA v0.3 معتمد. SRC-05 يسمح بالدراسة الهندسية بالتوازي مع المراجعة البصرية. Implementation محجوب حتى اعتماد Engineering Planning & Technical Specification صراحة.**
 
 ## ابدأ المراجعة هنا

@@ -1,5 +1,17 @@
 # Engineering v0.3 — review evidence and limits
 
+## Current SRC-12 — requested16-hour capacity, unsupported target
+
+[Source/interpretation](../sources/Client-R01-Sixteen-Hour-Target.md), [current plan](Delivery-Plan.md), [retargeted model](Estimate-Model.json).16working hours (2x8) supersedes the requested40-hour capacity. It does not change R0.1/search, any testing/fix/review budget, phase/resource witness or G3. Current two-agent central31.75h leaves15.75h gap; every published scenario exceeds16. The central zero-extra-coordination dependency-only bound is22.75h before contention, so the current inputs do not support16even by adding agents. This is model infeasibility under assumptions, not a universal physical impossibility or an observed app result.
+
+The calculator's `--retarget-only --write` reuses unchanged work/resource inputs and existing witnesses, rejecting changed input fingerprints instead of silently shrinking durations. Detailed baseline inputs and the schedule CSV were directly compared with the pre-change commitd09e19fb7b5bd2695517d1d8f7c62b0ba0216a18 and are identical. If16means aggregated activity hours, the55h two-agent activity estimate also exceeds the budget. Earlier40h margins remain explicitly historical.
+
+[Four scoped document checks](evidence/ENG-REVIEW-20261216T102313697776Z/report.json): ENG-C03/C04/C05/C07 =4PASS/0FAIL/0NOT RUN for arithmetic, retargeting, traceability, unchanged approved rows and links. The report separately records **deliveryTargetAssessment.status=NOT_SUPPORTED_BY_CURRENT_ESTIMATE**; consistency PASS does not mean deadline PASS or release readiness. Actual application AC remain NOT RUN. [GitHub verification](../backlog/verification.json):103items/91links, no errors; #99/#100 now show16and unsupported status. No application agents/worktrees/code, scope cuts or G3 approval.
+
+## Historical SRC-11 —40-hour comparison
+
+The following source/resource records describe the earlier40-hour requested capacity and positive margins; they are not the current target.
+
 ## Current SRC-11 — parallel-agent scenario, same scope/checks
 
 [Comparative plan](Delivery-Plan.md#parallel-agent-scenario--src-11-16december2026), [phase/resource CSV](R0.1-Parallel-Schedule.csv), [reproducible calculator](../../scripts/estimate-r01-parallel.py), [inputs/results](Estimate-Model.json).

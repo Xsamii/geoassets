@@ -66,3 +66,7 @@ The user includes name/asset-number search in the first pilot and requests a det
 ## SRC-11 — proposed parallel execution scenario
 
 The user requests an estimate of parallel agents without reducing R0.1/search/tests. [The proposed resource model](engineering/Delivery-Plan.md#parallel-agent-scenario--src-11-16december2026) is a review addendum, not execution authorization: two total agents model31.75working hours with preserved51-hour baseline plus4hours coordination; high inputs exceed40. G3 remains required before application work. Actual branch results, missing required checks, or agents' claims cannot replace human review/integrated acceptance.
+
+## SRC-12 — requested16-hour target
+
+New requested elapsed target is16working hours. [Diagnostic](engineering/Delivery-Plan.md) reports it unsupported by unchanged scope/search/test forecasts; it is not an accepted feasible deadline, scope waiver or G3 approval. No application work or automatic PASS authorized.

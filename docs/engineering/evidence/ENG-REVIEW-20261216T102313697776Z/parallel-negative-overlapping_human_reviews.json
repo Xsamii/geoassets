@@ -1,0 +1,7 @@
+{
+  "scope": "Schedule validator negative control only",
+  "mutation": "overlapping_human_reviews",
+  "observed": "Rejected",
+  "reason": "Resource overlap: HUMAN",
+  "applicationAcceptance": "NOT RUN"
+}

@@ -116,14 +116,14 @@ def estimate_math():
     assert model['actualTokenUsage'] is None and model['actualCost'] is None
     assert model['workdayHours']==8 and model['workdaySource']=='SRC-09'
     target=model['requestedFirstReleaseTarget']
-    assert target['workingDays']==5 and target['hoursPerDay']==8
-    assert target['scheduledHours']==target['workingDays']*target['hoursPerDay']==40
+    assert target['workingDays']==2 and target['hoursPerDay']==8 and target['source']=='SRC-12'
+    assert target['scheduledHours']==target['workingDays']*target['hoursPerDay']==16
     for bound in ('low','high'):
         assert model['fullScopeAiCapacityDays'][bound]==model['totals']['aiElapsedHours'][bound]/model['workdayHours']
     pilot=model['firstReleasePlan']
     assert pilot['id']=='R0.1' and pilot['source']=='SRC-10'
-    assert pilot['scheduledHours']==sum(day['hours'] for day in pilot['requestedTimeboxSlots'])==40
-    assert [day['day'] for day in pilot['requestedTimeboxSlots']]==list(range(1,6))
+    assert pilot['scheduledHours']==sum(day['hours'] for day in pilot['requestedTimeboxSlots'])==target['scheduledHours']
+    assert [day['day'] for day in pilot['requestedTimeboxSlots']]==list(range(1,target['workingDays']+1))
     assert all(0<day['hours']<=8 and day['focus'] and day['taskSlices'] for day in pilot['days'])
     assert {task for day in pilot['days'] for task in day['taskSlices']}<=set(graph)
     assert pilot['fullProductScopeUnchanged'] and pilot['deferredMandatoryRequirementsRemainUnmet']
@@ -264,6 +264,9 @@ def validate_parallel_scenarios(pilot):
             assert abs(value['dependencyOnlyLowerBound']-replay['dependencyOnlyLowerBound'])<1e-7
             assert abs(value['totalActivityHours']-sum(j['hours'] for j in jobs.values()))<1e-7
             assert abs(value['marginTo40Hours']-(40-value['makespanHours']))<1e-7
+            target=model['requestedFirstReleaseTarget']['scheduledHours']
+            assert value['evaluatedTargetHours']==target
+            assert abs(value['marginToTargetHours']-(target-value['makespanHours']))<1e-7
             for number,u in calc.units.items():
                 stages={p:sum(j['hours'] for j in jobs.values() if j['unit']==number and j['phase']==p) for p in ('implementation','testPreparation','testRun','testAssessment','fixRetest','humanReview')}
                 factor=u['scenarioTotals'][bound]/u['scenarioTotals']['expected']
@@ -278,9 +281,18 @@ def validate_parallel_scenarios(pilot):
                 assert abs(elapsed-value['makespanHours'])<1e-7
                 assert abs(sum(j['hours'] for j in jobs.values() if j['unit'] is not None)-51)<1e-7
     best=analysis['assessment'];two=cases['two']['scenarios']['expected']
-    assert best['recommendedAgentCount']==2 and best['keepRequestedTimeboxHours']==40
-    assert best['expectedElapsedHours']==two['makespanHours'] and best['marginToRequested40Hours']==40-two['makespanHours']
-    assert best['expectedScenarioFits40Hours'] and not best['guaranteedFits40Hours']
+    target=model['requestedFirstReleaseTarget']['scheduledHours']
+    assert best['recommendedAgentCount']==2 and best['requestedTimeboxHours']==target
+    assert best['expectedElapsedHours']==two['makespanHours'] and best['marginToRequestedTargetHours']==target-two['makespanHours']
+    assert best['expectedScenarioFitsTargetHours']==(two['makespanHours']<=target)
+    assert not best['guaranteedFitsTargetHours']
+    control=cases['one_refined']['scenarios']['expected']
+    assert best['zeroCoordinationDependencyBoundHours']==control['dependencyOnlyLowerBound']
+    assert best['targetBelowZeroCoordinationDependencyBound']==(target<control['dependencyOnlyLowerBound'])
+    diag=analysis['currentTargetDiagnostic']
+    assert diag['targetHours']==target and diag['centralGapHours']==two['makespanHours']-target
+    assert diag['status']=='NOT_SUPPORTED_BY_CURRENT_ESTIMATE' and not diag['scopeOrChecksRemoved'] and not diag['forecastHoursReduced']
+    assert diag['anyPublishedScenarioFitsTarget']==any(s['makespanHours']<=target for c in cases.values() for s in c['scenarios'].values())
     expected=calc.build(2,'expected','qa');selected=[r for r in rows if r['profile_id']=='two']
     for mutation in ('missing_human_review','overlapping_human_reviews'):
         bad=copy.deepcopy(selected)
@@ -410,6 +422,7 @@ for identifier, title, fn in definitions:
 
 report = {'runId': run_id, 'started': started.isoformat(), 'finished': datetime.now(timezone.utc).isoformat(), 'scope': 'Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.', 'python': sys.version, 'openapiValidator': importlib.metadata.version('openapi-spec-validator') if importlib.util.find_spec('openapi_spec_validator') else None, 'checks': checks, 'summary': {key: sum(c['result'] == value for c in checks) for key, value in [('passed', 'PASS'), ('failed', 'FAIL'), ('notRun', 'NOT RUN')]}, 'applicationAcceptance': 'NOT RUN', 'engineeringApproval': 'PENDING', 'visualApproval': 'PENDING', 'specSha256': hashlib.sha256((ROOT / 'docs/engineering/openapi.json').read_bytes()).hexdigest()}
 report['reviewSet']='full' if only is None else 'scoped'
+report['deliveryTargetAssessment']=model['firstReleasePlan']['parallelAgentScenario']['currentTargetDiagnostic']
 report['requiredSelectedChecks']=len(definitions) if only is None else len(set(only))
 report['inputSha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in (
     'scripts/review-engineering-package.py','docs/engineering/Solution-Design.md','docs/engineering/Data-Model.md',

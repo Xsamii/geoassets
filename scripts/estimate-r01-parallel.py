@@ -104,7 +104,38 @@ def original_unit_bound():
         return done[i]
     return max(finish(i) for i in units)
 
+def apply_target_assessment(analysis):
+    target=model['requestedFirstReleaseTarget']['scheduledHours']
+    for case in analysis['results']['cases']:
+        for summary in case['scenarios'].values():
+            summary['evaluatedTargetHours']=target
+            summary['marginToTargetHours']=target-summary['makespanHours']
+    best_two=next(c for c in analysis['results']['cases'] if c['profileId']=='two')['scenarios']['expected']
+    control=next(c for c in analysis['results']['cases'] if c['profileId']=='one_refined')['scenarios']['expected']
+    analysis['assessment']={'recommendedAgentCount':2,'resourceChoiceMeaning':'Least complex existing arrangement, not evidence the current target is attainable',
+        'expectedElapsedHours':best_two['makespanHours'],'additionalCoordinationHours':best_two['incrementalCoordinationHours'],
+        'combinedActivityHours':best_two['totalActivityHours'],'marginToRequestedTargetHours':target-best_two['makespanHours'],
+        'requestedTimeboxHours':target,'expectedScenarioFitsTargetHours':best_two['makespanHours']<=target,
+        'guaranteedFitsTargetHours':False,'zeroCoordinationDependencyBoundHours':control['dependencyOnlyLowerBound'],
+        'targetBelowZeroCoordinationDependencyBound':target<control['dependencyOnlyLowerBound'],
+        'recommendation':('No current supported schedule fits this target; preserve forecasts/scope/checks and report the gap. More agents alone do not remove dependency duration.' if best_two['makespanHours']>target else 'Retain the requested timebox with modeled margin; do not cut scope/checks or promise the high scenario fits.')}
+    analysis['currentTargetDiagnostic']={'source':model['requestedFirstReleaseTarget'].get('source','SRC-09'),
+        'targetHours':target,'centralTwoAgentHours':best_two['makespanHours'],'centralGapHours':best_two['makespanHours']-target,
+        'zeroCoordinationDependencyBoundHours':control['dependencyOnlyLowerBound'],
+        'anyPublishedScenarioFitsTarget':any(s['makespanHours']<=target for c in analysis['results']['cases'] for s in c['scenarios'].values()),
+        'status':'NOT_SUPPORTED_BY_CURRENT_ESTIMATE' if best_two['makespanHours']>target else 'CONDITIONALLY_SUPPORTED_CENTRAL_ONLY',
+        'scopeOrChecksRemoved':False,'forecastHoursReduced':False,'aggregatedTwoAgentActivityHours':best_two['totalActivityHours']}
+
 def main():
+    if '--retarget-only' in sys.argv:
+        analysis=model['firstReleasePlan']['parallelAgentScenario']
+        current=hashlib.sha256(json.dumps({'inputs':config,'units':units},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        assert current==analysis['results']['inputSha256'],'Work/resource inputs changed; recompute schedules instead'
+        apply_target_assessment(analysis)
+        if '--write' in sys.argv:
+            (R/'docs/engineering/Estimate-Model.json').write_text(json.dumps(model,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+        print(json.dumps(analysis['currentTargetDiagnostic']))
+        return
     cases=[];rows=[]
     for profile in config['profiles']:
         summaries={}
@@ -129,12 +160,7 @@ def main():
         'scopeOrChecksRemoved':False,'originalOverlapCreditsAppliedAgain':False,'actualParallelRun':None,
         'scheduleCsv':'docs/engineering/R0.1-Parallel-Schedule.csv',
         'inputSha256':hashlib.sha256(json.dumps({'inputs':config,'units':units},sort_keys=True,ensure_ascii=False).encode()).hexdigest()}
-    best_two=next(c for c in cases if c['profileId']=='two')['scenarios']['expected']
-    analysis['assessment']={'recommendedAgentCount':2,'expectedElapsedHours':best_two['makespanHours'],
-        'additionalCoordinationHours':best_two['incrementalCoordinationHours'],'combinedActivityHours':best_two['totalActivityHours'],
-        'marginToRequested40Hours':40-best_two['makespanHours'],'keepRequestedTimeboxHours':40,
-        'expectedScenarioFits40Hours':best_two['makespanHours']<=40,'guaranteedFits40Hours':False,
-        'recommendation':'Two total AI agents, one human reviewer and one isolated checker; retain40-hour timebox with modeled margin, do not cut tests/scope or promise the high scenario fits.'}
+    apply_target_assessment(analysis)
     if '--write' in sys.argv:
         (R/'docs/engineering/Estimate-Model.json').write_text(json.dumps(model,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
         with (R/'docs/engineering/R0.1-Parallel-Schedule.csv').open('w',encoding='utf-8',newline='') as f:

@@ -2,6 +2,11 @@
 
 **Plan only; Implementation BLOCKED by G3 #100.** [SRC-08](../sources/Client-G3-Readiness-Direction.md) requests completion of this study. The current plan replaces traditional fullstack/QA staffing scenarios; those remain historical at [v0.2.1](https://github.com/Xsamii/geoassets/blob/1934c27658917799c8f867ce5531983a40f9fb3a/docs/engineering/Delivery-Plan.md). The correct source commit is recorded in Estimate-Model.json; old values are estimates, not measured no-AI controls.
 
+
+**Latest requested target — SRC-12 /16December2026:16working hours (2x8-hour days), superseding the earlier40-hour request.** Same R0.1 scope/search/checks remain. [Source/interpretation](../sources/Client-R01-Sixteen-Hour-Target.md). Re-evaluating existing schedules leaves the two-agent central forecast at31.75elapsed hours/55total activities, a15.75-hour gap. No published one/two/three-agent low/central/high witness fits16. Even the central phase graph's dependency-only bound with zero extra coordination and no resource contention is22.75hours, so adding agents alone cannot meet16 under these inputs. Status: **NOT SUPPORTED BY CURRENT ESTIMATE**;16is a requested target, not an approved completion forecast.
+
+The resource/effort inputs,51-hour baseline, source ownership, all tests/fix/review budgets and actual phase CSV remain unchanged. The calculator re-targets existing witnesses rather than scaling their durations. If total means aggregated activity hours, the same55-hour two-agent estimate also exceeds16. External waits remain unknown; no scope/test cut, actual implementation/agents or G3 approval inferred. Earlier40-hour tables/positive margins below are historical comparisons, not the current capacity.
+
 ## 1. Operating model and sequence
 
 One AI authoring lane coordinated by the project lead is the default. Human participation concentrates on engineering approval, security/transaction/license review, independent expectations, visual/device/UAT and final delivery authorization. No dedicated fullstack/QA headcount is assumed. The limited comparison-session permission does not authorize parallel application agents. A future explicitly authorized extra agent can own a bounded separate area, but the forecast does not rely on it.
@@ -26,6 +31,8 @@ The40hours are the requested capacity, not the output of the new estimate. The o
 The SRC-10 baseline uses one coordinated AI lane and available human review; SRC-11 compares proposed multi-agent arrangements without starting them. Implementation remains blocked by explicit G3 approval. The forecast includes ordinary setup, local/cross-feature tests, one bounded correction/retest cycle, required human review and runnable handover. Required test failures/unrun cases cannot be waived to meet a date.
 
 ### Parallel-agent scenario — SRC-11 /16December2026
+
+**SRC-12 supersedes the target with16hours.** The following40-hour margins and recommendation describe the earlier benchmark only; see the latest diagnostic at the top. Durations/scope/checks are preserved.
 
 **Under the same uncalibrated hour inputs, two total AI agents produce a feasible modeled31.75working-hour schedule for the same R0.1 scope including name/asset-number search.** Keep the40-hour/five-day timebox:8.25hours remain as margin. The high scenario is about49.3hours, so this is conditional feasibility, not a guarantee or measured throughput. [User instruction](../sources/Client-R01-Parallel-Scenario.md), [phase/resource schedule CSV](R0.1-Parallel-Schedule.csv), [structured inputs/results](Estimate-Model.json). No application agents/worktrees or application implementation/acceptance tests have actually been started by this calculation; G3 remains pending.
 
