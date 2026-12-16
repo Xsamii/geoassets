@@ -21,9 +21,58 @@ The [40 task specifications](Task-Specifications.md) and [CSV dependency graph](
 
 SRC-09 requested a limited first runnable release in5working days ×8hours =40scheduled hours after G3. **SRC-10 now explicitly includes search by asset name/number and requests a bottom-up release estimate.** Full combined category/status/date filters and all other listed later work remain deferred. [Scope/estimate instruction](../sources/Client-R01-Estimate-and-Search.md).
 
-The40hours are the requested capacity, not the output of the new estimate. The old five equal-day allocation is superseded as a completion forecast and retained in Git/history and `requestedTimeboxSlots` in the model. Independently estimated release demand is **51serialized hours**, or **49.5elapsed hours with conditional overlap**; low/high judgement scenarios are35/79hours.40hours is not sufficient for the expected scope, and a shorter target is not recommended. Plan seven working days at up to8hours/day; this recommendation is not an approved change to the user's five-day target or a delivery guarantee. A calendar start date/working-week pattern and external wait durations remain unspecified.
+The40hours are the requested capacity, not the output of the new estimate. The old five equal-day allocation is superseded as a completion forecast and retained in Git/history and `requestedTimeboxSlots` in the model. Independently estimated release demand is **51serialized hours**, or **49.5elapsed hours with conditional overlap**; low/high judgement scenarios are35/79hours.40hours is not sufficient for the expected scope, and a shorter target is not recommended. For the single-lane SRC-10 baseline, plan seven working days at up to8hours/day; the separate SRC-11 parallel scenario below is a proposed alternative, not actual implementation or a delivery guarantee. A calendar start date/working-week pattern and external wait durations remain unspecified.
 
-Keep one coordinated AI authoring lane and available human review; no application-subagent permission is inferred. Implementation remains blocked by explicit G3 approval. The forecast includes ordinary setup, local/cross-feature tests, one bounded correction/retest cycle, required human review and runnable handover. Required test failures/unrun cases cannot be waived to meet a date.
+The SRC-10 baseline uses one coordinated AI lane and available human review; SRC-11 compares proposed multi-agent arrangements without starting them. Implementation remains blocked by explicit G3 approval. The forecast includes ordinary setup, local/cross-feature tests, one bounded correction/retest cycle, required human review and runnable handover. Required test failures/unrun cases cannot be waived to meet a date.
+
+### Parallel-agent scenario — SRC-11 /16December2026
+
+**Under the same uncalibrated hour inputs, two total AI agents produce a feasible modeled31.75working-hour schedule for the same R0.1 scope including name/asset-number search.** Keep the40-hour/five-day timebox:8.25hours remain as margin. The high scenario is about49.3hours, so this is conditional feasibility, not a guarantee or measured throughput. [User instruction](../sources/Client-R01-Parallel-Scenario.md), [phase/resource schedule CSV](R0.1-Parallel-Schedule.csv), [structured inputs/results](Estimate-Model.json). No application agents/worktrees or application implementation/acceptance tests have actually been started by this calculation; G3 remains pending.
+
+The prior49.5-hour single-lane estimate remains a historical scheduling reference. At the old whole-package granularity, even unlimited workers face a45.5-hour dependency lower bound. Reaching40 therefore needs a defensible refinement: author client code and independent test cases against frozen contracts while server implementation progresses, then wait for real source/runtime/merge prerequisites before executing and accepting checks. This changes scheduling granularity, not scope or test coverage. A **one-agent control with the same refined protocol** is included, so improvements from better scheduling are not all attributed to additional agents. It is modeled at41.5hours with the same51hours of activity.
+
+| Resource arrangement | Total activities incl coordination, central | Modeled elapsed central | Margin to40h | Low–high elapsed scenarios |
+|---|---:|---:|---:|---:|
+| 1agent, refined human/CI pipeline | 51h | 41.5h | -1.5h | 28.6–64.3h |
+| 2agents: backend + frontend/QA/integration | 55h | 31.75h | 8.25h | 22.2–49.3h |
+| 3agents: backend + frontend + QA/integrator | 57h | 33h | 7h | 23.1–50.9h |
+| 3agents: core/coordinator + frontend/QA + geography/query | 57h | 32h | 8h | 23.1–49.6h |
+
+These are feasible heuristic schedule witnesses, not proven optimal schedules or statistical confidence intervals.140fixed seeded priority dispatches were tried for each scenario; every published central phase assignment is available in the CSV. A three-agent arrangement did not show a material gain here because core ownership, a shared checker, human review and merge gates remain bottlenecks while coordination increases. This does not prove that three agents are universally slower; actual implementation observations may justify a different assignment.
+
+**Preserved effort/coverage:**21.75h implementation +15.75h test authoring/setup/run/result assessment +8h bounded fix/retest +5.5h human review =51h in every central resource scenario. Two agents add4h coordination/integration, making55h of total scheduled activities; they do not turn the workload into25.5h or remove any search/security/geography/device check. The old1.5h overlap credit is **not** subtracted again. Resource occupancy (e.g. a fix holding both its author and checker) is not added twice to activity totals. Low/high cases preserve each original work package's35/79aggregate scenarios and rescale its phases; coordination also varies. Tokens/cost/observed speedup remain unavailable.
+
+| Two-agent additional activity | Forecast hours |
+|---|---:|
+| Freeze contract and file ownership |0.5 |
+| Isolated branch/worktree/test DB preparation |0.5 |
+| Auth/API-client handoff check |0.5 |
+| Query/map/search contract handoff check |0.5 |
+| Serialize reviewed core merge/integration |0.75 |
+| Serialize reviewed client/query merge/integration |0.75 |
+| Merge-induced correction and extra retest allowance |0.5 |
+| **Total** | **4** |
+
+**Two-agent ownership, counting the coordinator inside the two:**
+
+- Agent1 owns backend schema/migrations/DbContext, auth/session policy, ledger/transactions, geographic/query services and backend entrypoint. One writer for shared invariants; no simultaneous migrations/auth/ledger edits by two agents.
+- Agent2 owns frontend routes/components/map/query state, independent TC-based test authoring/assessment, CI and serialized integration coordination. Test fixtures follow approved expectations and human review; the same author writing UI/tests does not establish independent quality by itself.
+- One human reviewer retains the5.5active-hour central budget, including required security/visual/device/acceptance decisions. Model capacity is **one reviewer**, never simultaneous reviews by imaginary people. Waiting for the reviewer is unknown; availability during the working window is required.
+- One isolated automated check resource runs at a time. Builds/tests use immutable branch/candidate snapshots and isolated DB/fixtures; actual concurrent-DB race tests still run their required controlled connections within that check. Development mocks/fixtures never establish integrated API/PostGIS acceptance.
+
+Frontend/test-source authoring can proceed after contract freeze before server endpoints are ready. A real test-run node still waits for implemented own sources, earlier component fix/review gates and its required handoff/merge gates. Final combined regression waits for all12functional packages, load waits for regression plus extra merge retest, and runnable-artifact checks/release review remain last. Parent Tasks/Stories/Features and deferred mandatory product AC cannot be completed from an agent's branch result or a schedule label.
+
+| Time window, working hours | Main forecast work/milestone |
+|---|---|
+| Day1:0–8 | Freeze ownership/contracts; foundation/schema/auth work; frontend and TC preparation in parallel; actual checks only as prerequisites become ready |
+| Day2:8–16 | Ledger/category/location/proximity and client flows; local actual checks/fixes and one-person reviews/handoffs |
+| Day3:16–24 | Complete registration/map/name-number search, locale/error composition and reviewed merges; required checks remain in the schedule |
+| Day4:24–31.75 | Finish cross-feature/security/device review, merged-candidate regression/retest, both size/load scenarios and runnable handover/go-no-go |
+| Day4 remainder +Day5:31.75–40 |8.25h timebox margin for observed rework, review/environment delay; not waived scope or evidence of guaranteed completion |
+
+The CSV contains the actual modeled start/end of every phase/job; broad day descriptions above are explanatory windows, not a second conflicting forecast. Time is counted in working hours and paused outside the8-hour day; no24-hour agent/CI throughput assumed. Setup/SDK/PostGIS/network/device readiness is still unverified as documented in the baseline; extraordinary delays and repeated failures may exceed the margin. Stop and reforecast if source integration, real checks or human availability invalidate assumptions. Compare actual phase/fix/coordination data after the first verified units rather than assuming linear scaling or multiplying sessions to hide a critical-path failure.
+
+**Recommendation:** use the two-agent arrangement as the least complex modeled option with central margin under40hours; retain the40-hour target and all scope/checks. Do not promise the high scenario fits, reduce the committed target to31.75, or claim a financial saving. Explicit G3 approval and authorization of actual application work remain required; this scenario is a planning proposal.
 
 ### Detailed R0.1 estimate — SRC-10 /16December2026
 

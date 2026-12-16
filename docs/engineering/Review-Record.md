@@ -1,5 +1,19 @@
 # Engineering v0.3 — review evidence and limits
 
+## Current SRC-11 — parallel-agent scenario, same scope/checks
+
+[Comparative plan](Delivery-Plan.md#parallel-agent-scenario--src-11-16december2026), [phase/resource CSV](R0.1-Parallel-Schedule.csv), [reproducible calculator](../../scripts/estimate-r01-parallel.py), [inputs/results](Estimate-Model.json).
+
+The original SRC-10 detailed unit/scope/test/fix/review inputs were compared directly with the pre-study baseline commit4574aa100bf02524f90df608a2ca53bb363630c8 and are identical.51central activity hours remain in every profile; two/threeagents add4/6coordination hours. A phase/resource model permits authoring against stable contracts before dependent runtime completion, but preserves all real-run/component-review/merge/final-test gates. Single refined-agent control41.5elapsed hours distinguishes scheduling refinement from agent-count changes; two-agent central31.75h/55activities leaves8.25inside40; three-agent variants32–33h/57activities add no material gain in these dispatches. Two-agent high scenario49.3h exceeds40. No optimality, measured speed, probabilities or cost savings claimed; one human reviewer and checker capacity remain finite.
+
+[Four selected document checks](evidence/ENG-REVIEW-20261216T101234614210Z/report.json): ENG-C03/C04/C05/C07 =4PASS/0FAIL/0NOT RUN. Checks include prior release arithmetic plus same per-unit phase budgets, replayable low/central/high witnesses, exact job presence/durations, dependencies and exclusive agent/human/check resources. Negative controls reject a removed mandatory human review and overlapping human reviews: [missing review](evidence/ENG-REVIEW-20261216T101234614210Z/parallel-negative-missing_human_review.json), [review collision](evidence/ENG-REVIEW-20261216T101234614210Z/parallel-negative-overlapping_human_reviews.json). Earlier negative estimate controls remain. This validates the planning model, not actual concurrency/app delivery or application tests.
+
+[Live GitHub verification](../backlog/verification.json):103items/91parent links, expected19Done/69Blocked/15InReview, no errors; #99/#100 include the proposal. #100 remains open; no application agents/worktrees/code or acceptance run started. All57app AC remain NOT RUN. G3/actual-work authorization, tooling/device/reviewer availability and real integrated evidence remain necessary.
+
+## Historical SRC-10 single-lane estimate
+
+The following source/estimate records remain valid for their earlier resource assumptions; SRC-11 adds a comparative proposal without rewriting the51-hour workload or deleting earlier results.
+
 ## Current SRC-10 — R0.1 search and bottom-up estimate
 
 The user explicitly added name/asset-number search and requested independent implementation/test/fix estimates and40-hour feasibility. [Detailed plan](Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026), [26existing Task allocations](R0.1-Task-Estimates.csv), [structured15package/phase inputs](Estimate-Model.json).

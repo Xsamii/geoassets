@@ -1,0 +1,6 @@
+{
+  "scope": "Document/model negative control, not application test",
+  "mutation": "overclaimed_overlap",
+  "observed": "Rejected",
+  "reason": "Overlap exceeds machine runtime"
+}

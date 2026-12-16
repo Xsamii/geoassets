@@ -132,3 +132,7 @@ The user confirms React experience and frontend preference. [Engineering v0.2](e
 ## SRC-10 — R0.1 search and independent estimate
 
 [Source](sources/Client-R01-Estimate-and-Search.md) includes name/asset-number search in the pilot. [Detailed estimate](engineering/Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026) sizes15technical work packages and [rolls up26existing Task IDs](engineering/R0.1-Task-Estimates.csv), without duplicate GitHub items or parent completion.51serialized hours /49.5conditional elapsed;35–79scenario range.40hours remains requested; seven8-hour days is recommended, not an approved changed deadline. Full combined filters remain later; all application/gate states unchanged.
+
+## SRC-11 — parallel resource comparison
+
+[Comparative study](engineering/Delivery-Plan.md#parallel-agent-scenario--src-11-16december2026) preserves all SRC-10 pilot scope/checks and26parent allocations. Two-agent central model31.75elapsed/55total activities includes4coordination hours;40target retains8.25margin, but high scenario exceeds40. No duplicate Task/milestone or parent completion; #100 remains open. [Phase/resource witness](engineering/R0.1-Parallel-Schedule.csv).

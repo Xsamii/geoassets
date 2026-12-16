@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T09:48:41.708Z",
+  "checkedAt": "2026-12-16T10:11:50.920Z",
   "project": "https://github.com/users/Xsamii/projects/1",
   "baseline": "BA v0.3 approved; Product Design v0.3 visual review and Engineering v0.3 In Review in parallel; Implementation gated by #100; SRC-06 React direction confirmed, whole technical approval pending",
   "issues": 103,
@@ -82,6 +82,15 @@
       "lowScenarioHours": 35,
       "highScenarioHours": 79,
       "existingParentTasks": 26
+    },
+    "parallelScenarioSource": "SRC-11",
+    "parallelScenarioProposal": {
+      "agents": 2,
+      "centralElapsedHours": 31.75,
+      "incrementalCoordinationHours": 4,
+      "totalActivityHours": 55,
+      "marginTo40Hours": 8.25,
+      "actualExecutionAuthorized": false
     }
   },
   "errors": [],

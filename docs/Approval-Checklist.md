@@ -62,3 +62,7 @@ The user selected a limited first runnable release (sign-in, categories, asset r
 ## SRC-10 — R0.1 search/estimate update
 
 The user includes name/asset-number search in the first pilot and requests a detailed estimate. The [review baseline addendum](engineering/Delivery-Plan.md#detailed-r01-estimate--src-10-16december2026) now forecasts51hours (49.5conditional elapsed) with35–79scenarios. The requested40-hour capacity is not supported by the expected estimate; seven8-hour days is recommended without assuming owner acceptance of an extended deadline. Existing G3 remains required before implementation; no failed/unrun mandatory pilot or deferred full-product AC becomes PASS.
+
+## SRC-11 — proposed parallel execution scenario
+
+The user requests an estimate of parallel agents without reducing R0.1/search/tests. [The proposed resource model](engineering/Delivery-Plan.md#parallel-agent-scenario--src-11-16december2026) is a review addendum, not execution authorization: two total agents model31.75working hours with preserved51-hour baseline plus4hours coordination; high inputs exceed40. G3 remains required before application work. Actual branch results, missing required checks, or agents' claims cannot replace human review/integrated acceptance.

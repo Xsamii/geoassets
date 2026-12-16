@@ -149,6 +149,7 @@ def estimate_math():
         except (AssertionError, KeyError) as error:
             (OUT/('estimate-negative-'+mutation+'.json')).write_text(json.dumps({'scope':'Document/model negative control, not application test','mutation':mutation,'observed':'Rejected','reason':str(error)},indent=2)+'\n',encoding='utf-8',newline='\n')
         else:raise AssertionError('Incomplete/unsupported estimate accepted: '+mutation)
+    validate_parallel_scenarios(pilot)
 
 
 def validate_release_estimate(pilot):
@@ -221,6 +222,76 @@ def validate_release_estimate(pilot):
     assert assessment['recommendedWorkingDays']==math.ceil(cursor/8)
     assert not assessment['targetSufficientForExpectedScope'] and not assessment['reduceBelow40Recommended']
     assert schedule['measuredSavingHours'] is None and detail['actualEffort'] is None
+
+
+def validate_phase_witness(expected_jobs, rows):
+    by={r['job_id']:r for r in rows}
+    assert len(by)==len(rows) and set(by)==set(expected_jobs), 'Missing/duplicate required phase job'
+    for identifier,job in expected_jobs.items():
+        row=by[identifier];start=float(row['start_work_hour']);end=float(row['end_work_hour'])
+        assert start>=0 and abs(end-start-job['hours'])<1e-7, 'Changed phase duration: '+identifier
+        assert abs(float(row['hours'])-job['hours'])<1e-7
+        assert row['phase']==job['phase'] and (row['unit_id'] or None)==job['unit']
+        assert row['resources'].split(';')==job['resources']
+        assert set(filter(None,row['dependencies'].split(';')))==set(job['dependencies'])
+    # Independent capacity check, not merely replaying the dispatch algorithm.
+    for resource in {r for job in expected_jobs.values() for r in job['resources']}:
+        occupied=sorted((float(by[i]['start_work_hour']),float(by[i]['end_work_hour']),i) for i,j in expected_jobs.items() if resource in j['resources'] and j['hours']>1e-8)
+        assert all(occupied[n-1][1]<=occupied[n][0]+1e-7 for n in range(1,len(occupied))), 'Resource overlap: '+resource
+    for i,job in expected_jobs.items():
+        assert all(float(by[d]['end_work_hour'])<=float(by[i]['start_work_hour'])+1e-7 for d in job['dependencies']), 'Premature phase: '+i
+    return max(float(row['end_work_hour']) for row in rows)
+
+
+def validate_parallel_scenarios(pilot):
+    import importlib.util
+    analysis=pilot['parallelAgentScenario'];assert analysis['inputs']['source']=='SRC-11'
+    assert analysis['results']['scopeOrChecksRemoved'] is False
+    assert analysis['results']['originalOverlapCreditsAppliedAgain'] is False
+    assert analysis['results']['actualParallelRun'] is None
+    modspec=importlib.util.spec_from_file_location('r01_parallel_estimate',ROOT/'scripts/estimate-r01-parallel.py')
+    calc=importlib.util.module_from_spec(modspec);modspec.loader.exec_module(calc)
+    assert analysis['results']['originalCoarseUnitDependencyBoundHours']==calc.original_unit_bound()
+    rows=load_csv('docs/engineering/R0.1-Parallel-Schedule.csv')
+    cases={c['profileId']:c for c in analysis['results']['cases']}
+    profiles=analysis['inputs']['profiles'];assert set(cases)=={p['id'] for p in profiles}=={r['profile_id'] for r in rows}
+    for profile in profiles:
+        case=cases[profile['id']]
+        for bound in ('low','expected','high'):
+            jobs=calc.build(profile['agents'],bound,profile['variant'])
+            value=case['scenarios'][bound];replay=calc.schedule(jobs,value['dispatchSeed'])
+            assert abs(value['makespanHours']-replay['makespanHours'])<1e-7
+            assert abs(value['dependencyOnlyLowerBound']-replay['dependencyOnlyLowerBound'])<1e-7
+            assert abs(value['totalActivityHours']-sum(j['hours'] for j in jobs.values()))<1e-7
+            assert abs(value['marginTo40Hours']-(40-value['makespanHours']))<1e-7
+            for number,u in calc.units.items():
+                stages={p:sum(j['hours'] for j in jobs.values() if j['unit']==number and j['phase']==p) for p in ('implementation','testPreparation','testRun','testAssessment','fixRetest','humanReview')}
+                factor=u['scenarioTotals'][bound]/u['scenarioTotals']['expected']
+                for phase in ('implementation','fixRetest','humanReview'):
+                    assert abs(stages[phase]-u['hours'][phase]*factor)<1e-7
+                assert abs(sum(stages[p] for p in ('testPreparation','testRun','testAssessment'))-u['hours']['testing']*factor)<1e-7
+                assert 'H'+number in jobs and jobs['H'+number]['resources']==['HUMAN']
+                assert 'M'+number in jobs and jobs['M'+number]['resources']==['CHECK']
+            if bound=='expected':
+                selected=[r for r in rows if r['profile_id']==profile['id']]
+                elapsed=validate_phase_witness(jobs,selected)
+                assert abs(elapsed-value['makespanHours'])<1e-7
+                assert abs(sum(j['hours'] for j in jobs.values() if j['unit'] is not None)-51)<1e-7
+    best=analysis['assessment'];two=cases['two']['scenarios']['expected']
+    assert best['recommendedAgentCount']==2 and best['keepRequestedTimeboxHours']==40
+    assert best['expectedElapsedHours']==two['makespanHours'] and best['marginToRequested40Hours']==40-two['makespanHours']
+    assert best['expectedScenarioFits40Hours'] and not best['guaranteedFits40Hours']
+    expected=calc.build(2,'expected','qa');selected=[r for r in rows if r['profile_id']=='two']
+    for mutation in ('missing_human_review','overlapping_human_reviews'):
+        bad=copy.deepcopy(selected)
+        if mutation=='missing_human_review':bad=[r for r in bad if r['job_id']!='H13']
+        else:
+            first=next(r for r in bad if r['job_id']=='H01');other=next(r for r in bad if r['job_id']=='H02')
+            other['start_work_hour']=first['start_work_hour'];other['end_work_hour']=str(float(other['start_work_hour'])+float(other['hours']))
+        try:validate_phase_witness(expected,bad)
+        except AssertionError as error:
+            (OUT/('parallel-negative-'+mutation+'.json')).write_text(json.dumps({'scope':'Schedule validator negative control only','mutation':mutation,'observed':'Rejected','reason':str(error),'applicationAcceptance':'NOT RUN'},indent=2)+'\n',encoding='utf-8',newline='\n')
+        else:raise AssertionError('Missing/colliding review accepted: '+mutation)
 
 
 def validate_task_specs(values):
@@ -344,7 +415,8 @@ report['inputSha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
     'scripts/review-engineering-package.py','docs/engineering/Solution-Design.md','docs/engineering/Data-Model.md',
     'docs/engineering/openapi.json','docs/engineering/Task-Plan.csv','docs/engineering/Task-Specifications.json',
     'docs/engineering/Task-Specifications.md','docs/engineering/Estimate-Model.json','docs/engineering/Delivery-Plan.md',
-    'docs/engineering/Geography-and-Storage.md','docs/engineering/R0.1-Task-Estimates.csv','docs/process/TASK-TECHNICAL-SPEC.md','.agents/skills.lock.json')}
+    'docs/engineering/Geography-and-Storage.md','docs/engineering/R0.1-Task-Estimates.csv',
+    'docs/engineering/R0.1-Parallel-Schedule.csv','scripts/estimate-r01-parallel.py','docs/process/TASK-TECHNICAL-SPEC.md','.agents/skills.lock.json')}
 (OUT / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 (ROOT / 'dist/latest-engineering-review.txt').write_text(str(OUT), encoding='utf-8', newline='\n')
 if report['summary']['failed'] or report['summary']['notRun']:

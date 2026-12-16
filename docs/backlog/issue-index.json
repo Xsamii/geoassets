@@ -2362,6 +2362,15 @@
       "lowScenarioHours": 35,
       "highScenarioHours": 79,
       "existingParentTasks": 26
+    },
+    "parallelScenarioSource": "SRC-11",
+    "parallelScenarioProposal": {
+      "agents": 2,
+      "centralElapsedHours": 31.75,
+      "incrementalCoordinationHours": 4,
+      "totalActivityHours": 55,
+      "marginTo40Hours": 8.25,
+      "actualExecutionAuthorized": false
     }
   }
 }

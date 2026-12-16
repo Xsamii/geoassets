@@ -1923,7 +1923,1315 @@
       "targetSufficientForExpectedScope": false,
       "reduceBelow40Recommended": false,
       "recommendedWorkingDays": 7,
-      "recommendation": "Plan for seven8-hour working days with remaining day7capacity available for uncertainty; keep five-day target only as stretch, not a supported commitment. No guaranteed upper bound, especially with unavailable tooling/review/devices."
+      "recommendation": "Plan for seven8-hour working days with remaining day7capacity available for uncertainty; keep five-day target only as stretch, not a supported commitment. No guaranteed upper bound, especially with unavailable tooling/review/devices.",
+      "resourceScenario": "SRC-10 single-agent baseline only; see parallelAgentScenario for comparative alternatives"
+    },
+    "parallelAgentScenario": {
+      "inputs": {
+        "source": "SRC-11",
+        "baseScope": "Same SRC-10 pilot with name/asset-number search; no feature/check removed",
+        "method": "Deterministic resource-constrained phase schedule,140fixed seeded priority dispatches per scenario; best feasible witness, not proven optimum",
+        "implementationSplits": {
+          "01": {
+            "A": 2
+          },
+          "02": {
+            "A": 1.5
+          },
+          "03": {
+            "A": 1.75,
+            "B": 0.75
+          },
+          "04": {
+            "A": 0.75,
+            "B": 0.5
+          },
+          "05": {
+            "A": 1.25,
+            "B": 0.75
+          },
+          "06": {
+            "A": 0.75,
+            "B": 0.75
+          },
+          "07": {
+            "A": 1.5,
+            "B": 0.5
+          },
+          "08": {
+            "A": 2
+          },
+          "09": {
+            "A": 0.5,
+            "B": 1.5
+          },
+          "10": {
+            "A": 0.75,
+            "B": 0.5
+          },
+          "11": {
+            "B": 1
+          },
+          "12": {
+            "B": 1
+          },
+          "13": {
+            "C": 0.5
+          },
+          "14": {
+            "C": 0.5
+          },
+          "15": {
+            "C": 0.75
+          }
+        },
+        "fixRetestSplits": {
+          "01": {
+            "A": 0.5
+          },
+          "02": {
+            "A": 0.5
+          },
+          "03": {
+            "A": 0.5,
+            "B": 0.25
+          },
+          "04": {
+            "A": 0.25
+          },
+          "05": {
+            "A": 0.5
+          },
+          "06": {
+            "A": 0.25,
+            "B": 0.25
+          },
+          "07": {
+            "A": 0.75
+          },
+          "08": {
+            "A": 0.75
+          },
+          "09": {
+            "B": 0.5
+          },
+          "10": {
+            "A": 0.25,
+            "B": 0.25
+          },
+          "11": {
+            "B": 0.25
+          },
+          "12": {
+            "B": 0.5
+          },
+          "13": {
+            "A": 0.5,
+            "B": 0.25
+          },
+          "14": {
+            "A": 0.5,
+            "B": 0.25
+          },
+          "15": {
+            "C": 0.25
+          }
+        },
+        "authoringDependencies": {
+          "01A": [],
+          "02A": [
+            "01A"
+          ],
+          "03A": [
+            "02A"
+          ],
+          "03B": [
+            "01A"
+          ],
+          "04A": [
+            "08A",
+            "02A"
+          ],
+          "04B": [
+            "03B"
+          ],
+          "06A": [
+            "02A",
+            "03A"
+          ],
+          "06B": [
+            "03B"
+          ],
+          "07A": [
+            "04A",
+            "06A",
+            "08A"
+          ],
+          "07B": [
+            "04B",
+            "06B"
+          ],
+          "08A": [
+            "03A",
+            "02A"
+          ],
+          "05A": [
+            "04A",
+            "06A",
+            "07A",
+            "08A",
+            "10A"
+          ],
+          "05B": [
+            "04B",
+            "06B"
+          ],
+          "09A": [
+            "02A",
+            "03A"
+          ],
+          "09B": [
+            "06B",
+            "03B"
+          ],
+          "10A": [
+            "09A",
+            "02A"
+          ],
+          "10B": [
+            "09B"
+          ],
+          "11B": [
+            "01A"
+          ],
+          "12B": [
+            "03B",
+            "05B",
+            "09B",
+            "10B"
+          ],
+          "13C": [
+            "01A"
+          ],
+          "14C": [
+            "02A"
+          ],
+          "15C": [
+            "01A"
+          ]
+        },
+        "realRunPrerequisiteUnits": {
+          "01": [],
+          "02": [
+            "01"
+          ],
+          "03": [
+            "01",
+            "02"
+          ],
+          "04": [
+            "02",
+            "03",
+            "08"
+          ],
+          "06": [
+            "02",
+            "03"
+          ],
+          "08": [
+            "02",
+            "03"
+          ],
+          "07": [
+            "02",
+            "03",
+            "04",
+            "06",
+            "08"
+          ],
+          "05": [
+            "02",
+            "03",
+            "04",
+            "06",
+            "07",
+            "08"
+          ],
+          "09": [
+            "05",
+            "06"
+          ],
+          "10": [
+            "05",
+            "09"
+          ],
+          "11": [
+            "03",
+            "04",
+            "05",
+            "09",
+            "10"
+          ],
+          "12": [
+            "05",
+            "06",
+            "08",
+            "09",
+            "10"
+          ],
+          "13": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12"
+          ],
+          "14": [
+            "13"
+          ],
+          "15": [
+            "14"
+          ]
+        },
+        "testAssessmentHours": {
+          "01": 0.25,
+          "02": 0.25,
+          "03": 0.25,
+          "04": 0.25,
+          "05": 0.25,
+          "06": 0.25,
+          "07": 0.25,
+          "08": 0.25,
+          "09": 0.25,
+          "10": 0.25,
+          "11": 0.25,
+          "12": 0.25,
+          "13": 0.5,
+          "14": 0.25,
+          "15": 0.25
+        },
+        "overheadHoursByAgentCount": {
+          "1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.75,
+            0.75,
+            0.5
+          ],
+          "3": [
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            1,
+            1,
+            1
+          ]
+        },
+        "overheadScenarioFactors": {
+          "low": 0.75,
+          "expected": 1,
+          "high": 1.5
+        },
+        "overheadJobs": {
+          "O00": "Freeze contracts/ownership boundaries",
+          "O01": "Isolated branches/worktrees/test DB setup",
+          "O02": "Auth frontend/backend handoff validation",
+          "O03": "Read/query/search interface handoff validation",
+          "O04": "Serialized reviewed core merge/integration",
+          "O05": "Serialized reviewed client/query merge/integration",
+          "O06": "Incremental merge-induced correction/retest budget"
+        },
+        "profiles": [
+          {
+            "id": "one_refined",
+            "agents": 1,
+            "variant": "qa",
+            "roles": {
+              "AI1": "All authoring/QA/integration"
+            }
+          },
+          {
+            "id": "two",
+            "agents": 2,
+            "variant": "qa",
+            "roles": {
+              "AI1": "Backend/auth/schema/transactions/geography/query owner",
+              "AI2": "Frontend/map/search UI plus test authoring/analysis and merge coordination"
+            }
+          },
+          {
+            "id": "three_qa",
+            "agents": 3,
+            "variant": "qa",
+            "roles": {
+              "AI1": "Backend/auth/schema/transactions/geography/query owner",
+              "AI2": "Frontend/map/search UI",
+              "AI3": "Dedicated QA/test authoring/analysis/integration coordinator"
+            }
+          },
+          {
+            "id": "three_geo",
+            "agents": 3,
+            "variant": "geo",
+            "roles": {
+              "AI1": "Core backend/schema/auth/ledger plus coordination",
+              "AI2": "Frontend plus QA/integration check authoring",
+              "AI3": "Geography/proximity/read-query/search backend owner"
+            }
+          }
+        ],
+        "resources": {
+          "AI": "One job per agent at a time; counts include coordinator, not a hidden extra agent",
+          "HUMAN": "One human reviewer resource;5.5active expected hours preserved, availability assumed; external wait unknown",
+          "CHECK": "One isolated test runner/check resource at a time; real DB/app artifacts held immutable per run; fix/retest reserves author+runner conservatively"
+        },
+        "rules": [
+          "Code/test authoring may start from frozen contracts before dependent feature runtime is available; fixtures/mocks are development aids only",
+          "Real test runs wait for implemented sources, upstream component review/fix gates and required merge gates; final regression/load/handover all remain",
+          "One owner for migrations,DbContext,auth/session/ledger and backend entrypoint; frontend owner controls client state/routes",
+          "Parallel roles work in isolated authorized branches/worktrees with distinct files and DB/test fixtures; serialized coordinator merges only",
+          "Critical authorization/proximity/atomicity failures remain release blockers; no PASS from planning or mocks",
+          "Human physical-device/visual/release decisions cannot be supplied by an agent",
+          "The older1.5h overlap credit is not subtracted again; phase/resource schedules already model overlap"
+        ],
+        "actualParallelRun": null,
+        "measuredSpeedup": null,
+        "actualTokens": null,
+        "actualCost": null,
+        "forecastCaveats": [
+          "Uncalibrated engineering hour inputs; no throughput benchmark or probability of meeting40h",
+          "Low/high phases are rescaled within each same unit to its existing scenario total; coordination also varies. These are judgement scenarios, not confidence bounds",
+          "Human reviewer, working SDK/PostGIS/tool/network/device resources must be available as assumed; ordinary setup included, abnormal provisioning/wait can add time",
+          "Merged cross-feature candidate is the acceptance boundary. Subagent branch/local results cannot replace full required evidence",
+          "A slower three-agent dispatch does not prove more agents are universally worse; role assignment and merge/check bottlenecks matter"
+        ]
+      },
+      "executionSelection": "Comparative planning proposal only; no agents started or application authorization supplied",
+      "recommendation": "Two agents are the least complex modeled arrangement meeting40h under central inputs; keep40h as the timebox and retain remaining margin. Do not promise the high scenario fits.",
+      "results": {
+        "cases": [
+          {
+            "profileId": "one_refined",
+            "agents": 1,
+            "variant": "qa",
+            "roles": {
+              "AI1": "All authoring/QA/integration"
+            },
+            "scenarios": {
+              "low": {
+                "makespanHours": 28.635217356173243,
+                "dependencyOnlyLowerBound": 15.697058823529416,
+                "dispatchSeed": 1,
+                "criticalPathJobs": [
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "I08A",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 27.31230068950657,
+                  "CHECK": 9.354920814479637,
+                  "HUMAN": 3.7904182826976944
+                },
+                "baselineActivityHours": 35.0,
+                "incrementalCoordinationHours": 0.0,
+                "totalActivityHours": 35.0,
+                "workingDaysTouched": 4,
+                "marginTo40Hours": 11.364782643826757,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "expected": {
+                "makespanHours": 41.5,
+                "dependencyOnlyLowerBound": 22.75,
+                "dispatchSeed": 3,
+                "criticalPathJobs": [
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "I08A",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 39.75,
+                  "CHECK": 13.75,
+                  "HUMAN": 5.5
+                },
+                "baselineActivityHours": 51.0,
+                "incrementalCoordinationHours": 0,
+                "totalActivityHours": 51.0,
+                "workingDaysTouched": 6,
+                "marginTo40Hours": -1.5,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "high": {
+                "makespanHours": 64.26466278819215,
+                "dependencyOnlyLowerBound": 35.294024276377215,
+                "dispatchSeed": 2,
+                "criticalPathJobs": [
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "I08A",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 61.43132945485887,
+                  "CHECK": 21.490003950298068,
+                  "HUMAN": 8.525511743158802
+                },
+                "baselineActivityHours": 79.0,
+                "incrementalCoordinationHours": 0.0,
+                "totalActivityHours": 79.0,
+                "workingDaysTouched": 9,
+                "marginTo40Hours": -24.264662788192155,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              }
+            }
+          },
+          {
+            "profileId": "two",
+            "agents": 2,
+            "variant": "qa",
+            "roles": {
+              "AI1": "Backend/auth/schema/transactions/geography/query owner",
+              "AI2": "Frontend/map/search UI plus test authoring/analysis and merge coordination"
+            },
+            "scenarios": {
+              "low": {
+                "makespanHours": 22.218537222581343,
+                "dependencyOnlyLowerBound": 17.960294117647063,
+                "dispatchSeed": 57,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 12.566680133591898,
+                  "AI2": 17.745620555914673,
+                  "CHECK": 9.729920814479637,
+                  "HUMAN": 3.7904182826976944
+                },
+                "baselineActivityHours": 35.0,
+                "incrementalCoordinationHours": 3.0,
+                "totalActivityHours": 38.0,
+                "workingDaysTouched": 3,
+                "marginTo40Hours": 17.781462777418657,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "expected": {
+                "makespanHours": 31.75,
+                "dependencyOnlyLowerBound": 25.75,
+                "dispatchSeed": 0,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "I08A",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 18.0,
+                  "AI2": 25.75,
+                  "CHECK": 14.25,
+                  "HUMAN": 5.5
+                },
+                "baselineActivityHours": 51.0,
+                "incrementalCoordinationHours": 4.0,
+                "totalActivityHours": 55.0,
+                "workingDaysTouched": 4,
+                "marginTo40Hours": 8.25,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "high": {
+                "makespanHours": 49.294922071392634,
+                "dependencyOnlyLowerBound": 39.885200746965445,
+                "dispatchSeed": 0,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 27.666962939021765,
+                  "AI2": 39.764366515837104,
+                  "CHECK": 22.240003950298068,
+                  "HUMAN": 8.525511743158802
+                },
+                "baselineActivityHours": 79.0,
+                "incrementalCoordinationHours": 6.0,
+                "totalActivityHours": 85.0,
+                "workingDaysTouched": 7,
+                "marginTo40Hours": -9.294922071392634,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              }
+            }
+          },
+          {
+            "profileId": "three_qa",
+            "agents": 3,
+            "variant": "qa",
+            "roles": {
+              "AI1": "Backend/auth/schema/transactions/geography/query owner",
+              "AI2": "Frontend/map/search UI",
+              "AI3": "Dedicated QA/test authoring/analysis/integration coordinator"
+            },
+            "scenarios": {
+              "low": {
+                "makespanHours": 23.058346800258573,
+                "dependencyOnlyLowerBound": 19.272794117647063,
+                "dispatchSeed": 9,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 12.566680133591898,
+                  "AI2": 6.627884615384615,
+                  "AI3": 12.617735940530057,
+                  "CHECK": 10.104920814479637,
+                  "HUMAN": 3.7904182826976944
+                },
+                "baselineActivityHours": 35.0,
+                "incrementalCoordinationHours": 4.5,
+                "totalActivityHours": 39.5,
+                "workingDaysTouched": 3,
+                "marginTo40Hours": 16.941653199741427,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "expected": {
+                "makespanHours": 33.0,
+                "dependencyOnlyLowerBound": 27.5,
+                "dispatchSeed": 0,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 18.0,
+                  "AI2": 9.75,
+                  "AI3": 18.0,
+                  "CHECK": 14.75,
+                  "HUMAN": 5.5
+                },
+                "baselineActivityHours": 51.0,
+                "incrementalCoordinationHours": 6.0,
+                "totalActivityHours": 57.0,
+                "workingDaysTouched": 5,
+                "marginTo40Hours": 7.0,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "high": {
+                "makespanHours": 50.85029627235507,
+                "dependencyOnlyLowerBound": 42.510200746965445,
+                "dispatchSeed": 1,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 27.666962939021765,
+                  "AI2": 15.127350427350429,
+                  "AI3": 27.63701608848668,
+                  "CHECK": 22.990003950298068,
+                  "HUMAN": 8.525511743158802
+                },
+                "baselineActivityHours": 79.0,
+                "incrementalCoordinationHours": 9.0,
+                "totalActivityHours": 88.0,
+                "workingDaysTouched": 7,
+                "marginTo40Hours": -10.850296272355067,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              }
+            }
+          },
+          {
+            "profileId": "three_geo",
+            "agents": 3,
+            "variant": "geo",
+            "roles": {
+              "AI1": "Core backend/schema/auth/ledger plus coordination",
+              "AI2": "Frontend plus QA/integration check authoring",
+              "AI3": "Geography/proximity/read-query/search backend owner"
+            },
+            "scenarios": {
+              "low": {
+                "makespanHours": 23.062287222581347,
+                "dependencyOnlyLowerBound": 19.272794117647063,
+                "dispatchSeed": 43,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 13.576295518207283,
+                  "AI2": 14.745620555914673,
+                  "AI3": 3.4903846153846154,
+                  "CHECK": 10.104920814479637,
+                  "HUMAN": 3.7904182826976944
+                },
+                "baselineActivityHours": 35.0,
+                "incrementalCoordinationHours": 4.5,
+                "totalActivityHours": 39.5,
+                "workingDaysTouched": 3,
+                "marginTo40Hours": 16.937712777418653,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "expected": {
+                "makespanHours": 32.0,
+                "dependencyOnlyLowerBound": 27.5,
+                "dispatchSeed": 9,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 18.75,
+                  "AI2": 21.75,
+                  "AI3": 5.25,
+                  "CHECK": 14.75,
+                  "HUMAN": 5.5
+                },
+                "baselineActivityHours": 51.0,
+                "incrementalCoordinationHours": 6.0,
+                "totalActivityHours": 57.0,
+                "workingDaysTouched": 4,
+                "marginTo40Hours": 8.0,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              },
+              "high": {
+                "makespanHours": 49.5865887380593,
+                "dependencyOnlyLowerBound": 42.510200746965445,
+                "dispatchSeed": 1,
+                "criticalPathJobs": [
+                  "O00",
+                  "O01",
+                  "I01A",
+                  "I02A",
+                  "I03A",
+                  "O02",
+                  "M03",
+                  "E03",
+                  "F03A",
+                  "H03",
+                  "M08",
+                  "E08",
+                  "F08A",
+                  "H08",
+                  "M04",
+                  "E04",
+                  "F04A",
+                  "H04",
+                  "M07",
+                  "E07",
+                  "F07A",
+                  "H07",
+                  "M05",
+                  "E05",
+                  "F05A",
+                  "H05",
+                  "O04",
+                  "M09",
+                  "E09",
+                  "F09B",
+                  "H09",
+                  "M10",
+                  "E10",
+                  "F10A",
+                  "H10",
+                  "M12",
+                  "E12",
+                  "F12B",
+                  "H12",
+                  "O05",
+                  "M13",
+                  "E13",
+                  "F13A",
+                  "H13",
+                  "O06",
+                  "M14",
+                  "E14",
+                  "F14A",
+                  "H14",
+                  "M15",
+                  "E15",
+                  "F15C",
+                  "H15"
+                ],
+                "resourceHours": {
+                  "AI1": 28.545168067226893,
+                  "AI2": 33.764366515837104,
+                  "AI3": 8.121794871794872,
+                  "CHECK": 22.990003950298068,
+                  "HUMAN": 8.525511743158802
+                },
+                "baselineActivityHours": 79.0,
+                "incrementalCoordinationHours": 9.0,
+                "totalActivityHours": 88.0,
+                "workingDaysTouched": 7,
+                "marginTo40Hours": -9.586588738059298,
+                "proof": "Feasible schedule witness only; not optimal or measured"
+              }
+            }
+          }
+        ],
+        "originalCoarseUnitDependencyBoundHours": 45.5,
+        "singleLimitedOverlapReferenceHours": 49.5,
+        "refinedOneAgentControl": "Same51-hour work, separate single human/check resources and finer authoring-versus-real-run dependencies; part of improvement is scheduling refinement, not extra agents",
+        "schedulingMethod": "Best of140fixed seeded nonpreemptive priority list dispatches per scenario; no mathematical optimum claim",
+        "scopeOrChecksRemoved": false,
+        "originalOverlapCreditsAppliedAgain": false,
+        "actualParallelRun": null,
+        "scheduleCsv": "docs/engineering/R0.1-Parallel-Schedule.csv",
+        "inputSha256": "09c63ece5ac805c5fd8c2c5f7bcc8ff452f5f609ee9a3ae906bfefb8ff804b47"
+      },
+      "assessment": {
+        "recommendedAgentCount": 2,
+        "expectedElapsedHours": 31.75,
+        "additionalCoordinationHours": 4.0,
+        "combinedActivityHours": 55.0,
+        "marginToRequested40Hours": 8.25,
+        "keepRequestedTimeboxHours": 40,
+        "expectedScenarioFits40Hours": true,
+        "guaranteedFits40Hours": false,
+        "recommendation": "Two total AI agents, one human reviewer and one isolated checker; retain40-hour timebox with modeled margin, do not cut tests/scope or promise the high scenario fits."
+      }
     }
   }
 }

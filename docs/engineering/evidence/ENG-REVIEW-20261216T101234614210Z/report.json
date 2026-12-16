@@ -1,0 +1,62 @@
+{
+  "runId": "ENG-REVIEW-20261216T101234614210Z",
+  "started": "2026-12-16T10:12:34.614210+00:00",
+  "finished": "2026-12-16T10:12:34.764184+00:00",
+  "scope": "Engineering document/contract/traceability validation only. No app, database, real map, load, recovery or app security test executed.",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "openapiValidator": "0.7.2",
+  "checks": [
+    {
+      "id": "ENG-C03",
+      "title": "40 existing task/57 planned-case links and no app PASS",
+      "result": "PASS",
+      "elapsedSeconds": 0.0006
+    },
+    {
+      "id": "ENG-C04",
+      "title": "Estimate sums, graph and critical-path arithmetic",
+      "result": "PASS",
+      "elapsedSeconds": 0.0761
+    },
+    {
+      "id": "ENG-C05",
+      "title": "Approved FR/BR/NFR/AC definitions unchanged",
+      "result": "PASS",
+      "elapsedSeconds": 0.0535
+    },
+    {
+      "id": "ENG-C07",
+      "title": "Review-package local links resolve",
+      "result": "PASS",
+      "elapsedSeconds": 0.0154
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "notRun": 0
+  },
+  "applicationAcceptance": "NOT RUN",
+  "engineeringApproval": "PENDING",
+  "visualApproval": "PENDING",
+  "specSha256": "b62eb437e8bb8787a9f51bb85f581916cae0a13f625068499e337843e4435b43",
+  "reviewSet": "scoped",
+  "requiredSelectedChecks": 4,
+  "inputSha256": {
+    "scripts/review-engineering-package.py": "0a1c1d8a293bb1ba595bf9d3784a693203f648974eb992d33eb895a600b08afd",
+    "docs/engineering/Solution-Design.md": "af6d2bbb270197a51e6cbdb4345c8d112921e182c9e55b005ce0d59e3d6d8699",
+    "docs/engineering/Data-Model.md": "7df0a212ff99d12c7c5f847fda84965b0c682599d507855ffd684f62cb805d4c",
+    "docs/engineering/openapi.json": "b62eb437e8bb8787a9f51bb85f581916cae0a13f625068499e337843e4435b43",
+    "docs/engineering/Task-Plan.csv": "39255d3d70c61b713afbe158c2dfb150146aaaff7716a27fd7562d3e5ba904a6",
+    "docs/engineering/Task-Specifications.json": "4d30398df00231292a9a4378372ed04af79627119349008c655d111451719ea5",
+    "docs/engineering/Task-Specifications.md": "7d910311e2c88a3524ec5eb294a4d9fdcd60d51e8082d8d2639fd551a841ec36",
+    "docs/engineering/Estimate-Model.json": "3bedafbe60e275f8bc694f33819c2d2185bf745b9ce307cd6bb20567984630e2",
+    "docs/engineering/Delivery-Plan.md": "4c3a7fcc8ef1b97b8de032faf078b33c34587d12ae19811b91ebf542f8d630f3",
+    "docs/engineering/Geography-and-Storage.md": "36b02aed15b3c9c8ce5e16e112006bdcfc6894af8f1f6dc0cd7ae4a5af03a045",
+    "docs/engineering/R0.1-Task-Estimates.csv": "0d123148bb130ba4635a041de076f0db5bf84a80e0c930c7f17f369d54f23a46",
+    "docs/engineering/R0.1-Parallel-Schedule.csv": "29ddb99bfa914dfc5e8eef02163bc530d6aff2c7827e376ac743a9fe2a5928e2",
+    "scripts/estimate-r01-parallel.py": "612ff0e1b7ffd53117a1b225e11921970b33a6c46dce60549fa278fcf4e7221c",
+    "docs/process/TASK-TECHNICAL-SPEC.md": "e81fcfcc461da7532eb677a47a69faade23e5316746038bb0ecc95b635587dc2",
+    ".agents/skills.lock.json": "a7a915a55ce4788437ea3d838098c6f2f4800a074cdb271a874e30826cd80bff"
+  }
+}

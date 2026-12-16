@@ -1,0 +1,7 @@
+{
+  "scope": "Schedule validator negative control only",
+  "mutation": "missing_human_review",
+  "observed": "Rejected",
+  "reason": "Missing/duplicate required phase job",
+  "applicationAcceptance": "NOT RUN"
+}
