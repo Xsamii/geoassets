@@ -1,5 +1,13 @@
 # Engineering v0.3 — review evidence and limits
 
+## 16December2026 — estimate basis and search visibility
+
+The40hours were calculated from the requested5days x8hours, and the equal daily rows allocated that capacity. No independent R0.1 slice-effort/velocity/confidence estimate exists; that gap is explicitly null in the model, not an invented forecast.22distinct referenced whole-parent tasks sum to38–97.5AI-hours, but include deferred work and do not estimate pilot slices. The five-day target is preserved without claiming feasibility.
+
+The delivery plan now describes normalized parameterized PostgreSQL name/number substring search with proposed GIN/pg_trgm, combined filters/coherent results, and the distinct PostGIS proximity query. Text search/filters remain deferred under SRC-09; proximity remains included. Official PostgreSQL18/PostGIS references checked; no app query/DB benchmark executed.
+
+[Scoped checks](evidence/ENG-REVIEW-20261216T091353961265Z/report.json): ENG-C03/C04/C05/C07 =4PASS/0FAIL/0NOT RUN. Verifies traceability, capacity/parent arithmetic, explicit unknown estimates, search-scope declarations, unchanged approved definitions and local links; not a release-feasibility test or application PASS. Existing #99/#100 review bodies updated; #100 still open. No implementation or scope change authorized.
+
 ## Schedule addendum — SRC-09 /15December2026
 
 The requested first runnable-release deadline is5working days ×8hours =40scheduled hours after G3. The eight-hour assumption supersedes the earlier six-hour illustration. Existing bottom-up forecasts and all57mandatory AC remain unchanged; full-scope AI capacity is8–21days before nonoverlapped review/check/waits. The user confirmed the limited pilot: sign-in, categories, registration, map and proximity, with remaining product work later. Detailed boundaries/slices and deferred mandatory work are explicit; no implementation authorization or success claim is recorded. [Target and proposed daily allocation](Delivery-Plan.md#first-release-target--src-09-15december2026).

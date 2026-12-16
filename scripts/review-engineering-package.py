@@ -129,6 +129,16 @@ def estimate_math():
     assert pilot['fullProductScopeUnchanged'] and pilot['deferredMandatoryRequirementsRemainUnmet']
     assert not pilot['forecastsReestimated'] and pilot['deferred']
     assert pilot['applicationAcceptance']=='NOT RUN' and pilot['engineeringApproval']=='PENDING'
+    basis=pilot['estimateBasis']
+    parent_ids={task for day in pilot['days'] for task in day['taskSlices']}
+    assert basis['referencedWholeParentTaskCount']==len(parent_ids)
+    for bound in ('low','high'):
+        assert basis['referencedWholeParentAiForecastHours'][bound]==sum(float(next(t for t in tasks if t['task_id']==i)['ai_hours_'+bound]) for i in parent_ids)
+    assert basis['independentReleaseSliceForecastHours'] is None
+    assert basis['deliveryVelocityEvidence'] is None and basis['forecastConfidence'] is None
+    assert pilot['searchScope']['textSearch']['status']=='Deferred'
+    assert pilot['searchScope']['combinedFilters']['status']=='Deferred'
+    assert pilot['searchScope']['proximity']['status']=='Included'
 
 
 def validate_task_specs(values):

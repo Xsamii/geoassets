@@ -175,6 +175,46 @@
     ],
     "risk": "Aggressive, unvalidated40-hour target. Existing full-parent forecasts are not reduced; slice estimates require calibration from actual approved implementation. No numerical confidence/savings invented.",
     "applicationAcceptance": "NOT RUN",
-    "engineeringApproval": "PENDING"
+    "engineeringApproval": "PENDING",
+    "estimateBasis": {
+      "capacityCalculation": "5 requested working days x8 hours/day =40 scheduled hours",
+      "dailyAllocationMethod": "Equal eight-hour timeboxes proposed around dependency order; not derived by summing independently estimated R0.1 slices",
+      "independentReleaseSliceForecastHours": null,
+      "deliveryVelocityEvidence": null,
+      "forecastConfidence": null,
+      "referencedWholeParentTaskCount": 22,
+      "referencedWholeParentAiForecastHours": {
+        "low": 38,
+        "high": 97.5
+      },
+      "parentForecastCaution": "Whole parent forecasts include deferred work; these numbers do not estimate partial pilot duration",
+      "remainingPlanningGap": "Estimate actual R0.1 slices separately, with code/integration, required checks/review, correction and dependency assumptions; then calibrate against actually verified authorized work",
+      "feasibility": "40-hour feasibility has not been established"
+    },
+    "searchScope": {
+      "textSearch": {
+        "status": "Deferred",
+        "method": "Server-side approved normalization + parameterized literal substring LIKE over name/number; proposed GIN gin_trgm_ops indexes; no fuzzy/ranking behaviour implied",
+        "taskIds": [
+          "T-04-01-01",
+          "T-04-01-02"
+        ]
+      },
+      "combinedFilters": {
+        "status": "Deferred",
+        "taskIds": [
+          "T-04-02-01",
+          "T-04-02-02"
+        ]
+      },
+      "proximity": {
+        "status": "Included",
+        "method": "PostGIS geography ST_DWithin10.0metres inclusive with GiST; same category and nondeleted only; authoritative save-time check and explicit warning/continue",
+        "taskIds": [
+          "T-06-01-01",
+          "T-06-01-02"
+        ]
+      }
+    }
   }
 }

@@ -83,6 +83,8 @@ text length يحسب **Unicode scalar values** بعد trim للأسماء، لا
 
 ## 3. القراءة والتاريخ والبحث
 
+هذه مواصفة البحث للمنتج الكامل؛ [خطة R0.1 وطريقة البحث المختصرة](Delivery-Plan.md#first-release-target--src-09-15december2026) توضح أن البحث النصي والفلاتر مؤجلان عن الإصدار الأول الحالي، بينما فحص التقارب المكاني داخل نطاقه. تدفق البحث عند تنفيذه: React → `POST /api/v1/asset-queries` → normalize على الخادم → parameterized literal substring في PostgreSQL → استجابة واحدة للقائمة والخريطة. فهارس GIN/`gin_trgm_ops` المقترحة تدعم LIKE، لكن الأنماط التي لا تعطي trigrams قد تتطلب scan واسعًا؛ لا نضيف حد3أحرف للأعمال أو ندعي سرعة غير مقاسة. [مرجع PostgreSQL18](https://www.postgresql.org/docs/18/pgtrgm.html#PGTRGM-INDEX).
+
 search normalization دالة مشتركة موثقة: lowercase الإنجليزية؛ أ/إ/آ→ا، ى→ي، ة→ه، إزالة U+0640 وU+064B–065F وU+0670 للتشكيل العربي المتفق عليه. تختبر الأمثلة المستقلة، ولا يسوى رمز Unicode إضافي دون مراجعة أثره. النص الأصلي محفوظ؛ الأعمدة المشتقة تحدث بنفس المعاملة لكل create/update. البحث substring parameterized مع escape لـ% و_ و\، فلا يصبح ما كتبه المستخدم wildcard. search فارغ لا قيد؛ شروط name/number داخل OR ثم AND category/status/date.
 
 `fromDate`/`toDate` في API ISO dates؛ UI DD/MM/YYYY. يحول الخادم `[from 00:00 Asia/Riyadh, next day after to 00:00)` إلى UTC، مما يحافظ على شمول اليوم الأخير. طرف واحد صالح، من>إلى422، لا مقارنة string لتواريخ العرض ولا timezone المتصفح. RegisteredAt الأصلي ثابت؛ العرض محلي. ترتيب العرض registered_at DESC ثم id DESC، تشمل حالة out_of_service وتستبعد deleted_at في كل read عادي، بما فيه photo/proximity.

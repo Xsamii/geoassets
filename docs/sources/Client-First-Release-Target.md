@@ -15,3 +15,7 @@ The user then explicitly selected the limited first-delivery option:
 > إصدار أولي: الدخول، التصنيفات، تسجيل الأصول، الخريطة والتقارب؛ واستكمال الباقي لاحقًا
 
 This confirms a phased first-release direction, not full-product completion in40hours. R0.1 scope/daily allocations and explicit later work are recorded in the existing delivery plan. No application has been implemented or accepted; deferred mandatory requirements remain unmet until delivered and verified. The first-release timing/scope direction does not supply G3 approval.
+
+## Clarification16December2026
+
+The user asked for the basis of the40-hour calculation and the missing search method in the daily plan. The requested capacity is5×8hours; the equal daily allocations were not derived from an independent R0.1 effort forecast. This planning gap is now explicit in the model and delivery plan, without inventing velocity or scaling full-parent estimates. The plan now links/describes normalized PostgreSQL substring name/number search (deferred from R0.1) and PostGIS proximity search (included). Asking about the method does not itself move text search into the first release or authorize implementation.
