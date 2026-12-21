@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: Supplementary real PostGIS: report actual versions; PG16 is not approved PG18 acceptance
+ok 1 - Supplementary real PostGIS: report actual versions; PG16 is not approved PG18 acceptance # SKIP NOT RUN: isolated loopback PostGIS test cluster on port 55432 must be explicitly configured
+  ---
+  duration_ms: 1.5278
+  ...
+# Subtest: Supplementary spatial rule: WGS84 geography includes 9.9m, excludes 10.1m
+ok 2 - Supplementary spatial rule: WGS84 geography includes 9.9m, excludes 10.1m # SKIP NOT RUN: isolated loopback PostGIS test cluster on port 55432 must be explicitly configured
+  ---
+  duration_ms: 0.1545
+  ...
+# Subtest: Supplementary spatial rule: exact <=10 inclusive comparison on planar metre fixture
+ok 3 - Supplementary spatial rule: exact <=10 inclusive comparison on planar metre fixture # SKIP NOT RUN: isolated loopback PostGIS test cluster on port 55432 must be explicitly configured
+  ---
+  duration_ms: 0.1588
+  ...
+# Subtest: Supplementary boundary semantics: covers includes the boundary and rejects exterior without tolerance
+ok 4 - Supplementary boundary semantics: covers includes the boundary and rejects exterior without tolerance # SKIP NOT RUN: isolated loopback PostGIS test cluster on port 55432 must be explicitly configured
+  ---
+  duration_ms: 0.9204
+  ...
+# Subtest: Supplementary nearby query semantics: category/deleted/self exclusions retain out_of_service
+ok 5 - Supplementary nearby query semantics: category/deleted/self exclusions retain out_of_service # SKIP NOT RUN: isolated loopback PostGIS test cluster on port 55432 must be explicitly configured
+  ---
+  duration_ms: 0.1863
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 106.8789

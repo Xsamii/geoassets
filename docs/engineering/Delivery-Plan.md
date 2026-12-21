@@ -1,5 +1,7 @@
 # GeoAssets — AI-assisted delivery and quality plan v0.3
 
+**Execution authorization — SRC-13 / 20 December 2026:** G3 is explicitly approved and the user authorizes local Claude Code to implement R0.1 including search, using this plan and existing Skills, without remote control. [Source](../sources/Client-G3-Approval-and-Claude-Implementation.md), [progress](../implementation/Progress.md). Earlier pending-G3/no-application-agent statements below are planning history. Existing release boundaries, dependency graph, forecasts and required checks are unchanged; the 16-hour target remains unsupported. Visual/UAT/release decisions are separate.
+
 **Plan only; Implementation BLOCKED by G3 #100.** [SRC-08](../sources/Client-G3-Readiness-Direction.md) requests completion of this study. The current plan replaces traditional fullstack/QA staffing scenarios; those remain historical at [v0.2.1](https://github.com/Xsamii/geoassets/blob/1934c27658917799c8f867ce5531983a40f9fb3a/docs/engineering/Delivery-Plan.md). The correct source commit is recorded in Estimate-Model.json; old values are estimates, not measured no-AI controls.
 
 

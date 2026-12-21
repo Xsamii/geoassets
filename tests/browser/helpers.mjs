@@ -33,7 +33,7 @@ export async function signIn(page, url) {
   await page.getByLabel('Username', { exact: true }).fill(env.GEOASSETS_TEST_ADMIN_USERNAME);
   await page.getByLabel('Password', { exact: true }).fill(env.GEOASSETS_TEST_ADMIN_PASSWORD);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Assets', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Map dashboard', exact: true })).toBeVisible();
   await expect(page.locator('.results')).toHaveAttribute('aria-busy', 'false');
 }
 export async function createCategory(page, suffix) {
@@ -46,7 +46,7 @@ export async function createCategory(page, suffix) {
   await dialog.getByRole('button', { name: 'Save category', exact: true }).click();
   expect((await saved).status()).toBe(201);
   await expect(dialog).toBeHidden();
-  await page.getByRole('link', { name: 'Assets', exact: true }).click();
+  await page.getByRole('link', { name: 'Map dashboard', exact: true }).click();
   return `Browser ${suffix}`;
 }
 export async function fillAsset(page, category, name) {

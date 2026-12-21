@@ -74,7 +74,7 @@ test('R0.1 real signin/category/register/search/list-map/details/RTL journey', a
   await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('button', { name: 'العربية', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.getByRole('heading', { name: 'الأصول', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "الخريطة والمؤشرات", exact: true })).toBeVisible();
   await info.attach('rtl-pilot', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
   expect(external, 'Build app with same-origin VITE_TILE_URL=/__test_tiles/{z}/{x}/{y}.png; external requests are blocked').toEqual([]);
 });

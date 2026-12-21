@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: AC-41 rejects a truncated set instead of displaying a misleading map count
+ok 1 - AC-41 rejects a truncated set instead of displaying a misleading map count
+  ---
+  duration_ms: 2.2037
+  ...
+# Subtest: AC-41 every colocated asset remains selectable
+ok 2 - AC-41 every colocated asset remains selectable
+  ---
+  duration_ms: 1.0316
+  ...
+# Subtest: AC-41 invalid geographic tuples do not replace a valid displayed result
+ok 3 - AC-41 invalid geographic tuples do not replace a valid displayed result
+  ---
+  duration_ms: 0.2135
+  ...
+# Subtest: AC-41 late detail and pre-logout response cannot replace a newer selection
+ok 4 - AC-41 late detail and pre-logout response cannot replace a newer selection
+  ---
+  duration_ms: 0.1952
+  ...
+# Subtest: AC-28/41 queries send UUID identity, require exact echo, and do not use mutation keys
+ok 5 - AC-28/41 queries send UUID identity, require exact echo, and do not use mutation keys
+  ---
+  duration_ms: 29.5014
+  ...
+# Subtest: AC-46/47 a retry preserves exact original payload and idempotency key
+ok 6 - AC-46/47 a retry preserves exact original payload and idempotency key
+  ---
+  duration_ms: 1.3541
+  ...
+# Subtest: AC-48 category update sends the observed strong ETag and problem metadata
+ok 7 - AC-48 category update sends the observed strong ETag and problem metadata
+  ---
+  duration_ms: 0.9817
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 141.6527

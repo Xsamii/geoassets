@@ -6,6 +6,7 @@ import { createApi, ApiError, operation, latestResultGate, validateResult } from
 import type { Operation } from './core.mjs';
 import AssetMap from './Map';
 import AssetStats from './AssetStats';
+import AppFrame from './AppFrame';
 import { conditionLabel, dateLabel, text } from './i18n';
 import type { Asset, AssetSummary, AssetWrite, Category, Condition, Lang, Nearby, OperationResult, Point, SearchResult, User } from './types';
 
@@ -28,6 +29,7 @@ export default function App() {
   const [selected, setSelected] = useState<Asset | null>(null);
   const [focusedAsset, setFocusedAsset] = useState<AssetSummary | null>(null);
   const view = location.pathname === '/categories' ? 'categories' : 'assets';
+  const listView = location.pathname === '/assets/list';
   const [creating, setCreating] = useState(false);
   const [draft, setDraft] = useState<AssetWrite>(emptyDraft);
   const [coordinateText, setCoordinateText] = useState({ lon: '39.8262', lat: '21.4225' });
@@ -58,6 +60,7 @@ export default function App() {
     queryKey: ['asset-search', user?.id, appliedQuery], enabled: Boolean(user), staleTime: 30_000,
     queryFn: async ({ signal }) => validateResult(await api.read('/asset-queries', appliedQuery ? { q: appliedQuery } : {}, signal))
   });
+  const previewQuery = useQuery<Asset>({ queryKey: ['asset-detail', user?.id, focusedAsset?.id], enabled: Boolean(user && focusedAsset && !listView), queryFn: ({ signal }) => api.get<Asset>(`/assets/${focusedAsset!.id}`, signal), staleTime: 0 });
   const categories = user ? categoryQuery.data ?? [] : [];
   const items = user ? assetQuery.data?.items ?? [] : [];
   const searchBusy = searching || assetQuery.isFetching;
@@ -98,9 +101,9 @@ export default function App() {
   };
 
   useEffect(() => {
-    const failure = sessionQuery.error || categoryQuery.error || assetQuery.error;
+    const failure = sessionQuery.error || categoryQuery.error || assetQuery.error || previewQuery.error;
     if (failure) setError(describe(failure));
-  }, [sessionQuery.error, categoryQuery.error, assetQuery.error, lang]);
+  }, [sessionQuery.error, categoryQuery.error, assetQuery.error, previewQuery.error, lang]);
   useEffect(() => {
     if (!ready) return;
     if (!user) { clearProtected(); if (location.pathname !== '/login') navigate('/login', { replace: true }); }
@@ -212,31 +215,43 @@ export default function App() {
 
   const uncertain = unknown && pending && <aside className="warning" role="status"><p>{t('unknown')}</p><div className="actions"><button type="button" disabled={busy} onClick={() => void checkOutcome()}>{t('verify')}</button><button type="button" disabled={busy} onClick={() => void submitOperation(pending, pendingType!)}>{t('safeRetry')}</button></div></aside>;
 
-  return <div className="app-shell">
-    <header className="topbar"><Link className="brand" to={user ? '/assets' : '/login'}><span className="brand-icon" aria-hidden="true">◈</span><span><strong>{t('product')}</strong><small>{t('subtitle')}</small></span></Link>
-      <div className="actions"><button type="button" onClick={() => setLang(value => value === 'ar' ? 'en' : 'ar')}>{t('language')}</button>{user && <><span className="user-label">{user.fullName} · {user.role === 'administrator' ? t('admin') : t('readonly')}</span><button type="button" disabled={busy || unknown} onClick={() => void submitOperation(operation('/auth/logout'), 'logout')}>{t('signOut')}</button></>}</div>
-    </header>
-    <main>
+  return <>
+    <AppFrame user={user} lang={lang} onLanguage={() => setLang(value => value === 'ar' ? 'en' : 'ar')} onSignOut={() => void submitOperation(operation('/auth/logout'), 'logout')} signOutDisabled={busy || unknown}>
+
       {error && <div className="alert error" role="alert">{error}</div>}
       {notice && <div className="alert success" role="status">{notice}<button type="button" aria-label={t('close')} onClick={() => setNotice('')}>×</button></div>}
       {!modalOpen && uncertain}
-      {starting ? <p role="status">{t('loading')}</p> : !ready ? <section className="panel login"><h1>{t('bootstrap')}</h1><button onClick={() => void load()}>{t('retry')}</button></section> : !user ? <section className="panel login"><h1>{t('signIn')}</h1><form onSubmit={async event => {
+      {starting ? <p role="status">{t('loading')}</p> : !ready ? <section className="panel login"><h1>{t('bootstrap')}</h1><button onClick={() => void load()}>{t('retry')}</button></section> : !user ? <section className="panel login"><h2>{t('signIn')}</h2><p className="muted">{t('authorizedUsers')}</p><form onSubmit={async event => {
         event.preventDefault(); const data = new FormData(event.currentTarget); setBusy(true); setError('');
         try { const loggedIn = await loginMutation.mutateAsync({ username: String(data.get('username')), password: String(data.get('password')) }); queryClient.setQueryData(['session'], loggedIn); (event.target as HTMLFormElement).reset(); navigate('/assets', { replace: true }); }
         catch (caught) { setError(describe(caught)); } finally { setBusy(false); }
       }}><label>{t('username')}<input name="username" autoComplete="username" maxLength={30} required dir="ltr" disabled={busy} /></label><label>{t('password')}<input type="password" name="password" autoComplete="current-password"  required disabled={busy} /></label><button className="primary" disabled={busy}>{busy ? t('loading') : t('signIn')}</button></form></section> : <>
-        <nav className="tabs" aria-label={t('product')}><NavLink to="/assets">{t('assets')}</NavLink><NavLink to="/categories">{t('categories')}</NavLink></nav>
         {view === 'assets' ? <>
-          <div className="page-heading"><div><p className="eyebrow">{t('product')}</p><h1>{t('assets')}</h1></div>{user.role === 'administrator' && <button className="primary" disabled={!categories.length || unknown} onClick={() => { setDraft(emptyDraft()); setLocationChosen(false); setCoordinateText({ lon: '39.8262', lat: '21.4225' }); setError(''); setNotice(''); setCreating(true); }}>{t('register')}</button>}</div>
+          <div className="page-heading"><div><h1>{t(listView ? 'assets' : 'mapDashboard')}</h1>{!listView && <p className="page-subtitle">{t('mapDashboardHelp')}</p>}</div>{user.role === 'administrator' && <button className="primary" disabled={!categories.length || unknown} onClick={() => { setDraft(emptyDraft()); setLocationChosen(false); setCoordinateText({ lon: '39.8262', lat: '21.4225' }); setError(''); setNotice(''); setCreating(true); }}>{t('register')}</button>}</div>
           <form className="searchbar panel" onSubmit={event => { event.preventDefault(); void search(query); }}><label className="search-label">{t('search')}<input type="search" value={query}  onChange={event => setQuery(event.target.value)} /></label><button className="primary" disabled={searchBusy}>{t('apply')}</button><button type="button" disabled={searchBusy} onClick={() => void search(appliedQuery)}>{t('refresh')}</button></form>
           {assetQuery.data && (searching || searchFailed || assetQuery.isError) && <p className="warning" role="status">{t('previousResults')}{appliedQuery ? `: ${appliedQuery}` : ''}</p>}
-          <div className="workspace">
+          {listView ? <section className="panel asset-table-panel" aria-label={t('assets')} aria-busy={searchBusy}>
+            <div className="results-heading"><h2>{t('results')}</h2><span className="count">{items.length}</span></div>
+            {searchBusy && <p role="status">{t('loading')}</p>}
+            {!items.length && !searchBusy ? <p className="empty">{t('noResults')}</p> : <div className="table-wrap"><table><thead><tr><th>{t('name')}</th><th>{t('category')}</th><th>{t('condition')}</th><th>{t('registered')}</th><th>{t('details')}</th></tr></thead><tbody>{items.map(item => <tr key={item.id}><td><strong>{item.name}</strong><span className="table-asset-number">{item.assetNumber}</span></td><td>{categories.find(category => category.id === item.categoryId)?.[lang === 'ar' ? 'nameAr' : 'nameEn'] || item.categoryId}</td><td><span className={`condition ${item.condition}`}>{conditionLabel(lang, item.condition)}</span></td><td>{dateLabel(lang, item.registeredAt)}</td><td><button type="button" aria-label={`${t('details')}: ${item.name}`} onClick={() => void selectAsset(item.id)}>{t('viewDetails')}</button></td></tr>)}</tbody></table></div>}
+          </section> : <>
+          <AssetStats items={items} lang={lang} available={Boolean(assetQuery.data)} pending={searchBusy} />
+          <div className="map-section-heading"><div><h2>{t('exploreMap')}</h2><p className="muted">{t('exploreMapHelp')}</p></div><Link to="/assets/list">{t('openAssetList')}</Link></div>
+          <div className="workspace map-workspace">
             <div className="map-column">
-              <AssetStats items={items} lang={lang} available={Boolean(assetQuery.data)} pending={searchBusy} />
-              <AssetMap items={items} lang={lang} onSelect={id => void selectAsset(id)} focus={focusedAsset} />
+              <AssetMap items={items} lang={lang} onSelect={id => { const asset = items.find(item => item.id === id); if (asset) focusAsset(asset); }} focus={focusedAsset} />
             </div>
             <section className="panel results" aria-busy={searchBusy}>
               <div className="results-heading"><h2>{t('results')}</h2><span className="count">{items.length}</span></div>
+              <section className="asset-preview" aria-label={t('assetPreview')}>
+                {focusedAsset ? <article className="selected-asset">
+                  <div className="preview-heading"><span className="asset-number">{focusedAsset.assetNumber}</span><button type="button" className="preview-close" aria-label={t('closePreview')} onClick={() => { detailGate.current.invalidate(); setFocusedAsset(null); }}>×</button></div>
+                  <h3>{focusedAsset.name}</h3><span className={`condition ${focusedAsset.condition}`}>{conditionLabel(lang, focusedAsset.condition)}</span>
+                  <p className="preview-category">{categories.find(category => category.id === focusedAsset.categoryId)?.[lang === 'ar' ? 'nameAr' : 'nameEn'] || focusedAsset.categoryId}</p>
+                  {previewQuery.isPending ? <p className="muted" role="status">{t('loading')}</p> : previewQuery.isError ? <button type="button" onClick={() => void previewQuery.refetch()}>{t('retry')}</button> : <p className="preview-notes">{previewQuery.data?.notes || t('noNotes')}</p>}
+                  <button type="button" className="primary" onClick={() => void selectAsset(focusedAsset.id)}>{t('viewAssetDetails')}</button>
+                </article> : <div className="selection-hint"><strong>{t('previewHintTitle')}</strong><p>{t('previewHint')}</p></div>}
+              </section>
               {searchBusy && <p role="status">{t('loading')}</p>}
               {!items.length && !searchBusy && <p className="empty">{t('noResults')}</p>}
               <ul className="asset-list">{items.map(item => <li key={item.id}><div className="asset-list-row">
@@ -247,9 +262,10 @@ export default function App() {
               </div></li>)}</ul>
             </section>
           </div>
+          </>}
         </> : <section className="panel"><div className="page-heading"><h1>{t('categories')}</h1>{user.role === 'administrator' && <button className="primary" disabled={unknown} onClick={() => { setError(''); setCategoryForm({ nameAr: '', nameEn: '' }); }}>{t('newCategory')}</button>}</div><ul className="category-list">{categories.map(category => <li key={category.id}><div><strong>{lang === 'ar' ? category.nameAr : category.nameEn}</strong><span>{lang === 'ar' ? category.nameEn : category.nameAr}</span></div>{user.role === 'administrator' && <button disabled={unknown} onClick={() => { setError(''); setCategoryForm(category); }}>{t('edit')}</button>}</li>)}</ul>{!categories.length && <p>{t('noCategories')}</p>}</section>}
       </>}
-    </main>
+    </AppFrame>
     {modalOpen && <div className="modal-backdrop"><section className={`panel modal ${creating ? 'wide' : ''}`} ref={formRef} role="dialog" aria-modal="true" aria-labelledby="modal-title" onKeyDown={modalKeys}>
       <div className="page-heading"><h2 id="modal-title">{creating ? t('register') : categoryForm ? categoryForm.id ? t('edit') : t('newCategory') : t('details')}</h2><button type="button" aria-label={t('close')} disabled={busy || unknown} onClick={closeModal}>×</button></div>
       {error && <div className="alert error" role="alert">{error}</div>}{uncertain}
@@ -262,5 +278,5 @@ export default function App() {
       {categoryForm && <form onSubmit={event => { event.preventDefault(); void submitOperation(operation(categoryForm.id ? `/categories/${categoryForm.id}` : '/categories', { nameAr: categoryForm.nameAr.trim(), nameEn: categoryForm.nameEn.trim() }, { method: categoryForm.id ? 'PUT' : 'POST', version: categoryForm.version }), 'category'); }}><fieldset disabled={busy || unknown}><label>{t('nameAr')}<input dir="rtl" value={categoryForm.nameAr} required  onChange={event => setCategoryForm({ ...categoryForm, nameAr: event.target.value })} /></label><label>{t('nameEn')}<input dir="ltr" value={categoryForm.nameEn} required  onChange={event => setCategoryForm({ ...categoryForm, nameEn: event.target.value })} /></label></fieldset>{categoryForm.id && <button type="button" disabled={busy || unknown} onClick={async () => { try { setCategoryForm(await api.get<Category>(`/categories/${categoryForm.id}`)); setError(''); } catch (caught) { setError(describe(caught)); } }}>{t('reloadCategory')}</button>}<div className="actions form-actions"><button type="button" disabled={busy || unknown} onClick={closeModal}>{t('cancel')}</button><button className="primary" disabled={busy || unknown}>{t('saveCategory')}</button></div></form>}
       {selected && !creating && !categoryForm && <dl className="details"><dt>{t('number')}</dt><dd>{selected.assetNumber}</dd><dt>{t('name')}</dt><dd>{selected.name}</dd><dt>{t('category')}</dt><dd>{categories.find(category => category.id === selected.categoryId)?.[lang === 'ar' ? 'nameAr' : 'nameEn'] || selected.categoryId}</dd><dt>{t('condition')}</dt><dd>{conditionLabel(lang, selected.condition)}</dd><dt>{t('registered')}</dt><dd>{dateLabel(lang, selected.registeredAt)}</dd><dt>{t('location')}</dt><dd dir="ltr">{selected.location.coordinates.join(', ')}</dd><dt>{t('notes')}</dt><dd>{selected.notes || '—'}</dd></dl>}
     </section></div>}
-  </div>;
+  </>;
 }

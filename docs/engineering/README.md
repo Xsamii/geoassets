@@ -1,5 +1,7 @@
 # GeoAssets — Engineering Planning & Technical Specification v0.3
 
+**APPROVED — SRC-13 / 20 December 2026:** The Business Owner approved this baseline and authorized R0.1/search implementation using local Claude Code without remote control. [Approval](../sources/Client-G3-Approval-and-Claude-Implementation.md), [execution progress](../implementation/Progress.md). Older In Review/G3-pending language below is preserved review history, not a current blocker. Design visual review, application tests/UAT and release authorization remain separate. No deadline estimate or mandatory check is waived.
+
 **مكتمل التحديث للمراجعة النهائية G3؛ In Review، غير معتمد للتنفيذ.** يعالج [توجيه العميل SRC-08](../sources/Client-G3-Readiness-Direction.md) دون إعادة المرحلة أو تغيير BA v0.3. [قائمة معالجة جميع الملاحظات](G3-Readiness-Review.md) هي نقطة بدء مراجعة العميل.
 
 **آخر هدف — SRC-12:**16ساعة منقضية (يومان x8ساعات) بدل40، بنفس نطاق R0.1 والبحث والفحوص. التقدير الحالي لوكيلين31.75ساعة، بفجوة15.75ساعة؛ السلسلة الحرجة المركزية وحدها22.75ساعة حتى دون تنسيق إضافي أو انتظار موارد. [الخطة والتقييم](Delivery-Plan.md)، [المصدر](../sources/Client-R01-Sixteen-Hour-Target.md). الهدف الجديد غير مدعوم بالتقدير الحالي؛ لم تُخفّض ساعات العمل/الاختبارات ولم يبدأ التنفيذ. المقارنات السابقة أدناه تاريخية.

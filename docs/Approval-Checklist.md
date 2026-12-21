@@ -1,5 +1,7 @@
 # سجل مراجعة واعتماد Business Analysis v0.3
 
+**Current approval — SRC-13 / 20 December 2026:** The Business Owner explicitly approved Engineering Planning & Technical Specification v0.3 and authorized local Claude Code implementation of existing R0.1/search without remote control. [Approval source](sources/Client-G3-Approval-and-Claude-Implementation.md). G3 is satisfied; final visual approval, application acceptance and release authorization are not supplied. Older pending-G3 passages below are historical. The saved GitHub snapshot has not yet been synchronized by this local record.
+
 **حالة قرارات DR:** معتمدة في [SRC-03](sources/Client-Review-v0.2-Decisions.txt). **حالة BA v0.3:** معتمد صراحة في [SRC-04](sources/Client-Approval-BA-v0.3.md). SRC-05 يسمح بالدراسة الهندسية بالتوازي مع المراجعة البصرية؛ لا Implementation قبل اعتماد Engineering Planning & Technical Specification صراحة.
 
 ## حزمة المراجعة

@@ -19,3 +19,8 @@ test-results/
 coverage/
 artifacts/qa/
 __pycache__/
+node_modules/
+**/bin/
+**/obj/
+.local/
+frontend/dist/

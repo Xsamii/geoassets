@@ -1,5 +1,6 @@
 import type { Lang, Condition } from './types';
 const en = {
+  productDescription: 'Geographic asset management', workspace: 'WORKSPACE', mainNavigation: 'Main navigation', mapDashboard: 'Map dashboard', mapDashboardHelp: 'Where are your assets, and how are they doing?', clearerAssets: 'A clearer view of your assets', loginHeadline: 'Every asset. In the right place.', loginIntroduction: 'Record assets, locate them and understand their condition in one simple workspace.', authorizedUsers: 'For authorized users only', exploreMap: 'Explore assets on the map', exploreMapHelp: 'Select a marker or an asset to preview its information.', openAssetList: 'Open asset list', assetPreview: 'Asset preview', closePreview: 'Close preview', previewHintTitle: 'From location to detail', previewHint: 'Choose a marker or a result to preview its information here.', noNotes: 'No notes', viewAssetDetails: 'View asset details', searchAndFilters: 'Search',
   clean: 'Clean (no labels)',
   assetSummary: 'Asset summary', totalAssets: 'Total assets', currentResults: 'Current search results',
   basemap: 'Basemap', streets: 'Streets', satellite: 'Satellite',
@@ -24,6 +25,7 @@ const en = {
 };
 type Key = keyof typeof en;
 const ar: Record<Key,string> = {
+  productDescription: 'إدارة الأصول الجغرافية', workspace: 'مساحة العمل', mainNavigation: 'التنقل الرئيسي', mapDashboard: 'الخريطة والمؤشرات', mapDashboardHelp: 'أين أصولك؟ وما حالتها؟', clearerAssets: 'صورة أوضح لأصولك', loginHeadline: 'كل أصل. في مكانه الصحيح.', loginIntroduction: 'سجل الأصول وحدد مواقعها وتابع حالتها من مساحة واحدة سهلة الاستخدام.', authorizedUsers: 'للمستخدمين المصرح لهم فقط', exploreMap: 'استكشف الأصول على الخريطة', exploreMapHelp: 'حدد علامة أو أصلًا لمعاينة بياناته.', openAssetList: 'عرض قائمة الأصول', assetPreview: 'معاينة الأصل', closePreview: 'إغلاق المعاينة', previewHintTitle: 'من الموقع إلى التفاصيل', previewHint: 'اختر علامة على الخريطة أو أصلًا من القائمة لمعاينة بياناته هنا.', noNotes: 'لا توجد ملاحظات', viewAssetDetails: 'عرض تفاصيل الأصل', searchAndFilters: 'البحث',
   clean: 'خريطة مبسطة بدون أسماء',
   assetSummary: 'ملخص الأصول', totalAssets: 'إجمالي الأصول', currentResults: 'نتائج البحث الحالية',
   basemap: 'الخريطة الأساسية', streets: 'الشوارع', satellite: 'صور الأقمار الصناعية',
