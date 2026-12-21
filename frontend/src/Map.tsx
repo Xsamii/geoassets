@@ -164,13 +164,12 @@ export default function AssetMap({ items, lang, onSelect, focus, point, onPoint 
         button.textContent = `${asset.assetNumber} · ${asset.name} · ${conditionLabel(lang, asset.condition)}`;
         button.addEventListener('click', () => selector.current(asset.id)); popup.append(button);
       }
-      const color = first.condition === 'good' ? '#12694e' : first.condition === 'maintenance' ? '#a66910' : '#a02c2c';
       const isFocused = group.some(asset => asset.id === focus?.id);
-      const marker = L.circleMarker([lat, lon], { radius: isFocused || group.length > 1 ? 11 : 7, color: isFocused ? '#235cbd' : color, weight: isFocused ? 4 : 3, fillColor: color, fillOpacity: .8 }).bindPopup(popup, { autoPanPaddingTopLeft: [lang === 'ar' ? 84 : 16, 16], autoPanPaddingBottomRight: [lang === 'ar' ? 16 : 84, 16] }).addTo(layer);
+      const marker = L.circleMarker([lat, lon], { radius: isFocused || group.length > 1 ? 11 : 7, className: `asset-marker asset-marker--${first.condition}${isFocused ? ' asset-marker--focused' : ''}`, weight: isFocused ? 4 : 3, fillOpacity: .8 }).bindPopup(popup, { autoPanPaddingTopLeft: [lang === 'ar' ? 84 : 16, 16], autoPanPaddingBottomRight: [lang === 'ar' ? 16 : 84, 16] }).addTo(layer);
       for (const asset of group) markersById.current.set(asset.id, marker);
     }
     if (point) {
-      L.circleMarker([point.coordinates[1], point.coordinates[0]], { radius: 9, color: '#235cbd', dashArray: '4 3' }).bindTooltip(text(lang, 'selectedPoint')).addTo(layer);
+      L.circleMarker([point.coordinates[1], point.coordinates[0]], { radius: 9, className: 'asset-marker asset-marker--point', dashArray: '4 3' }).bindTooltip(text(lang, 'selectedPoint')).addTo(layer);
       map.current.panTo([point.coordinates[1], point.coordinates[0]]);
     }
   }, [items, lang, point, attempt, focus?.id]);

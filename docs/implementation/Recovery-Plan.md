@@ -10,6 +10,8 @@ Local base commit: `89c0be80e1e2a959e2f188fc36012750356a794b`. Existing implemen
 
 ## Bounded task contracts and execution order
 
+21 December follow-up under #105: the owner reports UI colors still differ. Diagnosis: the real app forces `color-scheme: light` while prototype `#design-root` uses `light dark`; stats, toolbar, selected markers and login decorations also use an independent hard-coded palette, and the sidebar lacks the prototype surface. Bounded repair: reuse unchanged shared design tokens for these surfaces, text, focus and condition/selection states; restore system color-scheme behavior; use CSS marker classes so palette changes apply without map reinitialization. Keep layout, map navigation and API/data behavior. Verify Node24 build and live stylesheet delivery; add computed-color browser expectations from the prototype's literal light/dark palette for later trusted-HTTPS execution. Browser visual checks remain blocked by the owner's prior decision; no extra API run or completed visual gate is inferred. Existing estimate ranges remain unchanged; no new deadline is invented.
+
 | Work / existing parents | Outcome and components | Independent checks / completion boundary | Current state |
 |---|---|---|---|
 | [#107](https://github.com/Xsamii/geoassets/issues/107); #75/#76 | Reconcile SRC-13 approval, current implementation presence, actual run ledgers and incomplete AC. Preserve old history/estimates. | Read back remote updates; keep formal criteria incomplete without full owned subcase evidence. Closing #100 is approval reconciliation only. | In Progress |

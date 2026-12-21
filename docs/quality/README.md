@@ -1,5 +1,7 @@
 # Evidence ledgers and planned tests
 
+Latest palette follow-up: [PAL-20261221](evidence/PAL-20261221/results.json), linked #105 / PR #108. Node24 build and live source delivery passed; light/dark computed-color browser checks are blocked/NOT_RUN. The earlier REC report describes its own source snapshot, not a retest of the newer palette repair.
+
 - [Acceptance-Coverage.csv](Acceptance-Coverage.csv): none of the 57 mandatory criteria is complete. Selected subcase evidence is labelled Incomplete; untouched criteria remain Not run.
 - [Test-Runs.csv](Test-Runs.csv): real isolated API run: 22 PASS / 1 mandatory skip (NOT_READY); 14 client/harness/reporter tests and 16 independent domain fixtures passed; frontend build passed. [Sanitized results and source digests](evidence/REC-20261221/results.json) distinguish their scopes. Browser discovery is NOT_RUN; trusted HTTPS is blocked and the user chose to continue with that limitation.
 - [Skill-Evaluations.csv](Skill-Evaluations.csv): bounded actual self-review/negative-runtime/cross-project evaluations, not an independent benchmark or causal savings claim.
