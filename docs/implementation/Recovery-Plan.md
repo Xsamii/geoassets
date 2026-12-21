@@ -2,6 +2,8 @@
 
 Source: [SRC-16](../sources/Client-Implementation-Recovery.md). Workflow: [lifecycle](../process/LIFECYCLE-CORE.md), [task contract](../process/TASK-TECHNICAL-SPEC.md). Recovery [#104](https://github.com/Xsamii/geoassets/issues/104) is In Progress; no release is accepted.
 
+Draft source review: [PR #108](https://github.com/Xsamii/geoassets/pull/108), branch `codex/r01-prototype-recovery`. Preserved source checkpoint `ec96194e20c03edd1aa221a9e157fc960697b836` precedes repair `3b459198ba23acbb1059a72f25603f741ceb4dcd`. GitHub tree readback verified all 101 uploaded file blobs against local Git blob hashes, with zero mismatches. Final ledger/link refinements follow as a separate review commit. No merge, release or GitHub Projects field synchronization is claimed.
+
 ## Baseline and preservation
 
 Local base commit: `89c0be80e1e2a959e2f188fc36012750356a794b`. Existing implementation and multiple root changes were uncommitted before recovery. A source ZIP and SHA-256 manifest of 44 implementation/test files were preserved under ignored `.local/recovery-20261221/` before repair. The viewing database remains separate and is not reset or used for destructive/fixture tests. No prior application run is invented from the prototype's DVC runs.

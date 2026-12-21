@@ -2,6 +2,8 @@
 
 ## Current recovery status - 21 December 2026
 
+Source and evidence review: [draft PR #108](https://github.com/Xsamii/geoassets/pull/108). The preserved checkpoint and subsequent repair are separate commits. All 101 uploaded file blobs were independently matched against local content on readback; review refinements are tracked separately. The PR is not merged or accepted.
+
 [Recovery #104](https://github.com/Xsamii/geoassets/issues/104) tracks UI #105, environment #106 and evidence #107 under [SRC-16](../sources/Client-Implementation-Recovery.md). The prototype sidebar, split sign-in layout, separate asset list and inline selected-asset preview have been translated into the real React app. Owner amendments retain floating icon map controls, current-result statistics, navigation animation and a default clean basemap. This presentation slice awaits browser/owner verification; R0.1 is not complete.
 
 Observed checks: Node 24 frontend build passed; 14 client/harness/reporter tests passed; 16 independent domain fixtures passed after restoring their missing assets file. A real isolated PostgreSQL 18.7/PostGIS 3.7 QA API run passed 22 cases with one mandatory exact-10m fixture skipped, returning NOT_READY. Viewing API/frontend returned HTTP 200. [Run report](../quality/evidence/REC-20261221/results.json) and [ledger](../quality/Test-Runs.csv) record digests, scope and limitations. Viewing data was preserved; QA uses a separate database.
