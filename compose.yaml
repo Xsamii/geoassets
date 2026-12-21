@@ -1,0 +1,51 @@
+name: geoassets-local
+services:
+  db:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_DB: geoassets
+      POSTGRES_USER: geoassets
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the local .env file}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geoassets -d geoassets"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: ./backend
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__GeoAssets: Host=db;Database=geoassets;Username=geoassets;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      GeoAssets__BoundaryPath: /reference/geoBoundaries-SAU-ADM0.geojson
+      GeoAssets__BoundarySha256: ffb1fd510dde8866edfe0a15540c5a07be4acceda9171a792de4a86a605a3703
+      GeoAssets__KnownProxyIp: ${GEOASSETS_PROXY_IP:-172.30.50.10}
+    volumes:
+      - ./docs/engineering/evidence/boundary-source:/reference:ro
+      - data-protection:/app/keys
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.web
+    ports:
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./.local/tls:/certs:ro
+    depends_on:
+      - api
+    networks:
+      default:
+        ipv4_address: ${GEOASSETS_PROXY_IP:-172.30.50.10}
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${GEOASSETS_SUBNET:-172.30.50.0/24}
+volumes:
+  database:
+  data-protection:

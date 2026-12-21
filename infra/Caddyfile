@@ -1,0 +1,21 @@
+{
+    admin off
+    auto_https off
+}
+
+https://localhost:8443 {
+    tls /certs/localhost.crt /certs/localhost.key
+    header Referrer-Policy "strict-origin-when-cross-origin"
+    header X-Content-Type-Options "nosniff"
+    header X-Frame-Options "DENY"
+    encode gzip
+    @api path /api /api/* /health/*
+    handle @api {
+        reverse_proxy api:8080
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}

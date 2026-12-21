@@ -1,0 +1,43 @@
+{
+  "scope": "Read-only source review during first R0.1 implementation; not compiled or runtime-verified acceptance",
+  "findings": [
+    {
+      "id": "QA-R01-01",
+      "issue": "nearby-preview initially omitted administrator authorization",
+      "source": "backend/GeoAssets.Api/Endpoints.cs",
+      "correctionObserved": "Admin(h) now runs before preview processing",
+      "reviewStatus": "CORRECTION_OBSERVED_BY_INSPECTION",
+      "runtimeRegression": "NOT RUN; API unavailable"
+    },
+    {
+      "id": "QA-R01-02",
+      "issue": "Save initially accepted a preview token with null full-payload binding",
+      "source": "backend/GeoAssets.Api/Endpoints.cs",
+      "correctionObserved": "Confirmation acceptance now requires token.Payload == payload in addition to actor/location/category/candidate binding and expiry",
+      "reviewStatus": "CORRECTION_OBSERVED_BY_INSPECTION",
+      "runtimeRegression": "NOT RUN; API unavailable"
+    },
+    {
+      "id": "QA-R01-03",
+      "issue": "Different-key concurrent same-category saves could perform proximity checks before either committed",
+      "source": "backend/GeoAssets.Api/Endpoints.cs",
+      "correctionObserved": "Category-scoped advisory transaction lock added before authoritative save-time nearby check",
+      "reviewStatus": "CORRECTION_OBSERVED_BY_INSPECTION",
+      "runtimeRegression": "NOT RUN; controlled real DB concurrency test still required"
+    },
+    {
+      "id": "QA-R01-04",
+      "issue": "Frontend query read initially omitted required X-Query-ID and response identity check",
+      "source": "frontend/src/core.mjs",
+      "correctionObserved": "asset-queries now sends fresh X-Query-ID and rejects mismatched response queryId",
+      "reviewStatus": "CORRECTION_OBSERVED_BY_INSPECTION",
+      "runtimeRegression": "NOT RUN; real frontend/API integration unavailable"
+    }
+  ],
+  "actualLocalResults": {
+    "harness": { "passed": 4, "failed": 0, "skipped": 0, "evidence": "tests/evidence/harness.tap", "claim": "Test-client mechanics only" },
+    "api": { "passed": 0, "failed": 0, "skipped": 23, "nativeRunnerExitCode": 2, "status": "NOT_READY", "evidence": "tests/evidence/api-not-run.tap" },
+    "supplementaryPostgis": { "passed": 0, "failed": 0, "skipped": 5, "status": "NOT RUN", "evidence": "tests/evidence/postgis-not-run.tap" }
+  },
+  "applicationAcceptance": "NOT RUN; no AC marked PASS or complete"
+}
