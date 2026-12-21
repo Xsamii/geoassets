@@ -1,0 +1,60 @@
+{
+  "runId": "RERUN-20261221",
+  "recordedAt": "2026-12-21T12:58:14.498Z",
+  "sourceBase": "4c7030b82acbc19899144b06c9b4d86fba815efd",
+  "issue": 109,
+  "review": 108,
+  "flow": "Inventory -> prerequisites -> execution -> classify failures -> preserve evidence -> blocked retest tracked in #106/#109. No checks weakened.",
+  "results": {
+    "backendBuild": "PASS; zero warnings/errors",
+    "frontendBuild": "PASS Node24",
+    "clientHarnessReporter": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "domain": {
+      "passed": 16,
+      "failed": 0
+    },
+    "api": {
+      "passed": 0,
+      "failed": 22,
+      "skipped": 1,
+      "exit": 1,
+      "classification": "ENVIRONMENT BLOCKED: fetch failed; API unavailable. Not22 independent product regressions. Exact10m fixture still absent."
+    },
+    "postgis": {
+      "passed": 0,
+      "skipped": 5,
+      "classification": "BLOCKED: dedicated PG18 startup failed binding localhost IPv4/IPv6 Permission denied. Existing spatial harness also requires55432; current coordinator cluster uses55438."
+    },
+    "browser": {
+      "discovered": 45,
+      "executed": 0,
+      "status": "BLOCKED",
+      "preflight": {
+        "chromium": "ERR_CONNECTION_REFUSED at5174",
+        "webkit": "Could not connect to server",
+        "firefox": "Browser process launch failed"
+      },
+      "certificateTrusted": false
+    },
+    "pythonChecks": "NOT_RUN: Python3 unavailable; only2.7 listed",
+    "performance": "NOT_RUN: independent size fixtures/measurement conditions absent",
+    "physicalDeviceOwnerReview": "NOT_RUN"
+  },
+  "readiness": "NOT_READY",
+  "limitations": "No existing mandatory AC completed or issue closed. Prior successful API run remains historical. User data untouched. No certificate/socket restriction bypass.",
+  "rawEvidenceHashes": {
+    "backend-build.log": "d73c3dfb096ab19ce1b1ccb5ae6716d34d876a366317e18f63a97d6b213ab7ef",
+    "frontend-build.log": "aa61d97e041467697dd866c8300c5cd99c42b59eda668f0ab87941fc0fab7123",
+    "unit.tap": "cd3fb3abf7b7377d675f713f6bc2898fc42b4697590dabae15fb0e0ad8bc975d",
+    "domain.log": "c869f39b719e9d02f934efc58bdcd22ee14bf811374d5cb737d6a5e5f9b5eb5d",
+    "api.tap": "9e886e3c85a8096474cf0cbd91ba18f5b29084be2d60d22ba7a45433ae9b8e35",
+    "postgis.tap": "3d4521c892a6ab599c1173710c95ee84356b873a379708e41c8081ea200d34a8",
+    "browser-discovery.log": "7cbc90df2160ae97f9ceb3b9ec627154c272a04e82a86894d7cc360d17b6916f",
+    "browser-preflight.json": "70a12a8254102c7d3a3eeaf7f671929c654a5a318a3e9d47f3b4c33c7cb60ae3",
+    "postgres.log": "8c10e434db6e0e9a1ee89637cc6c0bbdd0b21de457f271fb09b57bdbc8a5fe30"
+  }
+}
