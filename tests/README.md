@@ -36,6 +36,8 @@ Not supplied by this suite: actual browser/mobile/visual tests, load measurement
 
 ## Supplementary PostGIS mechanics
 
+22 December harness correction: the existing coordinator PG18 instance uses55438. This port is now accepted only with `GEOASSETS_TEST_DATABASE_ISOLATED=YES`, `PGHOST=127.0.0.1`, and a `PGDATABASE` beginning `geoassets_qa_`. Legacy55432 configuration remains supported. Set `GEOASSETS_PSQL_PATH` to the project-local PostgreSQL18 executable. A real rerun passed all5 checks on18.7/PostGIS3.7, without skips; these limited mechanics still do not complete geographic exact10m/application acceptance. Never use the viewing DB for QA.
+
 `node --test tests/postgis/spatial.test.mjs`
 
 Use only the coordinator-owned temporary cluster: `PGHOST=127.0.0.1`, `PGPORT=55432`, `PGDATABASE=<isolated name>`, `PGUSER=<isolated local role>`, `GEOASSETS_TEST_DATABASE_ISOLATED=YES`. `GEOASSETS_PSQL_PATH` optionally specifies the installed psql executable; the default looks for PostgreSQL 16 under Program Files. No existing server is started, stopped or changed by these tests. SQL is read-only, fixture rows use CTEs, and real connection failures fail rather than skip after configuration.

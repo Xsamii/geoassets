@@ -3,8 +3,9 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 
 const env = process.env;
-const enabled = env.GEOASSETS_TEST_DATABASE_ISOLATED === 'YES' && env.PGPORT === '55432' && env.PGHOST === '127.0.0.1' && env.PGDATABASE;
-const skip = enabled ? false : 'NOT RUN: isolated loopback PostGIS test cluster on port 55432 must be explicitly configured';
+const coordinatorPort = env.PGPORT === '55432' || (env.PGPORT === '55438' && /^geoassets_qa_/.test(env.PGDATABASE ?? ''));
+const enabled = env.GEOASSETS_TEST_DATABASE_ISOLATED === 'YES' && coordinatorPort && env.PGHOST === '127.0.0.1' && env.PGDATABASE;
+const skip = enabled ? false : 'NOT RUN: explicitly acknowledged loopback QA cluster required (55432, or55438 with geoassets_qa_ database)';
 const psql = env.GEOASSETS_PSQL_PATH ?? 'C:\\Program Files\\PostgreSQL\\16\\bin\\psql.exe';
 const sql = statement => {
   const result = spawnSync(psql, ['-X', '--no-password', '--no-psqlrc', '--set=ON_ERROR_STOP=1', '--tuples-only', '--no-align', '--command', statement], {

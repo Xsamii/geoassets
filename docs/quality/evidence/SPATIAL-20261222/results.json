@@ -1,0 +1,27 @@
+{
+  "runId": "SPATIAL-20261222",
+  "timestamp": "2026-12-22T07:57:08.3708319+00:00",
+  "issue": 106,
+  "scope": "Supplementary real PostGIS mechanics only; no full AC/geographic exact10m completion",
+  "reproduction": "Configured coordinator55438 skipped5 because test harness only allowed55432",
+  "intermediate": "5 connection failures preserved when server became unavailable; second foreground startup invalidated prior server lock file. No data deleted. Known stopped service restarted.",
+  "fix": "Allow55438 only for acknowledged loopback geoassets_qa_ database; keep55432; start helper probes live port before duplicate startup",
+  "retest": {
+    "duplicateStartupProbe": "PASS returns without starting duplicate",
+    "skipped": 0,
+    "failed": 0,
+    "postgres": "18.7",
+    "passed": 5,
+    "postgis": "3.7"
+  },
+  "blocked": [
+    "Browser trusted certificate still absent; manual installation requested",
+    "Independently reviewed exact10m geographic fixture",
+    "Other outstanding performance/device/owner evidence"
+  ],
+  "rawHashes": {
+    "retest": "82ED408209B50B3AC4C2457449CBF583D6387A9C0CA12E5C37D30C73B573BCFC",
+    "before": "2385BD0B53DB69AE80F7EEC440B0CF9E7ECD9D5601A8B71F429EC8C6D4C5D959",
+    "intermediate": "B5B6D3815B0B95D576A72B086BF331C2A712F64182DCA70682DE4E90D8D0C7BA"
+  }
+}
