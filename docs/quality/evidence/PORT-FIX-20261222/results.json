@@ -1,0 +1,23 @@
+{
+  "runId": "PORT-FIX-20261222",
+  "timestamp": "2026-12-22T07:52:12.7038243+00:00",
+  "rootCause": "Unqualified pg_ctl start used effective default5432; original working invocation used explicit127.0.0.1:55438. Previous blanket socket restriction diagnosis was incorrect.",
+  "fix": "scripts/start-project-db.ps1 explicitly uses known project port55438; no global config/trust/data changes",
+  "startup": "PASS listening127.0.0.1:55438",
+  "apiRetest": {
+    "failed": 0,
+    "passed": 22,
+    "exit": 2,
+    "rawSha256": "59aa64ac4e781384feeff62cf8af31f3c9836a6e6ffe18a30f946c4fb695fcd7",
+    "skipped": 1,
+    "result": "NOT_READY",
+    "reason": "Independent exact10m fixture absent"
+  },
+  "earlierAttempts": "Preserved; untracked background children were also cleaned up; active managed foreground sessions used for successful retest",
+  "browser": "Not completed; trusted HTTPS and other required evidence remain",
+  "issues": [
+    106,
+    109,
+    110
+  ]
+}
