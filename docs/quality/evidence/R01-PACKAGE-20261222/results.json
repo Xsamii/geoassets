@@ -1,0 +1,14 @@
+{
+  "runId": "R01-PACKAGE-20261222",
+  "timestamp": "2026-12-22T09:44:14.923029+02:00",
+  "build": "PASS Release .NET10 publish and Node24 frontend",
+  "archive": "GeoAssets-R0.1-candidate-20261222T074436540Z.zip",
+  "sha256": "c6b7f2b7b5a4936aed8158accde9677a98ce014aed7b39e22b7d84baf7a2a400",
+  "verifiedManifestFiles": 27,
+  "archiveRequiredFiles": "PASS",
+  "privateDataExclusions": "PASS",
+  "deployment": "NOT_RUN Docker/container parity",
+  "database": "BLOCKED: IPv4/IPv6 localhost bind Permission denied; fresh retry22 December",
+  "browser": "BLOCKED: existing trusted HTTPS prerequisite",
+  "accepted": false
+}
