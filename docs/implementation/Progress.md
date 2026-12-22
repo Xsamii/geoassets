@@ -1,5 +1,7 @@
 # R0.1 implementation progress
 
+Latest numerical boundary investigation: [NUMERIC-20261222](../quality/evidence/NUMERIC-20261222/results.json), issue#111. Independently generated nominal10m fixture measured slightly above10 after coordinate rounding. API suite recorded22 PASS/1 FAIL/0 SKIP; failed inclusion expectation retained as fixture precision evidence, not a proven product defect. Separate reproducible scripts/probe-proximity-boundary.mjs confirmed above-threshold exclusion and below-threshold inclusion (2 PASS). No point was tuned/relabelled exact10m PASS and no business epsilon was added. Full AC30 remains incomplete pending review of numerical boundary interpretation. Browser trust remains blocked awaiting operator certificate installation; other mandatory scope is unchanged.
+
 Latest owner-requested rerun: [RERUN-20261221](../quality/evidence/RERUN-20261221/results.json), tracked [#109](https://github.com/Xsamii/geoassets/issues/109). Both builds PASS; client/harness14 and domain16 PASS. API0 PASS/22 environment fetch failures/1 SKIP; PostGIS5 SKIP; browser45 discovered0 executed. Dedicated PG18 startup was denied local socket binding; browser preflight found unavailable services and Firefox launch failure. Certificate remains untrusted. Required integration/visual retest remains blocked; prior successes are historical, not fresh PASS. No full AC completed.
 
 ## Current recovery status - 21 December 2026
