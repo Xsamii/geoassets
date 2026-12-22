@@ -1,0 +1,9 @@
+# R0.1 continuation — 22 December 2026
+
+Owner instruction: continue building through the approved R0.1 increment. This preserves existing scope/search, mandatory checks and deferred full-product features. Tracking: #110, #104, #106, #109; draft PR108. No full-product or release acceptance is inferred.
+
+Bounded R01-15 delivery contract: publish Release .NET10 API and Node24 static frontend into unique candidate directories; generate runtime Compose/Docker files from the existing topology; include pinned boundary/license and setup/bootstrap instructions; exclude credentials, certificates and databases. Verify archive entries and every manifest hash. No transaction/schema/auth changes. Existing forecasts remain estimates; no new deadline or measured parallel savings claimed.
+
+Implemented scripts/build-r01.ps1, scripts/verify-r01-package.ps1 and R01-Candidate-Setup.md. Actual publish/build passed; final candidate verified27 manifest files plus required configuration/license entries and private-data exclusions. See ../quality/evidence/R01-PACKAGE-20261222/results.json. Review caught web Docker COPY-all exposing configuration as static content; the final template copies only index.html/assets, then was rebuilt and verified. Earlier candidate remains preserved, superseded by the report's final archive.
+
+Runtime remains blocked: fresh22 December PG18 start again failed IPv4/IPv6 localhost bind Permission denied; Docker is unavailable; browser trusted HTTPS is unresolved. Owner was asked to start the dedicated existing cluster from normal PowerShell. Do not change ports/validation to evade restrictions or report a package build as integration acceptance. Exact10m independent fixture, browser/device/provider/performance and owner approval remain outstanding under #106/#109. No mandatory AC is newly completed. Do not discard prior test failures or viewing data.

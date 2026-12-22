@@ -1,0 +1,31 @@
+{
+  "origin": [
+    46.6753,
+    24.7136
+  ],
+  "results": [
+    {
+      "name": "direct10mRounded",
+      "coordinates": [
+        46.6753,
+        24.713690278258884
+      ],
+      "independentMetres": 10.000000000094426,
+      "expectedIncluded": false,
+      "included": false,
+      "passed": true
+    },
+    {
+      "name": "oneRepresentableLatitudeBelow",
+      "coordinates": [
+        46.6753,
+        24.71369027825888
+      ],
+      "independentMetres": 9.999999999388878,
+      "expectedIncluded": true,
+      "included": true,
+      "passed": true
+    }
+  ],
+  "scope": "Numerical inside/outside probe only; exact equality/full AC30 not proved"
+}

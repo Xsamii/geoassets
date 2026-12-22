@@ -1,0 +1,19 @@
+{
+  "expectedMetres": 10,
+  "origin": [
+    46.6753,
+    24.7136
+  ],
+  "target": [
+    46.6753,
+    24.713690278258884
+  ],
+  "provenance": "GeographicLib-geodesic2.2.0 WGS84 Direct latitude24.7136 longitude46.6753 azimuth0 distance10; single generated target, no tuning/epsilon. Separately reviewed via4096-panel meridional Simpson integration. https://geographiclib.sourceforge.io/html/js/",
+  "review": {
+    "inverseMetres": 10.000000000094426,
+    "independentQuadratureMetres": 10.000000000286514,
+    "fixtureReviewToleranceMetres": 1e-8,
+    "applicationThresholdUnchanged": 10,
+    "limitation": "Nominal10m within float coordinate precision; does not prove exact real-number equality, device accuracy or full AC30. No human review claimed."
+  }
+}

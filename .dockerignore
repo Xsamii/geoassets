@@ -1,0 +1,10 @@
+.git
+.local
+.env
+**/.env*
+**/node_modules
+**/bin
+**/obj
+dist
+artifacts
+frontend/dist

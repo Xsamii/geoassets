@@ -1,0 +1,239 @@
+{
+  "recordedAt": "2026-12-21T10:18:49.905Z",
+  "baseCommit": "89c0be80e1e2a959e2f188fc36012750356a794b",
+  "worktree": "Uncommitted implementation and recovery; sourceDigests identify the tested source. No earlier run commit is fabricated.",
+  "sourceDigests": {
+    "backend/.dockerignore": "a360dbca32907402885945a5936c5cc8377bd56b221093c579d868cfd8128cd1",
+    "backend/Dockerfile": "4c55527007f3f7b7bcadd329ef962ff7f230a392a6927ce5d4f5788bb2d1f398",
+    "backend/GeoAssets.Api/Bootstrap.cs": "741e296d16fe2234a16897b13ed7a2ecffea927e59def763c3dd01feb7de85e8",
+    "backend/GeoAssets.Api/Contracts.cs": "b6d2cd0ecebb5c86b42e976a80e3ba7cedfb3475a2aa3c0d2d99bb69995c9a60",
+    "backend/GeoAssets.Api/Database.cs": "21873a54828f97fc85810bfde203004462ca38409471e8b85e7c25eb5596d1cf",
+    "backend/GeoAssets.Api/Endpoints.cs": "39c7e3d48025e33671e2d6d4d1b7d436ce041169a42de9aaf2b3f214069c0dde",
+    "backend/GeoAssets.Api/GeoAssets.Api.csproj": "5a4f748b337dcc0aeeebcbddfe4e39f5831ad80f69b413a6bea20b809b98fa48",
+    "backend/GeoAssets.Api/GeoAssetsDbContext.cs": "36975c369cbb2323754ecc85c23d3cfcab2d1454c6a188b5d433186c86b0f9da",
+    "backend/GeoAssets.Api/IdentityAccountStore.cs": "5a72338b27d576068a5dc865aa9fb00bfce2083f71738ac1aa7867c61a7c5538",
+    "backend/GeoAssets.Api/Migrations/InitialSchema.cs": "5d920ab79f2597ba2da9acdd2f35d2f440d27e17953517e3b0a52a4c29231b7d",
+    "backend/GeoAssets.Api/Program.cs": "a2c3eecdea6c9932343e98a4d89c3049bffb26b5f9f85e719fd64b3ec9c71b11",
+    "backend/GeoAssets.DomainChecks/GeoAssets.DomainChecks.csproj": "6773a8a8e43da8fbc08661af528fdd50e7e285e33171b7f5277f90b3eef0687c",
+    "backend/GeoAssets.DomainChecks/Program.cs": "c0eaf94aaec1b125a7b149cbaa7517d56c03fae1638615a601ae8886239068e9",
+    "backend/README.md": "29466337ea9136006512ce2a2cbca70749fc8349f19f84b029d61a36fb30ccbe",
+    "backend/sql/001_initial.sql": "ca50fe4055a8f5715aa0bd09aed8f89b38da4ee984ec699b7437090e295512ff",
+    "compose.yaml": "3815e8d8c7364efe9b0bfc3c6fbb3c33fa22896c80a02fc111d44f01bc8e93e1",
+    "frontend/.gitignore": "2e7582fd1ea1cc07e531f57a9fa2f9de82c57f4e804e8a9451afdbb57d7c95be",
+    "frontend/README.md": "ecc88c2553730d933283b682d4469f23fcb3acddc01ede3b20981c7225baf608",
+    "frontend/index.html": "bf8138efe2a8740b3ea7ba9e5cc461dc194eecc14e8afe407072e8887033e661",
+    "frontend/package-lock.json": "7fe18c6ab44ab91799043ee5e45fd29485201cbea8faf8c548a2b8bb5c75f58a",
+    "frontend/package.json": "0705c4a047ace2640d42f68b71bc1d801780b3fe67bbf504e3ed85f88de0388b",
+    "frontend/src/App.tsx": "87ed55f3eb925400ab2c160d6f0d0a2464b1975ff9d62baf4de7a38ca4c9509e",
+    "frontend/src/AppFrame.tsx": "d66b1d52ce9b83daee04f9f7272f68e53a409d24b40194d0218ae45f504af919",
+    "frontend/src/AssetStats.tsx": "d7e9e0fe55da70981f5f999877e67fd80c7ca4dabb92cf4c830494caf370348b",
+    "frontend/src/Map.tsx": "e6a050438f0ac9519cd96918c11cfcb1df845ed202717eb9871b0dbb7c7e1438",
+    "frontend/src/core.d.mts": "edb7adadc1390ce5916575e658159b0943b312a6331f4288b94a3eb0db42b160",
+    "frontend/src/core.mjs": "a9ce5be77ca9e407e451a8d054cd155ce1edff1aa5545c10f93c33b102977499",
+    "frontend/src/i18n.ts": "e4524c0143274d2d782ad1aea86889b25095d2d03efb254288f026a3f6fc879e",
+    "frontend/src/layout.css": "1ae4dff6dded96badf1aa6ff4de29e11e70cea8b1ddb38e9d38ea6c4b317dfff",
+    "frontend/src/main.tsx": "4f91ec76a5050f59cb23b923a40050335068189a86b9c686dd7a1ea4663b3938",
+    "frontend/src/styles.css": "accec2b6095b6befaf3623f5ee8a5c0a79452972dc2fd78be4bb164fb50fe7c7",
+    "frontend/src/types.ts": "c24cc294e0b5384934715472c7c96704def6ca6a2acacf523bbbcf9ee5b47f80",
+    "frontend/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "frontend/tests/core.test.mjs": "3bf429bf80c004483ee842c636b527425b353f95eda3fa500922d245f5ddeafa",
+    "frontend/tsconfig.json": "5d7e84e38148d85b9853b6f8cc6967224ab0271fa70342910b6ca3c05f15a632",
+    "frontend/vite.config.ts": "1ea4e7077780171abf612ba171f14357dbddccb76ca446ad9ddaa0b98c414c8f",
+    "infra/Caddyfile": "8563d8f811b251587d8f2a8cc93450b932785b69f45149e1279f43b2f354f030",
+    "infra/Dockerfile.web": "204d6269a8fb61ab1973a6d65765b0ca4e85eb04c6d3e60c0d284aeab77daf4f",
+    "tests/README.md": "b23c5af794652a0a15a75931679c929284b1c8a06459c5737fad983b11dfcbb5",
+    "tests/api/client.mjs": "744cb9c4eacbd181e3d64062d99e5d4f19d7ac5742731c096bd5eff5b6e4f2ee",
+    "tests/api/r01.test.mjs": "9e34ff569537cd9af4bbf7435744d06dee2342dc563c0fd90ed5c8f1a02281cb",
+    "tests/browser/README.md": "4a7ddca2f4273d6119cf1bc8a9bc2feb6a12cb9f46240df3537cdfa5cfd2e13b",
+    "tests/browser/helpers.mjs": "4e7951355add310a88a109a329224b339229abaaf39f9b288b27591bfa823963",
+    "tests/browser/latency.spec.mjs": "016ab1785e43534deb7da06523260e5663e9532ee1026bf7193bb2bbebb30d18",
+    "tests/browser/package-lock.json": "ba101e51595cd613717a67aeb8225db54061b26d927d552085eadbabc5ce0c3f",
+    "tests/browser/package.json": "79e74e7fc35e2ea6a8b50905bbf1ac2e24bcc10d9c34b9f73220cdee86879f64",
+    "tests/browser/pilot.spec.mjs": "7b1114502186381b92468739b87a1b3add7986e435b0ac059fcd651d6271412e",
+    "tests/browser/playwright.config.mjs": "ca38f55a7ed2731b642d553830c527dd4fd54d305eb19c3ca41399dd589ab76b",
+    "tests/browser/readiness-reporter.mjs": "59ad432bf7aeb2bc22c867b6ee9f204ad92b217721ecf2f5c070e5d7d966e0a7",
+    "tests/browser/recovery.spec.mjs": "7a12186973a73616c1513002d18ebbf8d3a5cff0ae05ede87c00ede53bc30710",
+    "tests/browser/run.mjs": "533d1b5bbb84c1c3d771f74f10a3291fea424c27b9ea78cf1336429ff15a1745",
+    "tests/evidence/api-not-run-status.json": "ff1c70b0ef3abeec041465412fcc49e2c11d6778e85e597b5a47f6fa16358bd0",
+    "tests/evidence/api-not-run.tap": "129dea92a08052c52984d0feebf0a62287a55991ef6715f216ef91847793df7d",
+    "tests/evidence/harness.tap": "db1b6b08e23886fef2fb99cad3f79f724c8f52da9b3951b6b5f94358b5c35222",
+    "tests/evidence/postgis-not-run.tap": "b374b2fdbe227e4133208ccc9f759a0c5e872d93a2a8a4e52308f4123770f33d",
+    "tests/evidence/review.json": "acc8cb054735d5cdec4d053de50f8849624737e0d414a5e138b46349f1a55a45",
+    "tests/harness.test.mjs": "57616f8b49276dd859ee8e9e105cf3c76983cd1ebb85f3befed49c7ebd48c439",
+    "tests/postgis/spatial.test.mjs": "6a8cb48900e9cbd80e7456d7c86699b7a8788d9068aaf1cf57cb01e47b42f913",
+    "tests/readiness-reporter.test.mjs": "387735836157aaba1d633fc7cc183aaa0493c7d278b1b719fea93d8d3acb2217",
+    "tests/run-api.mjs": "cd5158ba94fb0ab5daad149a0fda789a8fdd380d558b5867c47dd8494d6fc84c"
+  },
+  "environment": {
+    "node": "24.24.0",
+    "dotnetSdk": "10.0.405",
+    "postgres": "18.7",
+    "postgis": "3.7.0",
+    "playwright": "1.58.2",
+    "qaApi": "https://localhost:7443",
+    "qaFrontend": "https://localhost:5174",
+    "qaDatabase": "geoassets_qa_recovery_20261221",
+    "tileMode": "Diagnostic same-origin test tiles; real provider acceptance unverified",
+    "composeEnvironmentVerified": false
+  },
+  "api": {
+    "runId": "REC-API-20261221-01",
+    "observedOutputAt": "2026-12-21T10:05:46.086Z",
+    "command": "node tests/run-api.mjs (synthetic credentials and isolation supplied via environment)",
+    "status": "NOT_READY",
+    "exit": 2,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 1,
+    "rawSha256": "a23bf73a8eccb2f5755f6dfc5136425ceff220aee5841b8a3021bf16896d5f2d",
+    "cases": [
+      {
+        "name": "TC-09/AC-09: anonymous protected requests return JSON 401, never the SPA",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-01/AC-01: username matching is case insensitive and sessions have live role",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-01/AC-01: wrong password is rejected without password disclosure",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-09/AC-09: viewer direct category and asset writes are forbidden",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-54/AC-54: auth cookie is Secure, HttpOnly and host scoped",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-54/AC-54: authenticated mutation without CSRF cannot write",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-20/AC-20: category names are trimmed and bilingual fields retained",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-56/AC-56: blank and 51-scalar category names are invalid",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-20/AC-20: duplicate category name rejected by real persistence",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-48/AC-48: stale category ETag cannot overwrite a newer edit",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-10/AC-10: register no-photo point asset and receive immutable server metadata",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-47/AC-47: repeated and concurrent same-key registrations never create another asset",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-48/AC-48: same operation key with changed business payload is rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-46/AC-46: durable operation lookup distinguishes committed from unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-11/AC-11: client cannot assign server number/date or unknown writable fields",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-29/AC-29: outside Saudi reference boundary is rejected without tolerance",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-30/AC-30: independently generated 9.9m included and 10.1m excluded",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-30/AC-30: exact 10m inclusive boundary with separately reviewed fixture # SKIP NOT RUN: independently reviewed exact-10m fixture required; 9.9/10.1m does not complete AC-30",
+        "status": "NOT_RUN"
+      },
+      {
+        "name": "TC-31/AC-31: nearby preview excludes another category at identical coordinates",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-33/AC-33: co-located intended asset requires explicit warning continuation",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-24/25/26/28: full list/map query preserves source text and normalized search",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-24/AC-24: literal SQL wildcard text does not match every asset",
+        "status": "PASS"
+      },
+      {
+        "name": "TC-09/AC-09: logout revokes the current server session",
+        "status": "PASS"
+      }
+    ]
+  },
+  "unitAndHarness": {
+    "runId": "REC-UNIT-20261221-01",
+    "observedOutputAt": "2026-12-21T10:17:57.288Z",
+    "command": "node --test frontend/tests/core.test.mjs tests/harness.test.mjs tests/readiness-reporter.test.mjs",
+    "status": "PASS",
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "7 client utility, 4 synthetic test-client and 3 readiness-reporter tests; no browser/API substitute",
+    "rawSha256": "6fb0f4cd940f383c835fbc5257f5e14d4f8a531991002f5fc7a6c618c262bd9d"
+  },
+  "domain": {
+    "runId": "REC-DOMAIN-20261221-01",
+    "observedOutputAt": "2026-12-21T10:17:28.958Z",
+    "command": "dotnet run --project backend/GeoAssets.DomainChecks --no-restore",
+    "status": "PASS",
+    "passed": 16,
+    "failed": 0,
+    "scope": "Independent text/coordinate/condition business fixtures; no database/geographic acceptance",
+    "rawSha256": "c869f39b719e9d02f934efc58bdcd22ee14bf811374d5cb737d6a5e5f9b5eb5d",
+    "setup": "Initial run failed NETSDK1004 because assets file was absent; explicit official-feed restore succeeded; rerun passed."
+  },
+  "build": {
+    "runId": "REC-BUILD-20261221-01",
+    "observedOutputAt": "2026-12-21T10:17:18.751Z",
+    "command": "npm run build (Node 24)",
+    "status": "PASS",
+    "scope": "TypeScript and Vite build; no UI acceptance",
+    "rawSha256": "72134d85a308b216eaa8ef7437361b192216624ccf825a7ba7bf2c4d52d9a609"
+  },
+  "browser": {
+    "runId": "REC-BROWSER-20261221-01",
+    "status": "BLOCKED / NOT_RUN",
+    "discovered": 35,
+    "executed": 0,
+    "command": "node tests/browser/run.mjs --list (discovery only)",
+    "reason": "Windows denied approved localhost leaf-certificate trust import with E_ACCESSDENIED. User explicitly chose to continue with browser testing blocked. HTTPS validation remains enabled.",
+    "cases": "3 pilot + 2 recovery + 2 performance definitions across five projects; independent performance fixtures also missing",
+    "preFixRegression": "NOT_RUN. Source baseline preserved, but no red browser run is claimed. UI work preceded executable browser regression; TDD sequencing was not achieved.",
+    "tlsThumbprintSha256": "2EE403E4A1F601A9D84931E030A0E72A1028E7B7D88A706BB74E722ED96BFCC6"
+  },
+  "readiness": "NOT_READY",
+  "issues": [
+    104,
+    105,
+    106,
+    107
+  ],
+  "remaining": [
+    "Reviewed exact-10m geographic fixture",
+    "Browser/visual/responsive/animation/tile-failure verification and owner visual gate #97",
+    "Physical device and full mandatory AC coverage",
+    "Approved performance fixtures and concurrent/provider measurements",
+    "Compose environment parity and release authorization"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "runId": "PAL-20261221-01",
+  "recordedAt": "2026-12-21T10:35:48.068Z",
+  "baseCommit": "2c13cf8729aefb08d01516f326d2e7287871ff42",
+  "worktree": "Palette follow-up changes; source digests identify this verification snapshot",
+  "issue": 105,
+  "review": 108,
+  "diagnosis": "Forced light mode and independent hard-coded UI/marker palette diverged from prototype shared tokens; sidebar lacked surface background",
+  "sourceDigests": {
+    "frontend/src/styles.css": "ad8198fa628c4ec6b36ea0d3858c7ee8d322c856c3ed11b1be3b03467e03f508",
+    "frontend/src/layout.css": "bd83abb9a0a4828fb19c6e442a353c379f5e4386d53440dc35e9cd0a32aff1e4",
+    "frontend/src/Map.tsx": "e840465fca4a05d1f346b77d1eafbe09147806268303e1a8c875c803d8d75c23",
+    "tests/browser/palette.spec.mjs": "cdbd6fc88558c50a32a6fe34e92ed12f41516775626e92ba2185c145d97af489",
+    "docs/product-design/design-system/tokens.css": "30bc0214ab0cc39e8d486e4cb9a2fbb97eed7e7f813a97dc22e8a45f029e4371"
+  },
+  "build": {
+    "command": "npm run build using Node24.24.0",
+    "status": "PASS",
+    "rawSha256": "270e25b365ee9d15340148098da91bc922ce83f233a45d324d6682eb8622786d"
+  },
+  "liveSource": {
+    "status": "PASS",
+    "probes": [
+      {
+        "url": "https://localhost:5173/src/styles.css?direct",
+        "status": 200,
+        "expectedSourcePresent": true
+      },
+      {
+        "url": "https://localhost:5173/src/layout.css?direct",
+        "status": 200,
+        "expectedSourcePresent": true
+      },
+      {
+        "url": "https://localhost:5173/src/Map.tsx",
+        "status": 200,
+        "expectedSourcePresent": true
+      }
+    ],
+    "apiHealth": 200,
+    "scope": "Trusted Node TLS and live source delivery only; not rendered/computed visual verification"
+  },
+  "browser": {
+    "status": "BLOCKED / NOT_RUN",
+    "command": "node tests/browser/run.mjs palette.spec.mjs --list",
+    "discovered": 10,
+    "executed": 0,
+    "scope": "Two light/dark computed-color definitions across five existing browser projects",
+    "reason": "Owner chose to continue with browser testing blocked by Windows localhost certificate trust. No new trust request or HTTPS bypass."
+  },
+  "acceptance": "INCOMPLETE; no visual PASS or new complete AC. Prior REC-20261221 run is historical and unchanged."
+}

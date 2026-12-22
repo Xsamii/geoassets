@@ -1,4 +1,4 @@
-# GeoAssets lifecycle profile — engineering review with parallel visual review
+# GeoAssets lifecycle profile — G3 approved; local implementation authorized
 
 Reusable rules: [LIFECYCLE-CORE](LIFECYCLE-CORE.md). Project bindings here follow [SRC-05](../sources/Client-Engineering-Authorization.md), superseding the old requirement to approve Product Design before engineering.
 
@@ -6,11 +6,11 @@ Reusable rules: [LIFECYCLE-CORE](LIFECYCLE-CORE.md). Project bindings here follo
 |---|---|---|
 | BA v0.3 | Approved | SRC-04; #19 closed; unchanged FR/BR/AC |
 | Product Design v0.3 | In Review | Final visual review #97 remains open and separate from automated DVC checks |
-| Engineering Planning & Technical Specification v0.2.1 | In Review | SRC-05 authorizes it concurrently; [package](../engineering/README.md), decisions awaiting review |
-| Implementation | Blocked | Requires explicit approval of engineering baseline at #100; no application code/migrations executed |
-| Application acceptance/release | NOT RUN / not ready | All57 mandatory AC remain NOT RUN; design/spec checks do not satisfy them |
+| Engineering Planning & Technical Specification v0.3 | Approved | Explicit Business Owner approval in [SRC-13](../sources/Client-G3-Approval-and-Claude-Implementation.md), 20 December 2026 |
+| Implementation | In Progress | SRC-13/SRC-15 authorization; SRC-16 recovery #104 and defects #105-107; [implementation log](../implementation/Progress.md) |
+| Application acceptance/release | Incomplete / not ready | Selected real API/domain/client subcases recorded; none of 57 criteria complete. Mandatory exact-10m fixture and browser HTTPS remain blocked. [Run ledger](../quality/Test-Runs.csv) |
 
-GitHub: remove #97 as blocker of engineering #87/#100, retain nine application Epics blocked by #100. #97 is visual/design review, not an engineering-entry approval gate. #100 is an OPEN review request, not approval supplied by labels or test counts. Changes in source, gates and linked artifacts retain history.
+G3 is satisfied by SRC-13; approval-only GitHub #100 was actually reconciled and closed during recovery on 21 December 2026. Saved pre-approval GitHub snapshots are historical. #97 remains final visual/design review. Application dependencies, actual tests, human reviews and release authorization still apply; approval alone does not complete implementation items. Earlier SRC-09-12 pending-G3 statements below describe their historical authorization boundary.
 
 Nine business Features F-01–F-09 remain; maintenance/inventory/multi-tenancy remain excluded. Forty existing application Tasks are refined in [Task-Plan.csv](../engineering/Task-Plan.csv); planned [TC cases](../engineering/Test-Cases.csv) are NOT RUN. Engineering documents do not close application tasks. Actual results stay in [application coverage](../quality/Acceptance-Coverage.csv) / [runs](../quality/Test-Runs.csv); prototype evidence stays in product-design.
 

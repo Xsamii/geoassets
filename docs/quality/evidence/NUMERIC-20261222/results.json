@@ -1,0 +1,27 @@
+{
+  "runId": "NUMERIC-20261222",
+  "timestamp": "2026-12-22T08:07:47.4692940+00:00",
+  "issue": 111,
+  "officialReference": "https://geographiclib.sourceforge.io/html/js/",
+  "fixtureLibrary": "geographiclib-geodesic2.2.0",
+  "libraryIntegrity": "sha512-cIedo9VTYb0DFufodgibDmVfsWe9EASqb/kUByl09xc6PZYvLvlc89BHCThtGTPf2OII/zWJGxsR3Uz6O7QOVw==",
+  "independentReview": "4096-panel meridional Simpson quadrature, direct/inverse tool review. Numerical algorithmic review only, not human approval.",
+  "api": {
+    "exit": 1,
+    "classification": "Fixture assertion invalid: generated nominal10m coordinate is slightly outside strict threshold; not an established product defect",
+    "failed": 1,
+    "passed": 22,
+    "skipped": 0
+  },
+  "probe": {
+    "exit": 0,
+    "classification": "Independent floating-point inside/outside expectations match real API",
+    "failed": 0,
+    "passed": 2
+  },
+  "thresholdChanged": false,
+  "exactBoundaryAccepted": false,
+  "humanReviewClaimed": false,
+  "browser": "BLOCKED: certificate still untrusted; awaiting manual installation",
+  "remaining": "Full AC30, browser/device/provider/performance/owner approval remain incomplete"
+}

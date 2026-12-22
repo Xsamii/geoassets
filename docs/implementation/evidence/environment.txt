@@ -1,0 +1,9 @@
+
+Tool   Status                      Detail
+----   ------                      ------
+node   NODE24_BUILD_TOOLS_REQUIRED v20.16.0
+npm    AVAILABLE                   10.8.1
+dotnet MISSING_NET10_SDK           
+docker UNAVAILABLE                 Not on PATH
+
+Docker Compose can provide the pinned runtimes; direct development needs .NET 10 SDK, Node 24 LTS build tools and a dedicated PostgreSQL 18/PostGIS instance. Older Node can execute dependency-free helper tests only.
