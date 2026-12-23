@@ -1,8 +1,0 @@
-{
-  "observedUtc": "2026-12-23T10:56:08.4118853+00:00",
-  "render": "NOT RUN",
-  "docker": "NOT RUN",
-  "http": "PASS",
-  "database": "geoassets_render_20261223105557",
-  "hosting": "PASS"
-}

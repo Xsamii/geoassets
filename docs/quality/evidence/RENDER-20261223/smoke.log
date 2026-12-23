@@ -1,1 +1,0 @@
-PASS HTTP readiness, forwarded HTTPS Secure cookie issuance, administrator login/session, API JSON fallback and missing-CSRF rejection

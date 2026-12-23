@@ -14,9 +14,6 @@ if (args.Contains("--migrate") || args.Contains("--import-boundary") || args.Con
     return;
 }
 
-if (builder.Configuration.GetValue<bool>("GeoAssets:InitializeOnStart"))
-    await HostedBootstrap.Initialize(app.Services, builder.Configuration);
-
 app.UseGeoAssetsPipeline();
 HealthEndpoints.Map(app);
 AuthEndpoints.Map(app);

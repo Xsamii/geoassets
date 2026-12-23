@@ -53,12 +53,3 @@ Not supplied by this suite: actual browser/mobile/visual tests, load measurement
 Use only the coordinator-owned temporary cluster: `PGHOST=127.0.0.1`, `PGPORT=55432`, `PGDATABASE=<isolated name>`, `PGUSER=<isolated local role>`, `GEOASSETS_TEST_DATABASE_ISOLATED=YES`. `GEOASSETS_PSQL_PATH` optionally specifies the installed psql executable; the default looks for PostgreSQL 16 under Program Files. No existing server is started, stopped or changed by these tests. SQL is read-only, fixture rows use CTEs, and real connection failures fail rather than skip after configuration.
 
 These tests prove limited installed PostGIS mechanics on the reported runtime: 9.9/10.1 geography thresholds, exact inclusive planar 10m operator semantics, synthetic covers-boundary semantics and category/deleted/self selection. They **do not prove application SQL is wired correctly**, independently validate the application's metre accuracy, validate the Saudi dataset, or satisfy the approved PostgreSQL 18 runtime gate. The planar 10m test does not complete geographic AC-30. A default unconfigured `node --test` run can exit 0 with skips; inspect its skip counts and never call that readiness PASS.
-
-## Render hosting checks
-
-`GeoAssets.HostingChecks` verifies structured PG settings/credential escaping and existing
-connection-string precedence, then (only with `GEOASSETS_HOSTING_TEST_ISOLATED=YES` and a
-fresh `geoassets_render_*` database) real first/repeated/concurrent bootstrap. See
-[`Render-Verification.md`](../docs/implementation/Render-Verification.md) for setup and
-observed results. Missing integration prerequisites exit 2, not PASS. Docker and actual
-Render deployment require separate execution.

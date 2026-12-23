@@ -17,10 +17,9 @@ public static class ServiceRegistration
     {
         services.ConfigureHttpJsonOptions(o => o.SerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
         services.Configure<Microsoft.AspNetCore.Routing.RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
-        var connectionString = DatabaseConfiguration.ConnectionString(configuration);
-        services.AddSingleton(NpgsqlDataSource.Create(connectionString));
+        services.AddSingleton(NpgsqlDataSource.Create(configuration.GetConnectionString("GeoAssets") ?? throw new InvalidOperationException("ConnectionStrings__GeoAssets is required.")));
         services.AddSingleton<Database>();
-        services.AddDbContext<GeoAssetsDbContext>(o => o.UseNpgsql(connectionString));
+        services.AddDbContext<GeoAssetsDbContext>(o => o.UseNpgsql(configuration.GetConnectionString("GeoAssets")));
         services.AddScoped<IdentityTransaction>();
         services.AddIdentityCore<IdentityAccount>(o =>
         {
