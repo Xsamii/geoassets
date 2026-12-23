@@ -1,0 +1,18 @@
+PASS Structured PG settings preserve special characters without credential injection
+PASS Existing explicit connection string takes precedence
+PASS Missing PG settings fail without exposing credentials
+Versioned EF Core schema migration completed. No acceptance tests implied.
+Pinned Saudi reference imported; application spatial acceptance remains separate.
+Local account provisioned; no password or account data printed.
+Hosted initialization completed. Existing administrator credentials were not changed.
+PASS Fresh hosted startup migrates and provisions administrator
+Versioned EF Core schema migration completed. No acceptance tests implied.
+Pinned Saudi reference imported; application spatial acceptance remains separate.
+Hosted initialization completed. Existing administrator credentials were not changed.
+Versioned EF Core schema migration completed. No acceptance tests implied.
+Pinned Saudi reference imported; application spatial acceptance remains separate.
+Hosted initialization completed. Existing administrator credentials were not changed.
+PASS Repeated/concurrent startup retains existing administrator password
+PASS No duplicate users on redeploy
+PASS Pinned boundary import remains singular
+Hosting checks PASS; container boot and Render deployment remain separate.

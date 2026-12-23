@@ -1,0 +1,48 @@
+# Demo deployment. Free PostgreSQL expires after 30 days.
+services:
+  - type: web
+    name: geoassets
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./infra/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://127.0.0.1:8080
+      - key: GeoAssets__KnownProxyIp
+        value: 127.0.0.1
+      - key: GeoAssets__InitializeOnStart
+        value: "true"
+      - key: GeoAssets__BoundaryPath
+        value: /reference/geoBoundaries-SAU-ADM0.geojson
+      - key: PGHOST
+        fromDatabase: { name: geoassets-db, property: host }
+      - key: PGPORT
+        fromDatabase: { name: geoassets-db, property: port }
+      - key: PGDATABASE
+        fromDatabase: { name: geoassets-db, property: database }
+      - key: PGUSER
+        fromDatabase: { name: geoassets-db, property: user }
+      - key: PGPASSWORD
+        fromDatabase: { name: geoassets-db, property: password }
+      - key: GEOASSETS_ADMIN_USERNAME
+        sync: false
+      - key: GEOASSETS_ADMIN_FULL_NAME
+        sync: false
+      - key: GEOASSETS_ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: geoassets-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "18"
+    databaseName: geoassets
+    user: geoassets
+    ipAllowList: []

@@ -1,0 +1,8 @@
+{
+  "name": "geoassets-real-browser-checks",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.16.0" },
+  "scripts": { "test": "node run.mjs", "test:components": "node run-components.mjs", "serve:components": "node serve-components.mjs" },
+  "devDependencies": { "@playwright/test": "1.58.2" }
+}

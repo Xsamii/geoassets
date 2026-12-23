@@ -1,0 +1,12 @@
+FROM node:24-alpine AS frontend
+WORKDIR /build/frontend
+COPY frontend/package*.json ./
+RUN npm install --ignore-scripts
+COPY frontend/ ./
+COPY docs/product-design/design-system/ /build/docs/product-design/design-system/
+RUN npm run build
+
+FROM caddy:2-alpine
+COPY infra/Caddyfile /etc/caddy/Caddyfile
+COPY --from=frontend /build/frontend/dist /srv
+EXPOSE 8443

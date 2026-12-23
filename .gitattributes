@@ -19,3 +19,4 @@ docs/engineering/evidence/boundary-source/ODbL-1.0.txt -text whitespace=-blank-a
 docs/process/evaluations/TaskSpec-Comparison-02/output-*.md -text whitespace=-blank-at-eof
 # Normalize locally generated JSON line endings.
 docs/engineering/evidence/*/task-spec-negative-fixture.json text eol=lf
+infra/render/*.sh text eol=lf
